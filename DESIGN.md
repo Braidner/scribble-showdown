@@ -258,16 +258,22 @@ A night-time studio: saturated indigo blues for the set, warm gold for anything 
 ### Primary
 - **Marquee Gold** (gold): the lit colour. Titles and panel headings, scoreboard digits, word tiles, the selected state of every chip, segment, mode tile, tool and swatch, the bulbs themselves, range and checkbox accents, the toast.
 - **Lit Gold Highlight** (gold-2): the top half of a revealed flip tile only.
+- **Pale Gold** (gold-pale): the inner frame of the peek card while it is held open on gold; the light end of the gold ramp.
+- **Burnt Gold** (gold-deep): the hinge line across a revealed gold flip tile; the dark end of the gold ramp.
 - **Gold Ink** (gold-fg): text and icons on gold fills. Gold is never paired with white text.
+- **Lamp Filament** (lamp-core): the white-hot centre of a lit marquee lamp, a 2px point inside the gold body. A light source, never a surface.
 - **Dead Bulb** (bulb-off): an unlit lamp; the dim bulb ring while drawing and the idle dot in status pills.
 
 ### Secondary
 - **Buzzer Red** (hot): the one primary action per step (Start round, Start the clock, Someone got it, Next round) and the start of the time bar, which runs from red to gold as time drains.
+- **Pressed Buzzer** (hot-deep): the buzzer's hover fill, one step darker; never a resting colour.
+- **Buzzer Label White** (hot-fg): pure white for the buzzer label and the copy on the home doors, the two places a label sits on a saturated colour slab.
 
 ### Tertiary
 - **Studio Cyan** (cyan): keyboard focus outline and links. A cool counter-light, never a fill.
 - **Green Light** (good): the connected lamp in status pills.
 - **Alarm Pink** (bad): low time on the clock and meters, the warning ring on the clock.
+- **Alarm Ember** (bad-off): the off phase of the low-clock blink. The digits drop to this dim ember every other half-second, a dead bulb for the alarm; it is a blink state, never resting text.
 - **Door Teal / Door Blue / Door Purple** (door-teal, door-blue, door-purple): the three entry doors on the home screen, one colour per destination (Split view, Projector screen, Drawer pad).
 
 ### Neutral
@@ -275,21 +281,25 @@ A night-time studio: saturated indigo blues for the set, warm gold for anything 
 - **Stage** (stage): panels, the marquee, the projector rail.
 - **Stage Riser** (stage-2): nested surfaces: rule rows, score rows, segment buttons, the start bar, tags.
 - **Stage Spotlit** (stage-3): secondary keys, chips, tools, the canvas frame on the pad, the top half of an unrevealed flip tile.
+- **Key Lit** (key-lit): a secondary key under the pointer, one step brighter than Stage Spotlit.
+- **Flip Hinge** (hinge): the dark hinge line across an unrevealed flip tile, between Studio Night and Stage.
 - **Rig Line** (line): 2px inset outlines on ghost buttons, inputs, segments, meters and the clock.
 - **Scoreboard Well** (well): the near-black recess behind lit digits: the studio clock, the time bar track, the score digits.
 - **Mode Board Blue** (mode-tile): unselected game-mode tiles, a step brighter than stage so the board reads as a grid of category tiles.
 - **House Lights** (fg): primary text.
 - **Dimmed House** (muted): secondary text, hints, field labels, the back link.
+- **Field Hint** (placeholder): placeholder text in the night wells (6.5:1 on Studio Night), a step below Dimmed House.
 - **Paper** (paper): the drawing canvas and nothing else.
+- **Paper Note** (paper-note): the only ink set on the paper: a notice laid over the canvas (the blind-round note).
 
-The page ground carries two faint radial glows at the top corners (cyan left, red-pink right, both at 16%), the studio's coloured stage lights spilling onto the set.
+The page ground carries two faint radial glows at the top corners, 60rem by 30rem from just above the viewport: **Stage Light Cyan** (stage-light-cyan) at 15% from the left and **Stage Light Pink** (stage-light-pink) at 85%, the studio's coloured stage lights spilling onto the set. They are the only translucent colours in the palette and live only on the page ground.
 
 ### Named Rules
 **The One Buzzer Rule.** Buzzer Red fills only the pill-shaped primary action, one per step. Secondary actions are blue keys or ghost outlines.
 
 **The Gold Is Lit Rule.** Gold means on, selected, scored or titled. A selected control flips to a gold fill with Gold Ink text; nothing unselected is ever gold-filled.
 
-**The Paper Is the Show Rule.** Paper white appears only on the canvas. No other surface is white or near-white, so the drawing stays the brightest thing in the room.
+**The Paper Is the Show Rule.** Paper white appears only on the canvas. No other surface is white or near-white, so the drawing stays the brightest thing in the room. Lamp Filament and Pale Gold are light points and edges on lit things, never fills.
 
 ## Typography
 
@@ -301,10 +311,20 @@ The page ground carries two faint radial glows at the top corners (cyan left, re
 ### Hierarchy
 - **Display** (Bungee 400, clamp(2.4rem, 8.5vw, 6rem), 0.95): the marquee title only, gold over house-lights white.
 - **Scoreboard** (Bungee 400, clamp(2.2rem, 5.4vw, 4.4rem), 1, tabular): the studio clock; the same voice at 2.4rem on the pad clock and 1.35rem in score digits, and the overlay game code at up to 7.5rem with 0.14em tracking.
-- **Headline** (Bungee 400, clamp(1.8rem, 4.5vw, 4rem), 1.05): overlay headings on the projector, ready and reveal headings on the pad, the revealed word (up to 5rem).
-- **Title** (Bungee 400, 1.3rem, 1.05): panel headings in gold, mode names (1.15rem on tiles, 1.7rem on the projector rail), buzzer labels, flip-tile letters.
-- **Body** (Atkinson 400, 17px, 1.45): every sentence. Lead copy 1.05 to 1.25rem in muted, capped near 44rem.
-- **Label** (Atkinson 700, 0.9rem): field labels, chips, segments, status pills, rule rows. Rail headings on the projector use Atkinson 800 at 0.95rem in muted.
+- **Headline** (Bungee 400, clamp(1.8rem, 4.5vw, 4rem), 1.05): overlay headings on the projector; the revealed word runs larger (up to 5rem).
+- **Pad Headline** (headline-pad): ready and reveal headings on the pad, scaled for a tablet held at arm's length.
+- **Door Heading** (door-heading): the three door names on the home screen.
+- **Join URL** (join-url): the address on the projector's waiting overlay, one line, never wrapped.
+- **Title Large** (title-lg): the start bar's round summary in gold.
+- **Title** (Bungee 400, 1.3rem, 1.05): panel headings in gold, buzzer labels, flip-tile letters; mode names step up to 1.7rem on the projector rail.
+- **Title Small** (title-sm): mode names on the game-mode tiles and the start-bar buzzer label.
+- **Lead** (lead): the home lead in muted, capped near 44rem.
+- **Overlay Lead** (overlay-lead): the sentence under a projector overlay heading, capped at 36ch, sized to read across a room.
+- **Body Large** (body-lg): score rows and the reveal choice keys, where a name must read from the couch.
+- **Body** (Atkinson 400, 17px, 1.45): every sentence.
+- **Label** (Atkinson 700, 0.9rem): field labels, chips, segments, status pills (0.88rem), tags, hints (0.92rem), rule rows (0.85rem on short screens).
+- **Rail Label** (rail-label): headings on the projector rail and the game-code label, in muted.
+- **Caption** (caption): the one-line rule under a mode name on a game-mode tile.
 
 ### Named Rules
 **The Two Voices Rule.** Bungee is for names, numbers and titles a few words long. Any full sentence, instruction or hint is Atkinson Hyperlegible Next.
@@ -315,7 +335,7 @@ The page ground carries two faint radial glows at the top corners (cyan left, re
 
 The body frame is 16px on every side, widened to the device safe-area insets. Spacing runs on a loose rem rhythm: 0.45 to 0.6rem inside control groups, 0.9 to 1.1rem between panels, 1.4rem between canvas and rail, 2.2rem between home sections.
 
-- **Home:** a single centred column capped at 68rem: the bulb-ringed marquee, then the doors on an auto-fit grid (minimum 15rem each, 1.2rem gaps), then a numbered how-to list capped at 46rem.
+- **Home:** a single centred column capped at 68rem: the bulb-ringed marquee, then the doors, then a numbered how-to list capped at 46rem. The doors sit on an auto-fit grid (minimum 15rem columns, 1.2rem column gap) whose rows come in threes: a stretching top row (at least 6.5rem), a heading row and a copy row. Each door spans the three rows as a subgrid, so its heading sits at the foot of the first band and every door's heading ends on one shared line, with the copy starting on one shared line below it. Below 760px the top row shrinks to at least 2rem.
 - **Pad setup:** a two-column grid of panels (players, word), with wide panels (game mode, rules) spanning both. A sticky start bar sits at the bottom with the round summary and the buzzer. One column below 760px.
 - **Pad play:** a tool rail of two 46px columns beside a 16:9 canvas sized to the viewport height. Below 640px the rail becomes a single row above the canvas.
 - **Pad ready / reveal:** one centred column capped at 42rem, vertically centred.
@@ -346,17 +366,17 @@ Depth is flat colour fills stepped through the stage blues, lifted by soft offse
 
 ## Shapes
 
-Rounded but solid: corners soften every slab without turning anything into a bubble. Controls use 0.7rem, keys 0.8rem, panels 1.1rem, the marquee 1.4rem. Doors are taller-than-wide slabs with a 1.2rem top and a 0.5rem bottom, like real doors, each with a round gold knob at the right. Pills (99px) are for the buzzer, status pills, tags and meters only. Lamps, swatches and status dots are perfect circles. Flip tiles are small squarish cards (0.2em corners) split by a dark hinge line at the middle.
+Rounded but solid: corners soften every slab without turning anything into a bubble. The scale runs from small to large: hairline caps on the tool-rail separator, flip tiles in em so the corner scales with the letter, digit wells and the back link's focus shape, the round badge and the door foot, game-mode tiles and score rows, controls, keys, panels, doors, the marquee. Doors are taller-than-wide slabs with a door-radius top and a badge-radius bottom, like real doors, each with a round gold knob (0.9rem) at the right, centred on the door's height. Pills (99px) are for the buzzer, status pills, tags, meters and the toast only. Lamps, swatches and status dots are perfect circles. Flip tiles are small squarish cards split by a hinge line at the middle.
 
-The marquee bulb ring is a band 12px outside its target: lamps on a 24px grid, spaced evenly around the rounded border, drawn on the stage-2 riser colour.
+The marquee bulb ring is a 16px lane drawn 16px outside its target, its corners following the target's radius plus 16px. Lamps sit on a 16px tile repeated with `space` across the whole lane, so every lamp is whole and the gaps even out around the rounded corners. A lit lamp is about 6.5px in radius: a 2px Lamp Filament centre, a gold body to 3.2px and a 25% gold halo fading out by 6.5px; a dead lamp is a 3px Dead Bulb disc. Every ringed element (the marquee, the projector canvas) takes a 16px margin so the lane never collides with its neighbours.
 
 ## Components
 
 ### Buttons
 Studio keys: solid, chunky, with a satisfying press.
 - **Shape:** 0.8rem corners, 48px minimum height.
-- **Primary (buzzer):** Buzzer Red pill, white Bungee label with 0.03em tracking, 0.7rem by 1.6rem padding; 56px tall in the start bar and reveal choices. Hover darkens to #b80b3c; press drops 3px.
-- **Secondary key:** Stage Spotlit fill, House Lights text at 700. Hover lifts to #3441b0; press drops 2px.
+- **Primary (buzzer):** Buzzer Red pill, Buzzer Label White Bungee label with 0.03em tracking, 0.7rem by 1.6rem padding; 56px tall with Title Small type in the start bar. Hover darkens to Pressed Buzzer; press drops 3px.
+- **Secondary key:** Stage Spotlit fill, House Lights text at 700. Hover lifts to Key Lit; press drops 2px. The reveal choices are 56px keys in Body Large.
 - **Ghost:** transparent with a 2px Rig Line border, no shadow; hover brightens the border to muted and adds a 4% white wash.
 - **Disabled:** 40% opacity, no motion.
 - **Focus:** 3px Studio Cyan outline at 3px offset, on every focusable element.
@@ -372,7 +392,7 @@ Studio keys: solid, chunky, with a satisfying press.
 A game-board category grid. Each tile is a Mode Board Blue card, 0.6rem corners, at least 7.2rem tall, auto-filled at 11.5rem minimum. The mode name sits in gold Bungee, the one-line rule below in Atkinson at 0.86rem. Hover lifts 2px. The selected tile turns gold with Gold Ink text and the night-gap gold ring.
 
 ### Inputs / Fields
-- **Style:** Studio Night well, 2px Rig Line border, 0.7rem corners, 46 to 48px tall. The game-code input is set in gold Bungee with 0.18em tracking.
+- **Style:** Studio Night well, 2px Rig Line border, 0.7rem corners, 46 to 48px tall, placeholder in Field Hint. The game-code input is set in gold Bungee at 1.45rem with 0.18em tracking, 50px tall.
 - **Focus:** border turns gold, outline removed, 4px gold glow at 22 to 25%.
 - **Ranges and checkboxes:** native controls tinted gold; checkboxes 22px.
 
@@ -385,26 +405,26 @@ A game-board category grid. Each tile is a Mode Board Blue card, 0.6rem corners,
 - **Heading:** gold Bungee title at 1.3rem.
 
 ### Navigation
-- **Doors (home):** three tall colour slabs, one per destination, with a Bungee heading, a short Atkinson line in 88% white, a 3px white inset edge and a gold knob. Hover rises 6px.
+- **Doors (home):** three colour slabs, one per destination (Door Teal for Split view, Door Blue for the projector, Door Purple for the pad), with a Door Heading, a short Atkinson line in Buzzer Label White capped at 30ch, a 3px 16% white inset edge, the Lift shadow and a gold knob. The right 3.4rem of every door is the knob's lane; text never enters it. Headings align to the end of their row so all three end on one line. Hover rises 6px and brightens the edge to 30%.
 - **Back link:** muted Atkinson 700 with an inline SVG arrow, brightening to House Lights on hover.
 
 ### Status pill
 A night pill with a 2px Rig Line inset and a lamp dot before the label: dead bulb when idle, Green Light when connected, gold blinking when waiting.
 
 ### Marquee bulb ring (signature)
-Gold lamps (a white-hot centre, a gold body, a faint halo) evenly spaced around the title marquee and the projector canvas. On the title they are lit. Around the canvas they show as dead bulbs while drawing, then light and flash on and off once a second when the word is revealed or an overlay (waiting, game code) covers the canvas.
+Gold lamps (a Lamp Filament centre, a gold body, a faint halo) evenly spaced in a 16px lane around the title marquee and the projector canvas (see Shapes). On the title they are lit on a Stage Riser lane. Around the canvas they show as dead bulbs on a Stage lane while drawing, then light on a Stage Riser lane and flash on and off once a second when the word is revealed or an overlay (waiting, game code) covers the canvas.
 
 ### Studio clock and scoreboard
-The clock is gold Bungee digits in a Scoreboard Well with a 3px Rig Line inset and an inner shadow. At low time the digits and ring turn Alarm Pink and blink. Under it the time bar is a 10px well track filled with a red-to-gold gradient. Score rows are Stage Riser bars with a small gold digit well at the right; the drawer's row carries a 2px gold inset ring and a gold "draws" suffix.
+The clock is gold Bungee digits in a Scoreboard Well with a 3px Rig Line inset and an inner shadow. At low time the digits and ring turn Alarm Pink and the digits blink to Alarm Ember once a second. Under it the time bar is a 10px well track filled with a red-to-gold gradient. Score rows are Stage Riser bars with a small gold digit well at the right; the drawer's row carries a 2px gold inset ring and a gold "draws" suffix.
 
 ### Word flip tiles (signature)
-One square tile per letter: Stage Spotlit top, Stage Riser bottom, a dark hinge line across the middle. Spaces are narrow gaps; punctuation shows as plain text. When the word is won, each tile flips down in sequence (90ms stagger) to a gold face with a deeper gold hinge.
+One square tile per letter (1.25em by 1.5em): Stage Spotlit top, Stage Riser bottom, a Flip Hinge line across the middle (49% to 51%). Spaces are narrow gaps; punctuation shows as plain text. When the word is won, each tile flips down in sequence (90ms stagger) to a Lit Gold Highlight top, a gold bottom and a Burnt Gold hinge.
 
 ### Peek card
-The secret-word card on the pad: a 1.1rem slab with diagonal stage-blue privacy stripes inside a 4px gold inset frame. Held down, it turns solid gold and shows the word in Gold Ink.
+The secret-word card on the pad: a 1.1rem slab with diagonal stage-blue privacy stripes inside a 4px gold inset frame. Held down, it turns solid gold inside a 4px Pale Gold frame and shows the word in Gold Ink.
 
 ### Canvas
-16:9, Paper white, 0.7rem corners. On the pad it sits in a 4px Stage Spotlit frame with Lift; on the projector it sits inside the bulb ring with no shadow of its own.
+16:9, Paper white, 0.7rem corners. On the pad it sits in a 4px Stage Spotlit frame with Lift; on the projector it sits inside the bulb ring with a 16px margin and no shadow of its own. A notice laid over the canvas (the blind round) is centred in Paper Note.
 
 ## Do's and Don'ts
 
