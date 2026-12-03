@@ -20,8 +20,8 @@ There are three ways to play. They all run the same game.
 Open the site on the big screen and choose **Projector screen**. It shows a four letter code.
 On the iPad, open the same site in Safari, choose **Drawer pad** and type the code.
 
-- Site: the GitLab Pages address of this project (Deploy > Pages)
-- Test page: the same address with `/test.html` at the end
+- Site: https://braidner.github.io/scribble-showdown/
+- Test page: https://braidner.github.io/scribble-showdown/test.html
 
 The devices connect directly to each other with WebRTC. PeerJS's free public server only introduces
 them. If the code does not connect, check that both devices are online, and try another network
@@ -35,7 +35,7 @@ The projector app shows the big screen and also hosts the game on your Wi-Fi. It
 Every push to `main` builds the APK. The latest build is always at:
 
 ```
-https://gitlab.com/braidner.smith/scribble-showdown/-/jobs/artifacts/main/raw/ScribbleShowdownTV.apk?job=build-apk
+https://github.com/Braidner/scribble-showdown/releases/latest/download/ScribbleShowdownTV.apk
 ```
 
 Install it on the projector with one of these:
@@ -64,7 +64,9 @@ devices from seeing each other), and VPN on the iPad must be off.
   Run `python3 tools/build_web.py` before building the APK locally (CI does it automatically).
 - `app/` - the Android TV app: `MainActivity.java` (full-screen WebView) and `GameServer.java`
   (web server and WebSocket relay in plain Java, no libraries).
-- `.gitlab-ci.yml` - builds the APK and publishes the website on GitLab Pages.
+- `.github/workflows/build.yml` - builds the APK (published as the `latest` GitHub release) and publishes
+  the website on GitHub Pages.
+- `.gitlab-ci.yml` - the same for the older GitLab copy of this project (APK artifact and GitLab Pages).
 
 To build the APK on your own computer instead: run `python3 tools/build_web.py`, open the folder in
 Android Studio and choose Build > Build App Bundle(s) / APK(s) > Build APK(s).
