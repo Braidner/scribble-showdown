@@ -8,9 +8,9 @@
   --night:#090d33; --stage:#131a58; --stage-2:#1d2675; --stage-3:#283396; --line:#3542a6;
   --fg:#f3f5ff; --muted:#b9c1f2;
   --gold:#ffc63a; --gold-2:#ffdc7a; --gold-fg:#241600; --bulb-off:#5a4a1c;
-  --hot:#cc0f44; --hot-2:#ff3d6e; --hot-fg:#ffffff;
+  --hot:#cc0f44; --hot-fg:#ffffff;
   --cyan:#55e4ff; --good:#3fe394; --bad:#ff5c7c;
-  --paper:#fdfdfb; --ink:#16171d;
+  --paper:#fdfdfb;
   --display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;
   --body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -38,7 +38,7 @@ button,input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Marquee bulbs: a ring of lamps drawn on a pseudo-element; .chase makes every other lamp run. */
+/* Marquee bulbs: a ring of lamps drawn on a pseudo-element, each lamp whole in a 16px lane; .chase makes the ring flash. */
 .bulbs{position:relative;isolation:isolate}
 .bulbs::before{content:"";position:absolute;inset:-16px;padding:16px;border-radius:calc(var(--r,1rem) + 16px);pointer-events:none;z-index:-1;
   --lamp:radial-gradient(circle,#fff6d6 0 2px,var(--gold) 3.2px,rgba(255,198,58,.25) 4.6px,transparent 6.5px);
@@ -80,10 +80,10 @@ button,input,select{font:inherit;color:inherit}
 .entry a::before{content:"";position:absolute;right:1.3rem;top:50%;width:.9rem;height:.9rem;border-radius:50%;background:var(--gold);box-shadow:0 2px 4px rgba(0,0,0,.4)}
 .entry a:nth-of-type(2n){--door:#1a74d9}
 .entry a:nth-of-type(3n){--door:#7a33d6}
-.entry a.only-tabs{--door:#0f8a76}
+.entry a.only-tabs{--door:#0c7766}
 .entry a:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 18px 30px -10px rgba(2,4,24,.8)}
 .entry h2{grid-row:2;align-self:end;font-size:clamp(1.5rem,2.6vw,2rem)}
-.entry p{grid-row:3;color:rgba(255,255,255,.88);max-width:30ch}
+.entry p{grid-row:3;color:#fff;max-width:30ch}
 .how{display:grid;gap:.7rem;padding-left:1.4rem;color:var(--muted);max-width:46rem;margin:0}
 .how li::marker{color:var(--gold);font-family:var(--display)}
 .how b{color:var(--fg)}
@@ -95,7 +95,7 @@ button,input,select{font:inherit;color:inherit}
 .back:hover{color:var(--fg)}
 .codebox{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted);font-weight:700;font-size:.95rem}
 .codebox input{width:7rem;text-align:center;font:1.45rem var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);background:var(--night);border:2px solid var(--line);border-radius:.7rem;padding:.3rem .4rem;min-height:50px}
-.codebox input::placeholder{color:#5d68b8}
+.codebox input::placeholder{color:#8a94d6}
 .codebox input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(255,198,58,.25)}
 
 /* Drawer: setup is the host's control desk */
