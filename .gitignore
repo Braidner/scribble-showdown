@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.android-sdk/
+# Generated from web-src/game.html by tools/build_web.py
+app/src/main/assets/web/index.html
+browser/
+site/
+public/

@@ -1,0 +1,56 @@
+# Builds the Android TV APK and publishes the website on GitLab Pages:
+#   index.html - play with a PC or projector browser plus the iPad (devices link through PeerJS)
+#   test.html  - one-computer test version (split view or tabs)
+#
+# Latest APK (public project):
+#   https://gitlab.com/braidner.smith/scribble-showdown/-/jobs/artifacts/main/raw/ScribbleShowdownTV.apk?job=build-apk
+
+stages:
+  - build
+  - deploy
+
+variables:
+  GRADLE_VERSION: "8.10.2"
+  ANDROID_CMDLINE_TOOLS: "11076708"
+
+build-apk:
+  stage: build
+  image: eclipse-temurin:17-jdk
+  variables:
+    ANDROID_HOME: "$CI_PROJECT_DIR/.android-sdk"
+    ANDROID_SDK_ROOT: "$CI_PROJECT_DIR/.android-sdk"
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq unzip wget python3 git > /dev/null
+    - git ls-files | xargs sha256sum
+    - python3 tools/build_web.py
+    - wget -q "https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CMDLINE_TOOLS}_latest.zip" -O /tmp/cmdline.zip
+    - mkdir -p "$ANDROID_HOME/cmdline-tools"
+    - unzip -q /tmp/cmdline.zip -d "$ANDROID_HOME/cmdline-tools"
+    - mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+    - yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+    - $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+    - wget -q "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -O /tmp/gradle.zip
+    - unzip -q /tmp/gradle.zip -d /opt
+  script:
+    - /opt/gradle-$GRADLE_VERSION/bin/gradle assembleRelease --no-daemon --stacktrace
+    - cp app/build/outputs/apk/release/app-release.apk ScribbleShowdownTV.apk
+  artifacts:
+    name: ScribbleShowdownTV
+    paths:
+      - ScribbleShowdownTV.apk
+    expire_in: never
+
+pages:
+  stage: deploy
+  image: python:3.12-alpine
+  needs: []
+  script:
+    - python3 tools/build_web.py
+    - mkdir -p public
+    - cp site/index.html public/index.html
+    - cp browser/scribble-showdown.html public/test.html
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
