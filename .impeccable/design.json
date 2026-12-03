@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T21:28:39+00:00",
+  "title": "Design System: Scribble Showdown",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Studio Night",
+        "canonical": "#090d33",
+        "oklch": "oklch(18.6% 0.074 272.2)",
+        "tonalRamp": [
+          "#040529",
+          "#1a2147",
+          "#363f64",
+          "#565f82",
+          "#7781a2",
+          "#9ba4c2",
+          "#c0c8e3",
+          "#e7eeff"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage",
+        "canonical": "#131a58",
+        "oklch": "oklch(26.0% 0.111 271.2)",
+        "tonalRamp": [
+          "#040034",
+          "#141b59",
+          "#2f3c76",
+          "#4f5e94",
+          "#7180b2",
+          "#95a3d1",
+          "#bbc8f1",
+          "#e2eeff"
+        ]
+      },
+      "stage-2": {
+        "role": "neutral",
+        "displayName": "Stage Riser",
+        "canonical": "#1d2675",
+        "oklch": "oklch(31.9% 0.134 271.3)",
+        "tonalRamp": [
+          "#05003a",
+          "#131761",
+          "#2b3984",
+          "#4a5ba1",
+          "#6d7ebe",
+          "#91a2dc",
+          "#b8c7fa",
+          "#e0edff"
+        ]
+      },
+      "stage-3": {
+        "role": "neutral",
+        "displayName": "Stage Spotlit",
+        "canonical": "#283396",
+        "oklch": "oklch(38.1% 0.160 271.4)",
+        "tonalRamp": [
+          "#06003e",
+          "#131268",
+          "#273295",
+          "#4558b1",
+          "#687ccd",
+          "#8da1e9",
+          "#b4c6ff",
+          "#ddedff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rig Line",
+        "canonical": "#3542a6",
+        "oklch": "oklch(43.1% 0.160 272.2)",
+        "tonalRamp": [
+          "#050039",
+          "#141563",
+          "#2a3490",
+          "#4656b5",
+          "#687bd0",
+          "#8da0eb",
+          "#b4c6ff",
+          "#ddecff"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Scoreboard Well",
+        "canonical": "#03051c",
+        "oklch": "oklch(13.2% 0.052 271.2)",
+        "tonalRamp": [
+          "#050820",
+          "#1d233c",
+          "#394159",
+          "#596078",
+          "#7a8298",
+          "#9ea4b9",
+          "#c3c9db",
+          "#e9eefe"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "House Lights",
+        "canonical": "#f3f5ff",
+        "oklch": "oklch(97.2% 0.013 277.1)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#242529",
+          "#414247",
+          "#606167",
+          "#808289",
+          "#a3a4ac",
+          "#c7c9d1",
+          "#eceef8"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Dimmed House",
+        "canonical": "#b9c1f2",
+        "oklch": "oklch(82.1% 0.069 277.5)",
+        "tonalRamp": [
+          "#08091a",
+          "#202339",
+          "#3c405b",
+          "#5a5f7f",
+          "#797fa6",
+          "#9ba2ce",
+          "#bec6f6",
+          "#e4ebff"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Marquee Gold",
+        "canonical": "#ffc63a",
+        "oklch": "oklch(85.5% 0.159 85.0)",
+        "tonalRamp": [
+          "#1a0500",
+          "#391f00",
+          "#5b3b00",
+          "#805a00",
+          "#a67a00",
+          "#ce9c14",
+          "#f8c035",
+          "#ffe66e"
+        ]
+      },
+      "gold-2": {
+        "role": "primary",
+        "displayName": "Lit Gold Highlight",
+        "canonical": "#ffdc7a",
+        "oklch": "oklch(90.4% 0.124 90.2)",
+        "tonalRamp": [
+          "#150800",
+          "#322200",
+          "#523f00",
+          "#755e19",
+          "#997f34",
+          "#bfa24e",
+          "#e7c669",
+          "#ffeb8d"
+        ]
+      },
+      "gold-fg": {
+        "role": "primary",
+        "displayName": "Gold Ink",
+        "canonical": "#241600",
+        "oklch": "oklch(21.3% 0.044 78.3)",
+        "tonalRamp": [
+          "#150800",
+          "#30220a",
+          "#4d402a",
+          "#6c5f4b",
+          "#8d806e",
+          "#afa392",
+          "#d2c8b9",
+          "#f6ede0"
+        ]
+      },
+      "bulb-off": {
+        "role": "primary",
+        "displayName": "Dead Bulb",
+        "canonical": "#5a4a1c",
+        "oklch": "oklch(41.5% 0.067 89.9)",
+        "tonalRamp": [
+          "#130900",
+          "#302300",
+          "#4f4014",
+          "#6f6037",
+          "#8f815d",
+          "#b0a485",
+          "#d3c9ae",
+          "#f6eed8"
+        ]
+      },
+      "hot": {
+        "role": "secondary",
+        "displayName": "Buzzer Red",
+        "canonical": "#cc0f44",
+        "oklch": "oklch(54.1% 0.211 15.6)",
+        "tonalRamp": [
+          "#2d0000",
+          "#58000a",
+          "#860021",
+          "#b70039",
+          "#de3e5a",
+          "#fc7281",
+          "#ffa1aa",
+          "#ffcfd5"
+        ]
+      },
+      "cyan": {
+        "role": "tertiary",
+        "displayName": "Studio Cyan",
+        "canonical": "#55e4ff",
+        "oklch": "oklch(85.3% 0.126 212.6)",
+        "tonalRamp": [
+          "#00101b",
+          "#002d3a",
+          "#004d5c",
+          "#006e80",
+          "#0e92a7",
+          "#33b7cf",
+          "#51def9",
+          "#86ffff"
+        ]
+      },
+      "good": {
+        "role": "tertiary",
+        "displayName": "Green Light",
+        "canonical": "#3fe394",
+        "oklch": "oklch(81.4% 0.174 157.2)",
+        "tonalRamp": [
+          "#001400",
+          "#00320e",
+          "#005327",
+          "#007741",
+          "#009c5d",
+          "#24c27b",
+          "#4dea9c",
+          "#89ffc4"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Alarm Pink",
+        "canonical": "#ff5c7c",
+        "oklch": "oklch(69.7% 0.198 12.2)",
+        "tonalRamp": [
+          "#290002",
+          "#510014",
+          "#7c0a2d",
+          "#a92a48",
+          "#d84664",
+          "#ff6684",
+          "#ff94aa",
+          "#ffc1d2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fdfdfb",
+        "oklch": "oklch(99.3% 0.003 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
+      },
+      "door-teal": {
+        "role": "tertiary",
+        "displayName": "Door Teal",
+        "canonical": "#0f8a76",
+        "oklch": "oklch(56.8% 0.102 177.4)",
+        "tonalRamp": [
+          "#00120b",
+          "#002f25",
+          "#005041",
+          "#007261",
+          "#2e9582",
+          "#65b7a4",
+          "#95d9c8",
+          "#c4fdee"
+        ]
+      },
+      "door-blue": {
+        "role": "tertiary",
+        "displayName": "Door Blue",
+        "canonical": "#1a74d9",
+        "oklch": "oklch(56.5% 0.174 255.4)",
+        "tonalRamp": [
+          "#000432",
+          "#00205c",
+          "#003f89",
+          "#065fb9",
+          "#3182e3",
+          "#63a7fe",
+          "#92ccff",
+          "#c0f2ff"
+        ]
+      },
+      "door-purple": {
+        "role": "tertiary",
+        "displayName": "Door Purple",
+        "canonical": "#7a33d6",
+        "oklch": "oklch(51.2% 0.229 297.2)",
+        "tonalRamp": [
+          "#16003a",
+          "#320067",
+          "#520f99",
+          "#742ecd",
+          "#935eeb",
+          "#b28aff",
+          "#d3b4ff",
+          "#f6dfff"
+        ]
+      },
+      "mode-tile": {
+        "role": "neutral",
+        "displayName": "Mode Board Blue",
+        "canonical": "#1f2b8f",
+        "oklch": "oklch(35.5% 0.163 270.0)",
+        "tonalRamp": [
+          "#060041",
+          "#10106c",
+          "#243395",
+          "#4359b1",
+          "#657dcd",
+          "#8ba2e9",
+          "#b2c7ff",
+          "#dbedff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Marquee Display",
+        "purpose": "The home marquee title only."
+      },
+      "scoreboard": {
+        "displayName": "Scoreboard Digits",
+        "purpose": "Studio clock, pad clock, score digits and the game code; tabular figures."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Projector overlays, pad ready and reveal headings, the revealed word."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings, mode names, buzzer labels, flip-tile letters."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Every readable sentence, in Atkinson Hyperlegible Next."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chips, segments, status pills and rule rows."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 10px 24px -8px rgba(2,4,24,.75), 0 2px 4px rgba(2,4,24,.5)",
+        "purpose": "Panels, marquee, doors, tool rail, peek card, toast."
+      },
+      {
+        "name": "key-rest",
+        "value": "0 4px 10px -3px rgba(2,4,24,.7)",
+        "purpose": "Secondary keys and mode tiles at rest."
+      },
+      {
+        "name": "key-pressed",
+        "value": "0 1px 3px rgba(2,4,24,.6)",
+        "purpose": "Secondary key on press, with a 2px drop."
+      },
+      {
+        "name": "buzzer",
+        "value": "0 10px 20px -6px rgba(2,4,24,.85), 0 3px 6px rgba(2,4,24,.5)",
+        "purpose": "Primary buzzer at rest."
+      },
+      {
+        "name": "buzzer-pressed",
+        "value": "0 3px 8px -2px rgba(2,4,24,.8)",
+        "purpose": "Primary buzzer on press, with a 3px drop."
+      },
+      {
+        "name": "door-hover",
+        "value": "inset 0 0 0 3px rgba(255,255,255,.3), 0 18px 30px -10px rgba(2,4,24,.8)",
+        "purpose": "Home door rising 6px on hover."
+      },
+      {
+        "name": "selected-ring",
+        "value": "0 0 0 3px #090d33, 0 0 0 6px #ffc63a",
+        "purpose": "Selected mode tile and colour swatch."
+      },
+      {
+        "name": "gold-glow",
+        "value": "0 0 0 3px rgba(255,198,58,.3)",
+        "purpose": "Selected chips and tools; 4px at 22-25% for input focus."
+      },
+      {
+        "name": "scoreboard-well",
+        "value": "inset 0 0 0 3px #3542a6, inset 0 6px 14px rgba(0,0,0,.6)",
+        "purpose": "Studio clock recess."
+      },
+      {
+        "name": "start-bar",
+        "value": "0 -10px 30px -10px rgba(2,4,24,.9)",
+        "purpose": "Sticky start bar over the scrolling desk."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "All state transitions (0.2s keys, 0.25s tiles, 0.35s doors)."
+      },
+      {
+        "name": "bulb-flash",
+        "value": "1s steps(1) infinite",
+        "purpose": "Marquee lamps alternate lit and dead on reveal and waiting overlays."
+      },
+      {
+        "name": "status-blink",
+        "value": "1.4s steps(1) infinite",
+        "purpose": "Waiting lamp in status pills."
+      },
+      {
+        "name": "clock-low-blink",
+        "value": "1s steps(1) infinite",
+        "purpose": "Clock digits at low time."
+      },
+      {
+        "name": "tile-flip",
+        "value": "0.5s cubic-bezier(.16,1,.3,1), 90ms stagger per tile",
+        "purpose": "Word tiles flipping to gold when the word is won."
+      },
+      {
+        "name": "banner-pop",
+        "value": "0.6s cubic-bezier(.16,1,.3,1) 0.4s delay, from scale .6",
+        "purpose": "Result banner on reveal."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "All motion off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "pad-compact",
+        "value": "640px"
+      },
+      {
+        "name": "setup-stack",
+        "value": "760px"
+      },
+      {
+        "name": "screen-stack",
+        "value": "900px"
+      },
+      {
+        "name": "screen-short",
+        "value": "max-height 640px and min-width 901px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Buzzer (Primary Button)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per step on the pad.",
+      "html": "<button class=\"ds-buzzer\">Start round</button>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-buzzer{border:0;border-radius:99px;padding:.7rem 1.6rem;min-height:48px;background:var(--hot);color:#fff;font-family:var(--display);font-weight:400;letter-spacing:.03em;cursor:pointer;box-shadow:0 10px 20px -6px rgba(2,4,24,.85),0 3px 6px rgba(2,4,24,.5);transition:transform .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)} .ds-buzzer:hover{background:#b80b3c} .ds-buzzer:active{transform:translateY(3px);box-shadow:0 3px 8px -2px rgba(2,4,24,.8)} .ds-buzzer:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}"
+    },
+    {
+      "name": "Studio Key",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions: a flat stage-blue key that drops on press.",
+      "html": "<button class=\"ds-key\">Add</button>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-key{border:0;border-radius:.8rem;padding:.7rem 1.2rem;min-height:48px;background:var(--stage-3);color:var(--fg);font-family:var(--body);font-weight:700;cursor:pointer;box-shadow:0 4px 10px -3px rgba(2,4,24,.7);transition:transform .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)} .ds-key:hover{background:#3441b0} .ds-key:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(2,4,24,.6)} .ds-key:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Key",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-priority actions such as Reset scores or Full screen.",
+      "html": "<button class=\"ds-ghost\">Reset scores</button>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-ghost{border:2px solid var(--line);border-radius:.8rem;padding:.7rem 1.2rem;min-height:48px;background:transparent;color:var(--fg);font-family:var(--body);font-weight:700;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease)} .ds-ghost:hover{border-color:var(--muted);background:rgba(255,255,255,.04)} .ds-ghost:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}"
+    },
+    {
+      "name": "Chips and Segments",
+      "kind": "chip",
+      "refersTo": "segment",
+      "description": "Category and player choices; selected flips to gold.",
+      "html": "<div class=\"ds-seg\"><button>Animals</button><button aria-pressed=\"true\">Everything</button><button>Food</button></div>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-seg{display:flex;flex-wrap:wrap;gap:.45rem} .ds-seg button{border:0;background:var(--stage-2);color:var(--fg);border-radius:.7rem;padding:.55rem .95rem;min-height:46px;cursor:pointer;font-family:var(--body);font-weight:700;box-shadow:inset 0 0 0 2px var(--line);transition:background-color .2s var(--ease)} .ds-seg button:hover{background:var(--stage-3)} .ds-seg button[aria-pressed=true]{background:var(--gold);color:var(--gold-fg);box-shadow:none} .ds-seg button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}"
+    },
+    {
+      "name": "Game-Mode Tile",
+      "kind": "custom",
+      "refersTo": "mode-tile",
+      "description": "Game-board category tiles for choosing the round rules.",
+      "html": "<div class=\"ds-modes\"><button class=\"ds-mode\" aria-pressed=\"true\"><strong>Classic</strong><span>No limits.</span></button><button class=\"ds-mode\"><strong>One Stroke</strong><span>Pen down once.</span></button></div>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-modes{display:grid;grid-template-columns:repeat(2,11.5rem);gap:.7rem;padding:8px} .ds-mode{display:grid;gap:.35rem;text-align:center;justify-items:center;align-content:center;border:0;background:#1f2b8f;border-radius:.6rem;padding:1rem .8rem;min-height:7.2rem;cursor:pointer;box-shadow:0 4px 10px -4px rgba(2,4,24,.8);transition:transform .25s var(--ease)} .ds-mode:hover{transform:translateY(-2px)} .ds-mode strong{font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.1;color:var(--gold)} .ds-mode span{font-family:var(--body);color:var(--fg);opacity:.85;font-size:.86rem;line-height:1.3} .ds-mode[aria-pressed=true]{background:var(--gold);box-shadow:0 0 0 3px #090d33,0 0 0 6px var(--gold),0 8px 18px -6px rgba(2,4,24,.8)} .ds-mode[aria-pressed=true] strong,.ds-mode[aria-pressed=true] span{color:var(--gold-fg);opacity:1} .ds-mode:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A night well with a rig-line border that turns gold on focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Add a name\">",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-input{background:var(--night);color:var(--fg);font:17px var(--body);border:2px solid var(--line);border-radius:.7rem;padding:.55rem .85rem;min-height:48px} .ds-input::placeholder{color:#7f89cc} .ds-input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(255,198,58,.22)}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A stage riser holding one part of the host desk.",
+      "html": "<section class=\"ds-panel\"><h2>Players</h2><p>Tap a name to make that person the next drawer.</p></section>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-panel{background:var(--stage);color:var(--fg);border-radius:1.1rem;padding:1.2rem;display:grid;gap:.85rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),var(--lift)} .ds-panel h2{margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.05;color:var(--gold)} .ds-panel p{margin:0;font:.92rem/1.45 var(--body);color:var(--muted)}"
+    },
+    {
+      "name": "Studio Clock",
+      "kind": "custom",
+      "refersTo": "scoreboard-clock",
+      "description": "Lit gold digits in a near-black scoreboard well.",
+      "html": "<div class=\"ds-clock\">58</div>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-clock{display:inline-block;font:4rem/1 var(--display);font-variant-numeric:tabular-nums;min-width:2.8ch;text-align:center;color:var(--gold);background:#03051c;border-radius:.8rem;padding:.35rem .6rem .25rem;box-shadow:inset 0 0 0 3px var(--line),inset 0 6px 14px rgba(0,0,0,.6)}"
+    },
+    {
+      "name": "Word Flip Tiles",
+      "kind": "custom",
+      "refersTo": "flip-tile",
+      "description": "One split-flap tile per letter of the secret word; revealed tiles turn gold.",
+      "html": "<div class=\"ds-blanks\"><i></i><i></i><i class=\"won\">A</i><i class=\"won\">T</i></div>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-blanks{display:flex;gap:6px} .ds-blanks i{font:normal 2.2rem/1 var(--display);width:1.25em;height:1.5em;display:grid;place-items:center;border-radius:.2em;color:var(--gold);background:linear-gradient(180deg,var(--stage-3) 0 49%,#0d134a 49% 51%,var(--stage-2) 51%);box-shadow:0 3px 6px -2px rgba(2,4,24,.8)} .ds-blanks i.won{color:var(--gold-fg);background:linear-gradient(180deg,var(--gold-2) 0 49%,#c98f00 49% 51%,var(--gold) 51%)}"
+    },
+    {
+      "name": "Marquee Bulb Ring",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Evenly spaced gold lamps around the title and the projector canvas; flashes on reveal and waiting screens.",
+      "html": "<div class=\"ds-marquee\"><h1>Scribble <span>Showdown</span></h1></div>",
+      "css": ":host{--night:#090d33;--stage:#131a58;--stage-2:#1d2675;--stage-3:#283396;--line:#3542a6;--fg:#f3f5ff;--muted:#b9c1f2;--gold:#ffc63a;--gold-2:#ffdc7a;--gold-fg:#241600;--bulb-off:#5a4a1c;--hot:#cc0f44;--cyan:#55e4ff;--good:#3fe394;--bad:#ff5c7c;--paper:#fdfdfb;--display:'Bungee','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.16,1,.3,1);--lift:0 10px 24px -8px rgba(2,4,24,.75),0 2px 4px rgba(2,4,24,.5)} .ds-marquee{position:relative;isolation:isolate;margin:14px;background:var(--stage);border-radius:1.4rem;padding:1.6rem 2rem;text-align:center} .ds-marquee::before{content:'';position:absolute;inset:-12px;padding:12px;border-radius:calc(1.4rem + 12px);z-index:-1;pointer-events:none;background:radial-gradient(circle,#fff6d6 0 2.5px,var(--gold) 3.5px,rgba(255,198,58,.25) 5px,transparent 7px) 0 0/24px 24px space border-box,var(--stage-2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ds-flash 1s steps(1) infinite} @keyframes ds-flash{50%{background:radial-gradient(circle,var(--bulb-off) 0 3px,transparent 4.5px) 0 0/24px 24px space border-box,var(--stage-2)}} .ds-marquee h1{margin:0;font:2.6rem/.95 var(--display);color:var(--gold)} .ds-marquee h1 span{display:block;color:var(--fg)} @media (prefers-reduced-motion:reduce){.ds-marquee::before{animation:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Saturday Night at the Studio",
+    "overview": "The whole game is a TV studio after dark. The ground is a deep studio-blue set, panels are raised stage risers, and gold marquee bulbs frame the two things the room should look at: the show's title and the big screen where the drawing appears. The projector is the studio's screen; the drawer pad is the host's desk, with one red buzzer per step. Everything that counts (the clock, the scores, the word blanks) is lit like a scoreboard: chunky gold digits sitting in near-black wells.\n\nThe system is dense but loud only where it matters. Surfaces are flat colour fills lifted by soft offset shadows, never bevelled. Gold means lit: titles, selections, scores, the bulbs. Hot red is reserved for the buzzer. The canvas is the only white thing on screen, so the drawing is always the brightest object in the room. The world refuses the category default of a bright cartoon party game with confetti and rounded pastel cards.\n\nMotion belongs to the show, not the interface: bulbs flash when the word is revealed and on waiting screens, the word tiles flip over one by one, the result banner pops in. While someone is drawing, the bulbs sit dim and still. Every animation is switched off under reduced motion.",
+    "keyCharacteristics": [
+      "Deep studio-blue ground with three stepped stage blues for raised surfaces.",
+      "Gold marquee bulb ring around the title and the projector canvas.",
+      "One pill-shaped hot red buzzer per step on the pad.",
+      "Bungee scoreboard type for titles, digits and mode names; Atkinson Hyperlegible Next for every sentence.",
+      "Flat fills with offset-plus-blur shadows; no bevels, no glossy highlights.",
+      "Paper-white canvas as the single brightest surface."
+    ],
+    "rules": [
+      {
+        "name": "The One Buzzer Rule",
+        "body": "Buzzer Red fills only the pill-shaped primary action, one per step. Secondary actions are blue keys or ghost outlines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Is Lit Rule",
+        "body": "Gold means on, selected, scored or titled. A selected control flips to a gold fill with Gold Ink text; nothing unselected is ever gold-filled.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Is the Show Rule",
+        "body": "Paper white appears only on the canvas. No other surface is white or near-white, so the drawing stays the brightest thing in the room.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Bungee is for names, numbers and titles a few words long. Any full sentence, instruction or hint is Atkinson Hyperlegible Next.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Digits Rule",
+        "body": "Every changing number (clock, scores, counts) is set with tabular figures so the board never jitters.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Fill Rule",
+        "body": "Controls are a single flat fill plus an offset shadow. Gradients are reserved for the flip tile's split face and hinge line, the peek card's privacy stripes, the time bar, and the ambient stage lights on the page ground.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Press Down Rule",
+        "body": "Keys respond to a press by dropping 2 to 3px and tightening their shadow; they never glow on press.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep exactly one Buzzer Red (#cc0f44) pill per step on the pad, labelled with the next action.",
+      "**Do** show every selection as a gold fill with Gold Ink (#241600) text, plus the night-gap gold ring on tiles and swatches.",
+      "**Do** set titles, names, mode names and digits in Bungee, and every sentence in Atkinson Hyperlegible Next.",
+      "**Do** sink live numbers into a Scoreboard Well (#03051c) with tabular figures.",
+      "**Do** lift surfaces with the Lift shadow (`0 10px 24px -8px rgba(2,4,24,.75), 0 2px 4px rgba(2,4,24,.5)`) over flat fills.",
+      "**Do** keep the canvas bulb ring dim and still while drawing; light and flash it only on reveal and waiting overlays.",
+      "**Do** keep touch targets at least 44px, and 56px for the buzzer at the end of a step.",
+      "**Do** keep fonts embedded so the TV app works offline."
+    ],
+    "donts": [
+      "**Don't** use Buzzer Red on secondary actions, panels or decoration.",
+      "**Don't** put a white or near-white surface on screen besides the canvas.",
+      "**Don't** bevel controls or add glossy top highlights; depth is fill plus offset shadow.",
+      "**Don't** set sentences or instructions in Bungee.",
+      "**Don't** turn the screens into a cartoon party game: no confetti, no pastel bubble cards.",
+      "**Don't** add motion to the projector while a drawing is in progress beyond the clock, the time bar and status lamps."
+    ]
+  }
+}
