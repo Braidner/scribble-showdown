@@ -78,9 +78,14 @@ devices from seeing each other), and VPN on the iPad must be off.
 
 Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский.
 
-Words: a bank of about 660 words, each translated into all seven languages and sorted into 15 categories (animals, food, home and things, clothes, nature and weather, places, transport, people and jobs, sports and games, music and hobbies, actions, body and feelings, fairy tales, holidays, space and science). Each word is tagged easy, medium or hard.
+Words: a bank of about 1,200 words, each translated into all seven languages and sorted into 18 categories (animals, food, home and things, clothes, nature and weather, places, transport, people and jobs, sports and games, music and hobbies, actions, body and feelings, fairy tales, holidays, space and science, movies and pop culture, school and office, tech and gadgets). Each word is tagged easy, medium or hard.
 
 - Pick any mix of categories on the pad. Words are not repeated until every word in the chosen pool has been played; this is remembered between games.
+- Harder words get more time (on by default, under Time): easy words get 3/4 of the set time, hard words
+  about a third more, so 60 seconds becomes 45, 60 or 80. A typed word counts as medium.
+- The clock turns orange at 15 seconds and red at 10, and pulses faster in the last 5. The big screen ticks
+  through the last 10 seconds, sounds a buzzer when time runs out and a fanfare when a guesser is picked.
+  Turn sound off with the button beside Full screen; browsers start sound after the first tap on the page.
 - Rules add word difficulty, a category hint on the big screen (on or off) and a random category each round. The Category Roulette and Mystery Words modes use them; One Stroke, Blind Draw and Speed Round use easy words.
 - The word language is separate from the menu language, for language practice: for example French words with English menus. The drawer sees the translation while peeking, and the big screen shows it when the word is revealed.
 

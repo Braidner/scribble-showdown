@@ -163,7 +163,10 @@ input:focus,select:focus{outline:none;background:#fff7c2}
 .ptop{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
 #p-mode{font:700 1.9rem var(--display)}
 .ptop .t{min-width:4.4rem;height:4.4rem;display:grid;place-items:center;border:var(--marker);border-radius:var(--wob);background:var(--card);font:700 2.1rem var(--display)}
-.ptop .t.low{background:var(--red);color:#fff}
+.ptop .t{transition:background-color .5s,color .5s}
+.ptop .t[data-tense=warn]{background:var(--orange)}
+.ptop .t[data-tense=low],.ptop .t[data-tense=final]{background:var(--red);color:#fff;animation:throb 1s ease-in-out infinite}
+.ptop .t[data-tense=final]{animation-duration:.5s}
 .pmain{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem;align-items:start}
 .rail{display:grid;gap:.9rem;grid-template-columns:repeat(2,46px);align-content:start;justify-content:center;padding:.75rem;background:var(--card);border:var(--marker);border-radius:var(--wob2)}
 .rail .sep{grid-column:1/-1;height:2px;background:var(--ink);opacity:.25}
@@ -206,11 +209,17 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .s-time{position:relative;width:clamp(5.4rem,7vw,7.6rem);aspect-ratio:1;display:grid;place-items:center;border:4px solid var(--ink);border-radius:var(--wob);background:var(--note-y);font:700 clamp(3rem,4.2vw,4.6rem)/1 var(--display);isolation:isolate}
 .s-time::before{content:"";position:absolute;inset:-24%;background:var(--dz-rays) center/contain no-repeat;z-index:-1}
 .s-time:empty{display:none}
-.s-time.low{background:var(--red);color:#fff;animation:wiggle .4s steps(2) infinite}
-.s-time.low::before{filter:hue-rotate(-30deg) saturate(1.6)}
+/* The clock gets louder as time runs out: orange from 15 s, a red throb from 10 s, faster from 5 s. */
+.s-time{transition:background-color .5s,color .5s}
+.s-time[data-tense=warn]{background:var(--orange)}
+.s-time[data-tense=low],.s-time[data-tense=final]{background:var(--red);color:#fff;animation:throb 1s ease-in-out infinite}
+.s-time[data-tense=final]{animation-duration:.5s}
+.s-time[data-tense=low]::before,.s-time[data-tense=final]::before{filter:hue-rotate(-30deg) saturate(1.6);animation:spin 8s linear infinite}
+@keyframes throb{50%{box-shadow:0 0 0 .6rem rgba(227,52,43,.3);rotate:-4deg}}
+@keyframes spin{to{rotate:360deg}}
 @keyframes wiggle{50%{rotate:-5deg}}
 .s-bar{height:16px;overflow:hidden;border:3px solid var(--ink);border-radius:var(--wob);background:var(--card)}
-.s-bar i{display:block;height:100%;width:100%;transition:width .25s linear;background:repeating-linear-gradient(-45deg,var(--sky) 0 9px,#2b8fdc 9px 16px)}
+.s-bar i{display:block;height:100%;width:100%;transition:width .15s linear;background:repeating-linear-gradient(-45deg,var(--sky) 0 9px,#2b8fdc 9px 16px)}
 .s-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);gap:1.6rem;align-items:start}
 .s-canvas{position:relative;container-type:inline-size;width:min(100% - 40px,calc((var(--vh) - 14rem) * 16 / 9));margin:20px}
 .s-canvas canvas{border:4px solid var(--ink);border-radius:6px 12px 5px 14px;box-shadow:var(--lift)}
@@ -309,6 +318,24 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 /* full screen */
 .fs-btn{display:inline-flex;align-items:center;gap:.4rem}
 .fs-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#v-screen[data-tense=warn] .s-bar i{background:repeating-linear-gradient(-45deg,var(--orange) 0 9px,#e5701a 9px 16px)}
+#v-screen[data-tense=low] .s-bar i,#v-screen[data-tense=final] .s-bar i{background:repeating-linear-gradient(-45deg,var(--red) 0 9px,#b51f17 9px 16px);animation:march .6s linear infinite}
+#v-screen[data-tense=final] .s-bar i{animation-duration:.3s}
+@keyframes march{to{background-position:22.63px 0}}
+#v-screen::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;box-shadow:inset 0 0 8vw 1vw rgba(227,52,43,.5)}
+#v-screen[data-tense=final]::after{opacity:.6;animation:vig 1s ease-in-out infinite}
+@keyframes vig{50%{opacity:1}}
+/* sound toggle */
+.snd-btn{display:inline-flex;align-items:center;gap:.4rem}
+.snd-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.snd-btn[aria-pressed=false] .w,.snd-btn[aria-pressed=true] .x{display:none}
+/* Tablets: a stray touch must not select text, open the callout menu, zoom or pull the page. Text fields stay selectable. */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,a,label,select,.btn{touch-action:manipulation}
+html.drawing,html.drawing body{overscroll-behavior:none}
+.sheet,.sheet canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 
 <main id="app">
@@ -481,6 +508,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
         <span id="sc-url" class="hint"></span>
         <label class="langpick"><span class="sr" data-i18n="lang.label">Language</span><select id="lang-screen"></select></label>
         <button id="sc-full" class="btn ghost fs-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-i18n="screen.full">Full screen</span></button>
+        <button id="sc-sound" class="btn ghost snd-btn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Sound on</span></button>
         <a class="back" href="#" data-i18n="nav.home">Home</a>
       </div>
     </aside>
@@ -921,7 +949,7 @@ ru:{
 "cat.animals":"Животные","cat.food":"Еда","cat.things":"Вещи","cat.places":"Места","cat.actions":"Действия","cat.holiday":"Праздники","cat.all":"Всё подряд"}};
 
 /* word bank, categories, word language */
-Object.assign(STR.en,{"setup.word":"Words","setup.wordLang":"Word language","wl.same":"Same as menus ({l})",
+Object.assign(STR.en,{"cat.movies":"Movies & pop culture","cat.tech":"Tech & gadgets","cat.school":"School & office","setup.word":"Words","setup.wordLang":"Word language","wl.same":"Same as menus ({l})",
 "wl.hint":"Pick another language to practise vocabulary. The drawer sees a translation while peeking, and everyone sees it after the round.",
 "cats.all":"Select all","cats.none":"Clear","cats.n":"{n} categories","words.n":"{n} words in play",
 "r.diff":"Word difficulty","diff.0":"Any","diff.1":"Easy","diff.2":"Medium","diff.3":"Hard","r.catHint":"Show category","r.catRoulette":"Random category each round",
@@ -929,7 +957,7 @@ Object.assign(STR.en,{"setup.word":"Words","setup.wordLang":"Word language","wl.
 "mode.roulette":"Category Roulette","blurb.roulette":"A surprise category every round.","mode.mystery":"Mystery Words","blurb.mystery":"Hard words and no category hint.",
 "cat.custom":"Your own word","cat.holiday":"Holidays","cat.home":"Home & things","cat.clothes":"Clothes","cat.nature":"Nature & weather","cat.transport":"Transport",
 "cat.jobs":"People & jobs","cat.sports":"Sports & games","cat.hobbies":"Music & hobbies","cat.body":"Body & feelings","cat.fantasy":"Fairy tales","cat.space":"Space & science"});
-Object.assign(STR.fr,{"setup.word":"Mots","setup.wordLang":"Langue des mots","wl.same":"Comme les menus ({l})",
+Object.assign(STR.fr,{"cat.movies":"Cinéma et pop culture","cat.tech":"Technologie","cat.school":"École et bureau","setup.word":"Mots","setup.wordLang":"Langue des mots","wl.same":"Comme les menus ({l})",
 "wl.hint":"Choisissez une autre langue pour apprendre du vocabulaire. Le dessinateur voit la traduction en regardant le mot, et tout le monde la voit après la manche.",
 "cats.all":"Tout choisir","cats.none":"Effacer","cats.n":"{n} catégories","words.n":"{n} mots en jeu",
 "r.diff":"Difficulté des mots","diff.0":"Toutes","diff.1":"Facile","diff.2":"Moyen","diff.3":"Difficile","r.catHint":"Montrer la catégorie","r.catRoulette":"Catégorie au hasard à chaque manche",
@@ -937,7 +965,7 @@ Object.assign(STR.fr,{"setup.word":"Mots","setup.wordLang":"Langue des mots","wl
 "mode.roulette":"Roulette des thèmes","blurb.roulette":"Une catégorie surprise à chaque manche.","mode.mystery":"Mots mystère","blurb.mystery":"Mots difficiles, sans indice de catégorie.",
 "cat.custom":"Votre mot","cat.holiday":"Fêtes","cat.home":"Maison et objets","cat.clothes":"Vêtements","cat.nature":"Nature et météo","cat.transport":"Transports",
 "cat.jobs":"Gens et métiers","cat.sports":"Sports et jeux","cat.hobbies":"Musique et loisirs","cat.body":"Corps et émotions","cat.fantasy":"Contes et magie","cat.space":"Espace et sciences"});
-Object.assign(STR.de,{"setup.word":"Wörter","setup.wordLang":"Sprache der Wörter","wl.same":"Wie die Menüs ({l})",
+Object.assign(STR.de,{"cat.movies":"Film und Popkultur","cat.tech":"Technik und Geräte","cat.school":"Schule und Büro","setup.word":"Wörter","setup.wordLang":"Sprache der Wörter","wl.same":"Wie die Menüs ({l})",
 "wl.hint":"Wähle eine andere Sprache, um Vokabeln zu üben. Der Zeichner sieht beim Nachschauen eine Übersetzung, alle anderen nach der Runde.",
 "cats.all":"Alle wählen","cats.none":"Leeren","cats.n":"{n} Kategorien","words.n":"{n} Wörter im Spiel",
 "r.diff":"Schwierigkeit","diff.0":"Alle","diff.1":"Leicht","diff.2":"Mittel","diff.3":"Schwer","r.catHint":"Kategorie zeigen","r.catRoulette":"Jede Runde eine Zufallskategorie",
@@ -945,7 +973,7 @@ Object.assign(STR.de,{"setup.word":"Wörter","setup.wordLang":"Sprache der Wört
 "mode.roulette":"Themen-Roulette","blurb.roulette":"Jede Runde eine Überraschungskategorie.","mode.mystery":"Rätselwörter","blurb.mystery":"Schwere Wörter, keine Kategorie als Hilfe.",
 "cat.custom":"Eigenes Wort","cat.holiday":"Feste","cat.home":"Haus und Dinge","cat.clothes":"Kleidung","cat.nature":"Natur und Wetter","cat.transport":"Fahrzeuge",
 "cat.jobs":"Menschen und Berufe","cat.sports":"Sport und Spiele","cat.hobbies":"Musik und Hobbys","cat.body":"Körper und Gefühle","cat.fantasy":"Märchen","cat.space":"Weltall und Wissen"});
-Object.assign(STR.it,{"setup.word":"Parole","setup.wordLang":"Lingua delle parole","wl.same":"Come i menu ({l})",
+Object.assign(STR.it,{"cat.movies":"Cinema e cultura pop","cat.tech":"Tecnologia","cat.school":"Scuola e ufficio","setup.word":"Parole","setup.wordLang":"Lingua delle parole","wl.same":"Come i menu ({l})",
 "wl.hint":"Scegli un'altra lingua per esercitarti con il vocabolario. Chi disegna vede la traduzione quando guarda la parola, e tutti la vedono dopo la manche.",
 "cats.all":"Seleziona tutto","cats.none":"Azzera","cats.n":"{n} categorie","words.n":"{n} parole in gioco",
 "r.diff":"Difficoltà delle parole","diff.0":"Tutte","diff.1":"Facile","diff.2":"Media","diff.3":"Difficile","r.catHint":"Mostra la categoria","r.catRoulette":"Categoria a caso ogni manche",
@@ -953,7 +981,7 @@ Object.assign(STR.it,{"setup.word":"Parole","setup.wordLang":"Lingua delle parol
 "mode.roulette":"Roulette dei temi","blurb.roulette":"Una categoria a sorpresa ogni manche.","mode.mystery":"Parole misteriose","blurb.mystery":"Parole difficili e nessun aiuto sulla categoria.",
 "cat.custom":"La tua parola","cat.holiday":"Feste","cat.home":"Casa e oggetti","cat.clothes":"Vestiti","cat.nature":"Natura e meteo","cat.transport":"Mezzi di trasporto",
 "cat.jobs":"Persone e mestieri","cat.sports":"Sport e giochi","cat.hobbies":"Musica e hobby","cat.body":"Corpo ed emozioni","cat.fantasy":"Fiabe","cat.space":"Spazio e scienza"});
-Object.assign(STR.es,{"setup.word":"Palabras","setup.wordLang":"Idioma de las palabras","wl.same":"Igual que los menús ({l})",
+Object.assign(STR.es,{"cat.movies":"Cine y cultura pop","cat.tech":"Tecnología","cat.school":"Escuela y oficina","setup.word":"Palabras","setup.wordLang":"Idioma de las palabras","wl.same":"Igual que los menús ({l})",
 "wl.hint":"Elige otro idioma para practicar vocabulario. Quien dibuja ve la traducción al mirar la palabra, y todos la ven después de la ronda.",
 "cats.all":"Elegir todas","cats.none":"Quitar","cats.n":"{n} categorías","words.n":"{n} palabras en juego",
 "r.diff":"Dificultad de las palabras","diff.0":"Todas","diff.1":"Fácil","diff.2":"Media","diff.3":"Difícil","r.catHint":"Mostrar la categoría","r.catRoulette":"Categoría al azar en cada ronda",
@@ -961,7 +989,7 @@ Object.assign(STR.es,{"setup.word":"Palabras","setup.wordLang":"Idioma de las pa
 "mode.roulette":"Ruleta de temas","blurb.roulette":"Una categoría sorpresa en cada ronda.","mode.mystery":"Palabras misteriosas","blurb.mystery":"Palabras difíciles y sin pista de categoría.",
 "cat.custom":"Tu palabra","cat.holiday":"Fiestas","cat.home":"Casa y objetos","cat.clothes":"Ropa","cat.nature":"Naturaleza y tiempo","cat.transport":"Transporte",
 "cat.jobs":"Personas y oficios","cat.sports":"Deportes y juegos","cat.hobbies":"Música y aficiones","cat.body":"Cuerpo y emociones","cat.fantasy":"Cuentos","cat.space":"Espacio y ciencia"});
-Object.assign(STR["pt-BR"],{"setup.word":"Palavras","setup.wordLang":"Idioma das palavras","wl.same":"Igual aos menus ({l})",
+Object.assign(STR["pt-BR"],{"cat.movies":"Cinema e cultura pop","cat.tech":"Tecnologia","cat.school":"Escola e escritório","setup.word":"Palavras","setup.wordLang":"Idioma das palavras","wl.same":"Igual aos menus ({l})",
 "wl.hint":"Escolha outro idioma para treinar vocabulário. Quem desenha vê a tradução ao espiar a palavra, e todos a veem depois da rodada.",
 "cats.all":"Escolher todas","cats.none":"Limpar","cats.n":"{n} categorias","words.n":"{n} palavras em jogo",
 "r.diff":"Dificuldade das palavras","diff.0":"Todas","diff.1":"Fácil","diff.2":"Média","diff.3":"Difícil","r.catHint":"Mostrar a categoria","r.catRoulette":"Categoria sorteada a cada rodada",
@@ -969,7 +997,7 @@ Object.assign(STR["pt-BR"],{"setup.word":"Palavras","setup.wordLang":"Idioma das
 "mode.roulette":"Roleta de temas","blurb.roulette":"Uma categoria surpresa a cada rodada.","mode.mystery":"Palavras mistério","blurb.mystery":"Palavras difíceis e sem dica de categoria.",
 "cat.custom":"Sua palavra","cat.holiday":"Festas","cat.home":"Casa e objetos","cat.clothes":"Roupas","cat.nature":"Natureza e clima","cat.transport":"Transportes",
 "cat.jobs":"Pessoas e profissões","cat.sports":"Esportes e jogos","cat.hobbies":"Música e passatempos","cat.body":"Corpo e emoções","cat.fantasy":"Contos de fadas","cat.space":"Espaço e ciência"});
-Object.assign(STR.ru,{"setup.word":"Слова","setup.wordLang":"Язык слов","wl.same":"Как в меню ({l})",
+Object.assign(STR.ru,{"cat.movies":"Кино и поп-культура","cat.tech":"Техника и гаджеты","cat.school":"Школа и офис","setup.word":"Слова","setup.wordLang":"Язык слов","wl.same":"Как в меню ({l})",
 "wl.hint":"Выберите другой язык, чтобы учить слова. Художник видит перевод, когда подсматривает слово, а все остальные — после раунда.",
 "cats.all":"Выбрать все","cats.none":"Очистить","cats.n":"Категорий: {n}","words.n":"Слов в игре: {n}",
 "r.diff":"Сложность слов","diff.0":"Любая","diff.1":"Лёгкие","diff.2":"Средние","diff.3":"Сложные","r.catHint":"Показывать категорию","r.catRoulette":"Случайная категория в каждом раунде",
@@ -1027,6 +1055,14 @@ Object.assign(STR.ru,{"st.server":"Подключение к серверу","ne
 "err.taken.t":"Код {code} ещё занят","err.taken.d":"Код держит старая копия этой страницы или другая вкладка проектора. Обычно он освобождается в течение минуты; закройте другие вкладки проектора. Повторяем.",
 "err.webrtc.t":"Этот браузер не умеет живое соединение","err.webrtc.d":"Обновите браузер или используйте Safari, Chrome или Edge.",
 "hint.pwa":"На iPad нажмите «Поделиться», затем «На экран „Домой“», чтобы играть во весь экран без адресной строки. У приложения с экрана «Домой» свои настройки, поэтому введите там код игры один раз."});
+/* timer, sound, time by difficulty */
+Object.assign(STR.en,{"r.timeDiff":"More time for harder words","r.timeHint":"Easy {e} s · Medium {m} s · Hard {h} s","chip.secRange":"{a}–{b} seconds","snd.on":"Sound on","snd.off":"Sound off","snd.tap":"Tap for sound"});
+Object.assign(STR.fr,{"r.timeDiff":"Plus de temps pour les mots difficiles","r.timeHint":"Facile {e} s · Moyen {m} s · Difficile {h} s","chip.secRange":"{a} à {b} secondes","snd.on":"Son activé","snd.off":"Son coupé","snd.tap":"Touchez pour le son"});
+Object.assign(STR.de,{"r.timeDiff":"Mehr Zeit für schwere Wörter","r.timeHint":"Leicht {e} s · Mittel {m} s · Schwer {h} s","chip.secRange":"{a}–{b} Sekunden","snd.on":"Ton an","snd.off":"Ton aus","snd.tap":"Für Ton tippen"});
+Object.assign(STR.it,{"r.timeDiff":"Più tempo per le parole difficili","r.timeHint":"Facile {e} s · Media {m} s · Difficile {h} s","chip.secRange":"Da {a} a {b} secondi","snd.on":"Audio attivo","snd.off":"Audio spento","snd.tap":"Tocca per l'audio"});
+Object.assign(STR.es,{"r.timeDiff":"Más tiempo para palabras difíciles","r.timeHint":"Fácil {e} s · Media {m} s · Difícil {h} s","chip.secRange":"De {a} a {b} segundos","snd.on":"Sonido activado","snd.off":"Sonido desactivado","snd.tap":"Toca para el sonido"});
+Object.assign(STR["pt-BR"],{"r.timeDiff":"Mais tempo para palavras difíceis","r.timeHint":"Fácil {e} s · Média {m} s · Difícil {h} s","chip.secRange":"De {a} a {b} segundos","snd.on":"Som ligado","snd.off":"Som desligado","snd.tap":"Toque para ativar o som"});
+Object.assign(STR.ru,{"r.timeDiff":"Больше времени на сложные слова","r.timeHint":"Лёгкие {e} с · Средние {m} с · Сложные {h} с","chip.secRange":"{a}–{b} сек","snd.on":"Звук включён","snd.off":"Звук выключен","snd.tap":"Нажмите для звука"});
 let LANG=(()=>{const s=lsGet('sd-lang');if(typeof s==='string'&&STR[s])return s;
   const n=String(navigator.language||'en');if(/^pt/i.test(n))return 'pt-BR';const b=n.slice(0,2).toLowerCase();return STR[b]?b:'en';})();
 // tr(key,{var}) looks a string up in the current language, falling back to English.
@@ -1036,6 +1072,7 @@ const isLetter=ch=>/[\p{L}\p{N}]/u.test(ch);
 const up=ch=>{const u=ch.toUpperCase();return u.length===1?u:ch;};
 const cname=id=>tr('color.'+id), tname=id=>tr('tool.'+id);
 function applyI18n(){
+  if(typeof syncSnd==='function')setTimeout(syncSnd);
   if(typeof syncFS==='function')setTimeout(syncFS);
   document.documentElement.lang=LANG;
   for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=tr(e.dataset.i18n);
@@ -1148,11 +1185,11 @@ const PRESETS=[
   {id:'one-stroke',name:'One Stroke',blurb:'Pen down once. No lifting, no undo.',r:{time:60,colors:ALLC,pick:0,tools:['pen'],ink:0,strokes:1,undo:false,blind:false,hints:true}},
   {id:'tight-ink',name:'Tight Ink',blurb:'A small ink tank. Every line costs.',r:{time:75,colors:ALLC,pick:0,tools:TOOLS,ink:6,strokes:0,undo:true,blind:false,hints:true}},
   {id:'blind',name:'Blind Draw',blurb:'You cannot see your drawing. Everyone else can.',r:{time:90,colors:ALLC,pick:0,tools:['pen','line'],ink:0,strokes:0,undo:false,blind:true,hints:true}},
-  {id:'speed',name:'Speed Round',blurb:'Twenty seconds. Go.',r:{time:20,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:false}}];
+  {id:'speed',name:'Speed Round',blurb:'Twenty seconds. Go.',r:{time:25,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:false}}];
 PRESETS.splice(1,0,{id:'roulette',r:{time:60,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:true,catRoulette:true}});
 PRESETS.push({id:'mystery',r:{time:90,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:true,diff:3,catHint:false}});
 // Word rules: diff 0 any, 1 easy, 2 medium, 3 hard. Modes that are hard to draw in get easy words.
-const RDEF={diff:0,catHint:true,catRoulette:false},EASY={'one-stroke':1,blind:1,speed:1};
+const RDEF={diff:0,catHint:true,catRoulette:false,timeByDiff:true},EASY={'one-stroke':1,blind:1,speed:1};
 for(const p of PRESETS)p.r=Object.assign({},RDEF,{diff:EASY[p.id]||0},p.r);
 /* Word bank: one line per word, "difficulty|en|fr|de|it|es|pt-BR|ru", grouped under "#category". */
 const BANK_SRC=`#animals
@@ -1182,6 +1219,9 @@ const BANK_SRC=`#animals
 1|butterfly|papillon|Schmetterling|farfalla|mariposa|borboleta|бабочка
 1|chicken|poule|Huhn|gallina|gallina|galinha|курица
 1|sheep|mouton|Schaf|pecora|oveja|ovelha|овца
+1|ant|fourmi|Ameise|formica|hormiga|formiga|муравей
+1|puppy|chiot|Welpe|cucciolo|cachorro|filhote de cachorro|щенок
+1|kitten|chaton|Kätzchen|gattino|gatito|gatinho|котёнок
 2|penguin|pingouin|Pinguin|pinguino|pingüino|pinguim|пингвин
 2|octopus|pieuvre|Krake|polpo|pulpo|polvo|осьминог
 2|kangaroo|kangourou|Känguru|canguro|canguro|canguru|кенгуру
@@ -1210,6 +1250,23 @@ const BANK_SRC=`#animals
 2|donkey|âne|Esel|asino|burro|burro|осёл
 2|starfish|étoile de mer|Seestern|stella marina|estrella de mar|estrela-do-mar|морская звезда
 2|worm|ver de terre|Regenwurm|lombrico|lombriz|minhoca|червяк
+2|goose|oie|Gans|oca|ganso|ganso|гусь
+2|eagle|aigle|Adler|aquila|águila|águia|орёл
+2|gorilla|gorille|Gorilla|gorilla|gorila|gorila|горилла
+2|leopard|léopard|Leopard|leopardo|leopardo|leopardo|леопард
+2|hamster|hamster|Hamster|criceto|hámster|hamster|хомяк
+2|toucan|toucan|Tukan|tucano|tucán|tucano|тукан
+2|pelican|pélican|Pelikan|pellicano|pelícano|pelicano|пеликан
+2|raccoon|raton laveur|Waschbär|procione|mapache|guaxinim|енот
+2|mole|taupe|Maulwurf|talpa|topo|toupeira|крот
+2|seal|phoque|Robbe|foca|foca|foca|тюлень
+2|llama|lama|Lama|lama|llama|lhama|лама
+2|moose|élan|Elch|alce|alce|alce|лось
+2|dragonfly|libellule|Libelle|libellula|libélula|libélula|стрекоза
+2|grasshopper|sauterelle|Heuschrecke|cavalletta|saltamontes|gafanhoto|кузнечик
+2|rooster|coq|Hahn|gallo|gallo|galo|петух
+2|lizard|lézard|Eidechse|lucertola|lagartija|lagarto|ящерица
+2|crow|corbeau|Rabe|corvo|cuervo|corvo|ворона
 3|lobster|homard|Hummer|aragosta|langosta|lagosta|омар
 3|peacock|paon|Pfau|pavone|pavo real|pavão|павлин
 3|seahorse|hippocampe|Seepferdchen|cavalluccio marino|caballito de mar|cavalo-marinho|морской конёк
@@ -1226,6 +1283,14 @@ const BANK_SRC=`#animals
 3|walrus|morse|Walross|tricheco|morsa|morsa|морж
 3|skunk|mouffette|Stinktier|puzzola|mofeta|gambá|скунс
 3|dinosaur|dinosaure|Dinosaurier|dinosauro|dinosaurio|dinossauro|динозавр
+3|anteater|fourmilier|Ameisenbär|formichiere|oso hormiguero|tamanduá|муравьед
+3|platypus|ornithorynque|Schnabeltier|ornitorinco|ornitorrinco|ornitorrinco|утконос
+3|hummingbird|colibri|Kolibri|colibrì|colibrí|beija-flor|колибри
+3|stingray|raie|Rochen|razza|mantarraya|arraia|скат
+3|armadillo|tatou|Gürteltier|armadillo|armadillo|tatu|броненосец
+3|porcupine|porc-épic|Stachelschwein|porcospino|puercoespín|porco-espinho|дикобраз
+3|vulture|vautour|Geier|avvoltoio|buitre|abutre|стервятник
+3|killer whale|orque|Orca|orca|orca|orca|косатка
 #food
 1|apple|pomme|Apfel|mela|manzana|maçã|яблоко
 1|banana|banane|Banane|banana|plátano|banana|банан
@@ -1247,6 +1312,12 @@ const BANK_SRC=`#animals
 1|watermelon|pastèque|Wassermelone|anguria|sandía|melancia|арбуз
 1|orange|orange|Orange|arancia|naranja|laranja|апельсин
 1|tomato|tomate|Tomate|pomodoro|tomate|tomate|помидор
+1|rice|riz|Reis|riso|arroz|arroz|рис
+1|peach|pêche|Pfirsich|pesca|melocotón|pêssego|персик
+1|butter|beurre|Butter|burro|mantequilla|manteiga|сливочное масло
+1|tea|thé|Tee|tè|té|chá|чай
+1|coffee|café|Kaffee|caffè|café|café|кофе
+1|juice|jus de fruit|Saft|succo|zumo|suco|сок
 2|hamburger|hamburger|Hamburger|hamburger|hamburguesa|hambúrguer|гамбургер
 2|spaghetti|spaghetti|Spaghetti|spaghetti|espaguetis|espaguete|спагетти
 2|popcorn|pop-corn|Popcorn|popcorn|palomitas|pipoca|попкорн
@@ -1273,6 +1344,19 @@ const BANK_SRC=`#animals
 2|pumpkin|citrouille|Kürbis|zucca|calabaza|abóbora|тыква
 2|sausage|saucisse|Wurst|salsiccia|salchicha|linguiça|сосиска
 2|honey|miel|Honig|miele|miel|mel|мёд
+2|kiwi|kiwi|Kiwi|kiwi|kiwi|kiwi|киви
+2|raspberry|framboise|Himbeere|lampone|frambuesa|framboesa|малина
+2|cucumber|concombre|Gurke|cetriolo|pepino|pepino|огурец
+2|eggplant|aubergine|Aubergine|melanzana|berenjena|berinjela|баклажан
+2|bacon|bacon|Speck|pancetta|beicon|bacon|бекон
+2|steak|steak|Steak|bistecca|filete|bife|стейк
+2|noodles|nouilles|Nudeln|noodles|fideos|macarrão|лапша
+2|waffle|gaufre|Waffel|waffle|gofre|waffle|вафля
+2|baguette|baguette|Baguette|baguette|baguette|baguete|багет
+2|olive|olive|Olive|oliva|aceituna|azeitona|оливка
+2|chicken leg|cuisse de poulet|Hähnchenschenkel|coscia di pollo|muslo de pollo|coxa de frango|куриная ножка
+2|ketchup|ketchup|Ketchup|ketchup|kétchup|ketchup|кетчуп
+2|ice cube|glaçon|Eiswürfel|cubetto di ghiaccio|cubito de hielo|cubo de gelo|кубик льда
 3|taco|taco|Taco|taco|taco|taco|тако
 3|croissant|croissant|Croissant|cornetto|cruasán|croissant|круассан
 3|omelette|omelette|Omelett|frittata|tortilla francesa|omelete|омлет
@@ -1292,6 +1376,15 @@ const BANK_SRC=`#animals
 3|lasagna|lasagnes|Lasagne|lasagne|lasaña|lasanha|лазанья
 3|dumplings|raviolis chinois|Teigtaschen|ravioli cinesi|empanadillas|guioza|пельмени
 3|picnic|pique-nique|Picknick|picnic|pícnic|piquenique|пикник
+3|pomegranate|grenade|Granatapfel|melograno|granada|romã|гранат
+3|fondue|fondue|Fondue|fonduta|fondue|fondue|фондю
+3|fortune cookie|biscuit chinois|Glückskeks|biscotto della fortuna|galleta de la suerte|biscoito da sorte|печенье с предсказанием
+3|spring roll|rouleau de printemps|Frühlingsrolle|involtino primavera|rollito de primavera|rolinho primavera|спринг-ролл
+3|banana split|banana split|Bananensplit|banana split|banana split|banana split|банана-сплит
+3|meatballs|boulettes|Fleischbällchen|polpette|albóndigas|almôndegas|фрикадельки
+3|chewing gum|chewing-gum|Kaugummi|gomma da masticare|chicle|chiclete|жвачка
+3|lunch box|boîte à goûter|Brotdose|portapranzo|fiambrera|lancheira|ланч-бокс
+3|wedding cake|pièce montée|Hochzeitstorte|torta nuziale|pastel de bodas|bolo de casamento|свадебный торт
 #home
 1|chair|chaise|Stuhl|sedia|silla|cadeira|стул
 1|table|table|Tisch|tavolo|mesa|mesa|стол
@@ -1311,6 +1404,12 @@ const BANK_SRC=`#animals
 1|scissors|ciseaux|Schere|forbici|tijeras|tesoura|ножницы
 1|teddy bear|nounours|Teddybär|orsacchiotto|osito de peluche|ursinho de pelúcia|плюшевый мишка
 1|balloon|ballon de baudruche|Luftballon|palloncino|globo|balão|воздушный шарик
+1|bowl|bol|Schüssel|ciotola|cuenco|tigela|миска
+1|plate|assiette|Teller|piatto|plato|prato|тарелка
+1|bottle|bouteille|Flasche|bottiglia|botella|garrafa|бутылка
+1|knife|couteau|Messer|coltello|cuchillo|faca|нож
+1|box|boîte|Kiste|scatola|caja|caixa|коробка
+1|bell|cloche|Glocke|campana|campana|sino|колокол
 2|toothbrush|brosse à dents|Zahnbürste|spazzolino|cepillo de dientes|escova de dentes|зубная щётка
 2|camera|appareil photo|Kamera|macchina fotografica|cámara|câmera|фотоаппарат
 2|backpack|sac à dos|Rucksack|zaino|mochila|mochila|рюкзак
@@ -1338,6 +1437,23 @@ const BANK_SRC=`#animals
 2|kite|cerf-volant|Drachen|aquilone|cometa|pipa|воздушный змей
 2|doll|poupée|Puppe|bambola|muñeca|boneca|кукла
 2|plant pot|pot de fleurs|Blumentopf|vaso|maceta|vaso de planta|цветочный горшок
+2|basket|panier|Korb|cestino|cesta|cesta|корзина
+2|towel|serviette|Handtuch|asciugamano|toalla|toalha|полотенце
+2|blanket|couverture|Bettdecke|coperta|manta|cobertor|одеяло
+2|soap|savon|Seife|sapone|jabón|sabonete|мыло
+2|comb|peigne|Kamm|pettine|peine|pente|расчёска
+2|wardrobe|armoire|Kleiderschrank|armadio|armario|guarda-roupa|шкаф
+2|bookshelf|étagère à livres|Bücherregal|libreria|estantería|estante|книжная полка
+2|curtains|rideaux|Vorhang|tende|cortinas|cortinas|шторы
+2|sink|évier|Spülbecken|lavandino|fregadero|pia|раковина
+2|kettle|bouilloire|Wasserkocher|bollitore|hervidor|chaleira|электрочайник
+2|toaster|grille-pain|Toaster|tostapane|tostadora|torradeira|тостер
+2|padlock|cadenas|Vorhängeschloss|lucchetto|candado|cadeado|навесной замок
+2|flashlight|lampe de poche|Taschenlampe|torcia|linterna|lanterna de mão|карманный фонарь
+2|doorbell|sonnette|Türklingel|campanello|timbre|campainha|дверной звонок
+2|saw|scie|Säge|sega|sierra|serrote|пила
+2|nail|clou|Nagel|chiodo|clavo|prego|гвоздь
+2|watering can|arrosoir|Gießkanne|annaffiatoio|regadera|regador|лейка
 3|vacuum cleaner|aspirateur|Staubsauger|aspirapolvere|aspiradora|aspirador de pó|пылесос
 3|washing machine|machine à laver|Waschmaschine|lavatrice|lavadora|máquina de lavar|стиральная машина
 3|hairdryer|sèche-cheveux|Föhn|asciugacapelli|secador de pelo|secador de cabelo|фен
@@ -1354,6 +1470,16 @@ const BANK_SRC=`#animals
 3|jigsaw puzzle|puzzle|Puzzle|puzzle|rompecabezas|quebra-cabeça|пазл
 3|frying pan|poêle|Bratpfanne|padella|sartén|frigideira|сковорода
 3|fan|ventilateur|Ventilator|ventilatore|ventilador|ventilador|вентилятор
+3|tape measure|mètre ruban|Maßband|metro a nastro|cinta métrica|fita métrica|рулетка
+3|ironing board|planche à repasser|Bügelbrett|asse da stiro|tabla de planchar|tábua de passar|гладильная доска
+3|mousetrap|tapette à souris|Mausefalle|trappola per topi|ratonera|ratoeira|мышеловка
+3|cuckoo clock|horloge à coucou|Kuckucksuhr|orologio a cucù|reloj de cuco|relógio cuco|часы с кукушкой
+3|hourglass|sablier|Sanduhr|clessidra|reloj de arena|ampulheta|песочные часы
+3|dishwasher|lave-vaisselle|Spülmaschine|lavastoviglie|lavavajillas|lava-louças|посудомойка
+3|rolling pin|rouleau à pâtisserie|Nudelholz|mattarello|rodillo|rolo de massa|скалка
+3|fire extinguisher|extincteur|Feuerlöscher|estintore|extintor|extintor|огнетушитель
+3|bunk bed|lits superposés|Etagenbett|letto a castello|litera|beliche|двухъярусная кровать
+3|coat hanger|cintre|Kleiderbügel|gruccia|percha|cabide|вешалка
 #clothes
 1|hat|chapeau|Hut|cappello|sombrero|chapéu|шляпа
 1|shoe|chaussure|Schuh|scarpa|zapato|sapato|ботинок
@@ -1363,6 +1489,10 @@ const BANK_SRC=`#animals
 1|glove|gant|Handschuh|guanto|guante|luva|перчатка
 1|scarf|écharpe|Schal|sciarpa|bufanda|cachecol|шарф
 1|cap|casquette|Mütze|berretto|gorra|boné|кепка
+1|coat|manteau|Mantel|cappotto|abrigo|casaco|пальто
+1|shorts|short|kurze Hose|pantaloncini|pantalón corto|bermuda|шорты
+1|sweater|pull|Pullover|maglione|jersey|suéter|свитер
+1|pocket|poche|Hosentasche|tasca|bolsillo|bolso|карман
 2|trousers|pantalon|Hose|pantaloni|pantalones|calça|брюки
 2|skirt|jupe|Rock|gonna|falda|saia|юбка
 2|boots|bottes|Stiefel|stivali|botas|botas|сапоги
@@ -1378,6 +1508,19 @@ const BANK_SRC=`#animals
 2|mittens|moufles|Fäustlinge|muffole|manoplas|luvas sem dedos|варежки
 2|handbag|sac à main|Handtasche|borsetta|bolso|bolsa|сумочка
 2|slippers|chaussons|Hausschuhe|pantofole|zapatillas|chinelos|тапочки
+2|hoodie|sweat à capuche|Kapuzenpulli|felpa con cappuccio|sudadera|moletom|худи
+2|jeans|jean|Jeans|jeans|vaqueros|calça jeans|джинсы
+2|sandals|sandales|Sandalen|sandali|sandalias|sandálias|сандалии
+2|beanie|bonnet|Wollmütze|berretto di lana|gorro de lana|touca|вязаная шапка
+2|flip-flops|tongs|Flip-Flops|infradito|chanclas|chinelo de dedo|шлёпанцы
+2|bathrobe|peignoir|Bademantel|accappatoio|albornoz|roupão|банный халат
+2|bracelet|bracelet|Armband|braccialetto|pulsera|pulseira|браслет
+2|wallet|portefeuille|Geldbörse|portafoglio|billetera|carteira|кошелёк
+2|kimono|kimono|Kimono|kimono|kimono|quimono|кимоно
+2|uniform|uniforme|Uniform|divisa|uniforme|uniforme|униформа
+2|cowboy hat|chapeau de cowboy|Cowboyhut|cappello da cowboy|sombrero vaquero|chapéu de caubói|ковбойская шляпа
+2|rubber boots|bottes en caoutchouc|Gummistiefel|stivali di gomma|botas de agua|galochas|резиновые сапоги
+2|cape|cape|Umhang|mantello|capa|capa|накидка
 3|raincoat|imperméable|Regenmantel|impermeabile|chubasquero|capa de chuva|дождевик
 3|bow tie|nœud papillon|Fliege|papillon|pajarita|gravata-borboleta|галстук-бабочка
 3|high heels|talons hauts|Stöckelschuhe|tacchi alti|tacones|salto alto|туфли на каблуке
@@ -1390,6 +1533,17 @@ const BANK_SRC=`#animals
 3|button|bouton|Knopf|bottone|botón|botão|пуговица
 3|top hat|haut-de-forme|Zylinder|cilindro|chistera|cartola|цилиндр
 3|wristwatch|montre|Armbanduhr|orologio da polso|reloj de pulsera|relógio de pulso|наручные часы
+3|tuxedo|smoking|Smoking|smoking|esmoquin|smoking|смокинг
+3|cardigan|gilet|Strickjacke|cardigan|chaqueta de punto|cardigã|кардиган
+3|poncho|poncho|Poncho|poncho|poncho|poncho|пончо
+3|shoelace|lacet|Schnürsenkel|laccio|cordón|cadarço|шнурок
+3|tutu|tutu|Tutu|tutù|tutú|tutu|балетная пачка
+3|wetsuit|combinaison de plongée|Neoprenanzug|muta da sub|traje de neopreno|roupa de mergulho|гидрокостюм
+3|ski goggles|masque de ski|Skibrille|maschera da sci|gafas de esquí|óculos de esqui|горнолыжная маска
+3|safety pin|épingle à nourrice|Sicherheitsnadel|spilla da balia|imperdible|alfinete de segurança|английская булавка
+3|eye patch|cache-œil|Augenklappe|benda sull'occhio|parche en el ojo|tapa-olho|повязка на глаз
+3|veil|voile de mariée|Brautschleier|velo da sposa|velo de novia|véu de noiva|фата
+3|nightgown|chemise de nuit|Nachthemd|camicia da notte|camisón|camisola|ночная рубашка
 #nature
 1|sun|soleil|Sonne|sole|sol|sol|солнце
 1|moon|lune|Mond|luna|luna|lua|луна
@@ -1404,6 +1558,11 @@ const BANK_SRC=`#animals
 1|mountain|montagne|Berg|montagna|montaña|montanha|гора
 1|sea|mer|Meer|mare|mar|mar|море
 1|fire|feu|Feuer|fuoco|fuego|fogo|огонь
+1|grass|herbe|Gras|erba|hierba|grama|трава
+1|hill|colline|Hügel|collina|colina|colina|холм
+1|lake|lac|See|lago|lago|lago|озеро
+1|branch|branche|Ast|ramo|rama|galho|ветка
+1|nest|nid|Nest|nido|nido|ninho|гнездо
 2|lightning|éclair|Blitz|fulmine|rayo|raio|молния
 2|snowflake|flocon de neige|Schneeflocke|fiocco di neve|copo de nieve|floco de neve|снежинка
 2|volcano|volcan|Vulkan|vulcano|volcán|vulcão|вулкан
@@ -1420,6 +1579,19 @@ const BANK_SRC=`#animals
 2|wind|vent|Wind|vento|viento|vento|ветер
 2|puddle|flaque|Pfütze|pozzanghera|charco|poça|лужа
 2|desert|désert|Wüste|deserto|desierto|deserto|пустыня
+2|bush|buisson|Busch|cespuglio|arbusto|arbusto|куст
+2|tree stump|souche|Baumstumpf|ceppo|tocón|toco de árvore|пень
+2|meadow|prairie|Wiese|prato|prado|prado|луг
+2|four-leaf clover|trèfle à quatre feuilles|vierblättriges Kleeblatt|quadrifoglio|trébol de cuatro hojas|trevo de quatro folhas|четырёхлистный клевер
+2|tulip|tulipe|Tulpe|tulipano|tulipán|tulipa|тюльпан
+2|hail|grêle|Hagel|grandine|granizo|granizo|град
+2|oak tree|chêne|Eiche|quercia|roble|carvalho|дуб
+2|cliff|falaise|Klippe|scogliera|acantilado|penhasco|утёс
+2|sunrise|lever du soleil|Sonnenaufgang|alba|amanecer|nascer do sol|рассвет
+2|hurricane|ouragan|Hurrikan|uragano|huracán|furacão|ураган
+2|seaweed|algues|Seetang|alghe|algas|alga marinha|водоросли
+2|mud|boue|Schlamm|fango|barro|lama|грязь
+2|bamboo|bambou|Bambus|bambù|bambú|bambu|бамбук
 3|tornado|tornade|Tornado|tornado|tornado|tornado|торнадо
 3|cave|grotte|Höhle|grotta|cueva|caverna|пещера
 3|icicle|stalactite de glace|Eiszapfen|ghiacciolo|carámbano|pingente de gelo|сосулька
@@ -1433,6 +1605,17 @@ const BANK_SRC=`#animals
 3|thunderstorm|orage|Gewitter|temporale|tormenta|tempestade|гроза
 3|swamp|marais|Sumpf|palude|pantano|pântano|болото
 3|seashell|coquillage|Muschel|conchiglia|concha|concha|ракушка
+3|canyon|canyon|Schlucht|canyon|cañón|cânion|каньон
+3|sand dune|dune|Sanddüne|duna|duna|duna|дюна
+3|coral reef|récif de corail|Korallenriff|barriera corallina|arrecife de coral|recife de coral|коралловый риф
+3|glacier|glacier|Gletscher|ghiacciaio|glaciar|geleira|ледник
+3|water lily|nénuphar|Seerose|ninfea|nenúfar|vitória-régia|кувшинка
+3|cherry blossom|fleurs de cerisier|Kirschblüte|fiori di ciliegio|flor de cerezo|flor de cerejeira|цветущая сакура
+3|geyser|geyser|Geysir|geyser|géiser|gêiser|гейзер
+3|avalanche|avalanche|Lawine|valanga|avalancha|avalanche|лавина
+3|northern lights|aurore boréale|Polarlicht|aurora boreale|aurora boreal|aurora boreal|северное сияние
+3|oasis|oasis|Oase|oasi|oasis|oásis|оазис
+3|spider web|toile d'araignée|Spinnennetz|ragnatela|telaraña|teia de aranha|паутина
 #places
 1|house|maison|Haus|casa|casa|casa|дом
 1|castle|château|Burg|castello|castillo|castelo|замок
@@ -1444,6 +1627,10 @@ const BANK_SRC=`#animals
 1|bridge|pont|Brücke|ponte|puente|ponte|мост
 1|tent|tente|Zelt|tenda|tienda de campaña|barraca|палатка
 1|garden|jardin|Garten|giardino|jardín|jardim|сад
+1|city|ville|Stadt|città|ciudad|cidade|город
+1|road|route|Straße|strada|carretera|estrada|дорога
+1|kitchen|cuisine|Küche|cucina|cocina|cozinha|кухня
+1|bathroom|salle de bain|Badezimmer|bagno|baño|banheiro|ванная
 2|airport|aéroport|Flughafen|aeroporto|aeropuerto|aeroporto|аэропорт
 2|library|bibliothèque|Bibliothek|biblioteca|biblioteca|biblioteca|библиотека
 2|hospital|hôpital|Krankenhaus|ospedale|hospital|hospital|больница
@@ -1466,6 +1653,19 @@ const BANK_SRC=`#animals
 2|harbor|port|Hafen|porto|puerto|porto|порт
 2|train station|gare|Bahnhof|stazione|estación de tren|estação de trem|вокзал
 2|post office|bureau de poste|Post|ufficio postale|correos|correio|почта
+2|bedroom|chambre|Schlafzimmer|camera da letto|dormitorio|quarto|спальня
+2|village|village|Dorf|villaggio|pueblo|vila|деревня
+2|market|marché|Markt|mercato|mercado|feira|рынок
+2|ice rink|patinoire|Eisbahn|pista di pattinaggio|pista de hielo|pista de patinação|каток
+2|bus stop|arrêt de bus|Bushaltestelle|fermata dell'autobus|parada de autobús|ponto de ônibus|автобусная остановка
+2|aquarium|aquarium|Aquarium|acquario|acuario|aquário|аквариум
+2|barn|grange|Scheune|fienile|granero|celeiro|амбар
+2|attic|grenier|Dachboden|soffitta|desván|sótão|чердак
+2|jungle|jungle|Dschungel|giungla|selva|selva|джунгли
+2|pharmacy|pharmacie|Apotheke|farmacia|farmacia|farmácia|аптека
+2|parking lot|parking|Parkplatz|parcheggio|aparcamiento|estacionamento|парковка
+2|garage|garage|Garage|garage|garaje|garagem|гараж
+2|tunnel|tunnel|Tunnel|galleria|túnel|túnel|тоннель
 3|space station|station spatiale|Raumstation|stazione spaziale|estación espacial|estação espacial|космическая станция
 3|campsite|camping|Zeltplatz|campeggio|camping|acampamento|кемпинг
 3|subway|métro|U-Bahn|metropolitana|metro|metrô|метро
@@ -1482,6 +1682,15 @@ const BANK_SRC=`#animals
 3|graveyard|cimetière|Friedhof|cimitero|cementerio|cemitério|кладбище
 3|dentist's office|cabinet du dentiste|Zahnarztpraxis|studio dentistico|consulta del dentista|consultório de dentista|кабинет стоматолога
 3|underwater city|ville sous-marine|Unterwasserstadt|città sottomarina|ciudad submarina|cidade submarina|подводный город
+3|maze|labyrinthe|Labyrinth|labirinto|laberinto|labirinto|лабиринт
+3|ruins|ruines|Ruinen|rovine|ruinas|ruínas|руины
+3|observatory|observatoire|Sternwarte|osservatorio|observatorio|observatório|обсерватория
+3|water park|parc aquatique|Wasserpark|parco acquatico|parque acuático|parque aquático|аквапарк
+3|laundromat|laverie|Waschsalon|lavanderia|lavandería|lavanderia|прачечная
+3|construction site|chantier|Baustelle|cantiere|obra|canteiro de obras|стройка
+3|Great Wall of China|Grande Muraille de Chine|Chinesische Mauer|Grande Muraglia|Gran Muralla China|Grande Muralha da China|Великая Китайская стена
+3|Statue of Liberty|statue de la Liberté|Freiheitsstatue|Statua della Libertà|Estatua de la Libertad|Estátua da Liberdade|статуя Свободы
+3|Leaning Tower of Pisa|tour de Pise|Schiefer Turm von Pisa|Torre di Pisa|Torre de Pisa|Torre de Pisa|Пизанская башня
 #transport
 1|car|voiture|Auto|macchina|coche|carro|машина
 1|bus|bus|Bus|autobus|autobús|ônibus|автобус
@@ -1490,6 +1699,8 @@ const BANK_SRC=`#animals
 1|plane|avion|Flugzeug|aereo|avión|avião|самолёт
 1|bicycle|vélo|Fahrrad|bicicletta|bicicleta|bicicleta|велосипед
 1|rocket|fusée|Rakete|razzo|cohete|foguete|ракета
+1|van|camionnette|Lieferwagen|furgone|furgoneta|van|фургон
+1|wheel|roue|Rad|ruota|rueda|roda|колесо
 2|helicopter|hélicoptère|Hubschrauber|elicottero|helicóptero|helicóptero|вертолёт
 2|tractor|tracteur|Traktor|trattore|tractor|trator|трактор
 2|motorbike|moto|Motorrad|moto|moto|moto|мотоцикл
@@ -1504,6 +1715,20 @@ const BANK_SRC=`#animals
 2|sailboat|voilier|Segelboot|barca a vela|velero|veleiro|парусник
 2|police car|voiture de police|Polizeiauto|auto della polizia|coche de policía|carro de polícia|полицейская машина
 2|tram|tramway|Straßenbahn|tram|tranvía|bonde|трамвай
+2|race car|voiture de course|Rennwagen|auto da corsa|coche de carreras|carro de corrida|гоночная машина
+2|garbage truck|camion poubelle|Müllauto|camion della spazzatura|camión de basura|caminhão de lixo|мусоровоз
+2|school bus|bus scolaire|Schulbus|scuolabus|autobús escolar|ônibus escolar|школьный автобус
+2|ferry|ferry|Fähre|traghetto|ferri|balsa|паром
+2|tow truck|dépanneuse|Abschleppwagen|carro attrezzi|grúa|guincho|эвакуатор
+2|unicycle|monocycle|Einrad|monociclo|monociclo|monociclo|моноцикл
+2|go-kart|kart|Gokart|go-kart|kart|kart|карт
+2|jet ski|jet-ski|Jetski|moto d'acqua|moto de agua|jet ski|гидроцикл
+2|speedboat|hors-bord|Schnellboot|motoscafo|lancha|lancha|катер
+2|rowing boat|barque|Ruderboot|barca a remi|bote de remos|barco a remo|вёсельная лодка
+2|horse carriage|calèche|Kutsche|carrozza|carruaje|carruagem|карета
+2|camper van|camping-car|Wohnmobil|camper|autocaravana|motorhome|дом на колёсах
+2|raft|radeau|Floß|zattera|balsa|jangada|плот
+2|paper plane|avion en papier|Papierflieger|aeroplanino di carta|avión de papel|aviãozinho de papel|бумажный самолётик
 3|submarine|sous-marin|U-Boot|sottomarino|submarino|submarino|подводная лодка
 3|canoe|canoë|Kanu|canoa|canoa|canoa|каноэ
 3|parachute|parachute|Fallschirm|paracadute|paracaídas|paraquedas|парашют
@@ -1518,6 +1743,16 @@ const BANK_SRC=`#animals
 3|flying saucer|soucoupe volante|fliegende Untertasse|disco volante|platillo volante|disco voador|летающая тарелка
 3|stroller|poussette|Kinderwagen|passeggino|carrito de bebé|carrinho de bebê|коляска
 3|tandem bike|tandem|Tandem|tandem|tándem|bicicleta dupla|тандем
+3|double-decker bus|bus à impériale|Doppeldeckerbus|autobus a due piani|autobús de dos pisos|ônibus de dois andares|двухэтажный автобус
+3|forklift|chariot élévateur|Gabelstapler|muletto|carretilla elevadora|empilhadeira|погрузчик
+3|glider|planeur|Segelflugzeug|aliante|planeador|planador|планер
+3|airship|dirigeable|Luftschiff|dirigibile|dirigible|dirigível|дирижабль
+3|limousine|limousine|Limousine|limousine|limusina|limusine|лимузин
+3|snowmobile|motoneige|Schneemobil|motoslitta|moto de nieve|moto de neve|снегоход
+3|gondola|gondole|venezianische Gondel|gondola|góndola|gôndola|гондола
+3|rickshaw|pousse-pousse|Rikscha|risciò|rickshaw|riquixá|рикша
+3|space shuttle|navette spatiale|Raumfähre|navetta spaziale|transbordador espacial|ônibus espacial|космический шаттл
+3|seaplane|hydravion|Wasserflugzeug|idrovolante|hidroavión|hidroavião|гидросамолёт
 #jobs
 1|doctor|médecin|Arzt|dottore|médico|médico|врач
 1|teacher|professeur|Lehrer|insegnante|profesor|professor|учитель
@@ -1526,6 +1761,8 @@ const BANK_SRC=`#animals
 1|queen|reine|Königin|regina|reina|rainha|королева
 1|clown|clown|Clown|pagliaccio|payaso|palhaço|клоун
 1|cook|cuisinier|Koch|cuoco|cocinero|cozinheiro|повар
+1|baker|boulanger|Bäcker|panettiere|panadero|padeiro|пекарь
+1|student|élève|Schüler|studente|estudiante|aluno|ученик
 2|firefighter|pompier|Feuerwehrmann|pompiere|bombero|bombeiro|пожарный
 2|police officer|policier|Polizist|poliziotto|policía|policial|полицейский
 2|astronaut|astronaute|Astronaut|astronauta|astronauta|astronauta|космонавт
@@ -1542,6 +1779,21 @@ const BANK_SRC=`#animals
 2|knight|chevalier|Ritter|cavaliere|caballero|cavaleiro|рыцарь
 2|ninja|ninja|Ninja|ninja|ninja|ninja|ниндзя
 2|mail carrier|facteur|Briefträger|postino|cartero|carteiro|почтальон
+2|vet|vétérinaire|Tierarzt|veterinario|veterinario|veterinário|ветеринар
+2|fisherman|pêcheur|Fischer|pescatore|pescador|pescador|рыбак
+2|gardener|jardinier|Gärtner|giardiniere|jardinero|jardineiro|садовник
+2|plumber|plombier|Klempner|idraulico|fontanero|encanador|сантехник
+2|electrician|électricien|Elektriker|elettricista|electricista|eletricista|электрик
+2|carpenter|menuisier|Tischler|falegname|carpintero|marceneiro|плотник
+2|butcher|boucher|Metzger|macellaio|carnicero|açougueiro|мясник
+2|cashier|caissier|Kassierer|cassiere|cajero|caixa de supermercado|кассир
+2|tailor|tailleur|Schneider|sarto|sastre|alfaiate|портной
+2|sailor|marin|Seemann|marinaio|marinero|marinheiro|моряк
+2|judge|juge|Richter|giudice|juez|juiz|судья в суде
+2|reporter|journaliste|Reporter|giornalista|periodista|repórter|репортёр
+2|bus driver|chauffeur de bus|Busfahrer|autista dell'autobus|conductor de autobús|motorista de ônibus|водитель автобуса
+2|barber|barbier|Barbier|barbiere|barbero|barbeiro|барбер
+2|dancer|danseur|Tänzer|ballerino|bailarín|dançarino|танцор
 3|dentist|dentiste|Zahnarzt|dentista|dentista|dentista|стоматолог
 3|hairdresser|coiffeur|Friseur|parrucchiere|peluquero|cabeleireiro|парикмахер
 3|scientist|scientifique|Forscher|scienziato|científico|cientista|учёный
@@ -1557,12 +1809,25 @@ const BANK_SRC=`#animals
 3|lumberjack|bûcheron|Holzfäller|taglialegna|leñador|lenhador|лесоруб
 3|bride|mariée|Braut|sposa|novia|noiva|невеста
 3|snowboarder|snowboardeur|Snowboarder|snowboarder|snowboarder|snowboarder|сноубордист
+3|zookeeper|gardien de zoo|Tierpfleger|guardiano dello zoo|cuidador del zoo|tratador de zoológico|смотритель зоопарка
+3|architect|architecte|Architekt|architetto|arquitecto|arquiteto|архитектор
+3|surgeon|chirurgien|Chirurg|chirurgo|cirujano|cirurgião|хирург
+3|window cleaner|laveur de vitres|Fensterputzer|lavavetri|limpiacristales|limpador de janelas|мойщик окон
+3|deep-sea diver|scaphandrier|Tiefseetaucher|palombaro|buzo|mergulhador|водолаз
+3|chimney sweep|ramoneur|Schornsteinfeger|spazzacamino|deshollinador|limpador de chaminés|трубочист
+3|tour guide|guide touristique|Fremdenführer|guida turistica|guía turístico|guia turístico|экскурсовод
+3|weather forecaster|présentateur météo|Wetteransager|meteorologo|hombre del tiempo|apresentador do tempo|синоптик
+3|conductor|chef d'orchestre|Dirigent|direttore d'orchestra|director de orquesta|maestro|дирижёр
+3|programmer|programmeur|Programmierer|programmatore|programador|programador|программист
+3|explorer|explorateur|Entdecker|esploratore|explorador|explorador|исследователь
+3|mime|mime|Pantomime|mimo|mimo|mímico|мим
 #sports
 1|football|football|Fußball|calcio|fútbol|futebol|футбол
 1|tennis|tennis|Tennis|tennis|tenis|tênis|теннис
 1|swimming|natation|Schwimmen|nuoto|natación|natação|плавание
 1|skiing|ski|Skifahren|sci|esquí|esqui|лыжи
 1|dice|dé|Würfel|dado|dado|dado|кубик
+1|racket|raquette|Tennisschläger|racchetta|raqueta|raquete|ракетка
 2|basketball|basket|Basketball|pallacanestro|baloncesto|basquete|баскетбол
 2|volleyball|volley|Volleyball|pallavolo|voleibol|vôlei|волейбол
 2|golf|golf|Golf|golf|golf|golfe|гольф
@@ -1580,6 +1845,21 @@ const BANK_SRC=`#animals
 2|bowling|bowling|Bowling|bowling|bolos|boliche|боулинг
 2|hockey|hockey|Eishockey|hockey|hockey|hóquei|хоккей
 2|karate|karaté|Karate|karate|kárate|caratê|карате
+2|cycling|cyclisme|Radrennen|ciclismo|ciclismo|ciclismo|велоспорт
+2|yoga|yoga|Yoga|yoga|yoga|ioga|йога
+2|rugby|rugby|Rugby|rugby|rugby|rúgbi|регби
+2|badminton|badminton|Badminton|badminton|bádminton|badminton|бадминтон
+2|darts|fléchettes|Darts|freccette|dardos|dardos|дартс
+2|kayaking|kayak|Kajakfahren|kayak|kayak|caiaque|каякинг
+2|dumbbell|haltère|Hantel|manubrio|mancuerna|haltere|гантель
+2|trampoline|trampoline|Trampolin|trampolino elastico|cama elástica|cama elástica|батут
+2|frisbee|frisbee|Frisbee|frisbee|frisbi|frisbee|фрисби
+2|mini golf|minigolf|Minigolf|minigolf|minigolf|minigolfe|мини-гольф
+2|billiards|billard|Billard|biliardo|billar|sinuca|бильярд
+2|marbles|billes|Murmeln|biglie|canicas|bolinhas de gude|стеклянные шарики
+2|board game|jeu de société|Brettspiel|gioco da tavolo|juego de mesa|jogo de tabuleiro|настольная игра
+2|stopwatch|chronomètre|Stoppuhr|cronometro|cronómetro|cronômetro|секундомер
+2|hopscotch|marelle|Himmel und Hölle|gioco della campana|rayuela|amarelinha|классики
 3|archery|tir à l'arc|Bogenschießen|tiro con l'arco|tiro con arco|tiro com arco|стрельба из лука
 3|fishing rod|canne à pêche|Angel|canna da pesca|caña de pescar|vara de pesca|удочка
 3|table tennis|ping-pong|Tischtennis|ping-pong|ping-pong|pingue-pongue|настольный теннис
@@ -1597,12 +1877,27 @@ const BANK_SRC=`#animals
 3|seesaw|balançoire à bascule|Wippe|altalena a bilico|balancín|gangorra|качели-балансир
 3|swing|balançoire|Schaukel|altalena|columpio|balanço|качели
 3|slide|toboggan|Rutsche|scivolo|tobogán|escorregador|горка
+3|fencing|escrime|Fechten|scherma|esgrima|esgrima|фехтование
+3|wrestling|lutte|Ringen|lotta|lucha libre|luta livre|борьба
+3|cricket|cricket|Cricket|cricket|críquet|críquete|крикет
+3|water polo|water-polo|Wasserball|pallanuoto|waterpolo|polo aquático|водное поло
+3|scoreboard|tableau des scores|Anzeigetafel|tabellone|marcador|placar|табло
+3|pole vault|saut à la perche|Stabhochsprung|salto con l'asta|salto con pértiga|salto com vara|прыжок с шестом
+3|relay race|course de relais|Staffellauf|staffetta|carrera de relevos|corrida de revezamento|эстафета
+3|synchronized swimming|natation synchronisée|Synchronschwimmen|nuoto sincronizzato|natación sincronizada|nado sincronizado|синхронное плавание
+3|bungee jumping|saut à l'élastique|Bungeespringen|bungee jumping|puenting|bungee jump|банджи-джампинг
+3|penalty kick|penalty|Elfmeter|calcio di rigore|penalti|pênalti|пенальти
+3|Olympic torch|flamme olympique|olympische Fackel|fiaccola olimpica|antorcha olímpica|tocha olímpica|олимпийский факел
+3|cheerleader|pom-pom girl|Cheerleader|cheerleader|animadora|líder de torcida|чирлидерша
+3|water skiing|ski nautique|Wasserski|sci nautico|esquí acuático|esqui aquático|водные лыжи
 #hobbies
 1|guitar|guitare|Gitarre|chitarra|guitarra|violão|гитара
 1|drum|tambour|Trommel|tamburo|tambor|tambor|барабан
 1|piano|piano|Klavier|pianoforte|piano|piano|пианино
 1|paintbrush|pinceau|Pinsel|pennello|pincel|pincel|кисточка
 1|song|chanson|Lied|canzone|canción|canção|песня
+1|radio|radio|Radio|radio|radio|rádio|радио
+1|crayons|crayons de couleur|Buntstifte|pastelli|lápices de colores|lápis de cor|цветные карандаши
 2|violin|violon|Geige|violino|violín|violino|скрипка
 2|trumpet|trompette|Trompete|tromba|trompeta|trompete|труба
 2|microphone|micro|Mikrofon|microfono|micrófono|microfone|микрофон
@@ -1616,6 +1911,21 @@ const BANK_SRC=`#animals
 2|easel|chevalet|Staffelei|cavalletto|caballete|cavalete|мольберт
 2|sandcastle|château de sable|Sandburg|castello di sabbia|castillo de arena|castelo de areia|замок из песка
 2|snowman|bonhomme de neige|Schneemann|pupazzo di neve|muñeco de nieve|boneco de neve|снеговик
+2|xylophone|xylophone|Xylofon|xilofono|xilófono|xilofone|ксилофон
+2|tambourine|tambourin|Tamburin|tamburello|pandereta|pandeiro|бубен
+2|modeling clay|pâte à modeler|Knete|plastilina|plastilina|massinha|пластилин
+2|cello|violoncelle|Cello|violoncello|violonchelo|violoncelo|виолончель
+2|banjo|banjo|Banjo|banjo|banjo|banjo|банджо
+2|bagpipes|cornemuse|Dudelsack|cornamusa|gaita|gaita de foles|волынка
+2|triangle|triangle|Triangel|triangolo|triángulo|triângulo|треугольник
+2|harmonica|harmonica|Mundharmonika|armonica|armónica|gaita|губная гармошка
+2|record player|tourne-disque|Plattenspieler|giradischi|tocadiscos|toca-discos|проигрыватель
+2|music note|note de musique|Musiknote|nota musicale|nota musical|nota musical|нота
+2|concert|concert|Konzert|concerto|concierto|show|концерт
+2|yo-yo|yo-yo|Jo-Jo|yo-yo|yoyó|ioiô|йо-йо
+2|comic book|bande dessinée|Comic|fumetto|cómic|história em quadrinhos|комикс
+2|crossword|mots croisés|Kreuzworträtsel|cruciverba|crucigrama|palavras cruzadas|кроссворд
+2|graffiti|graffiti|Graffiti|graffiti|grafiti|grafite|граффити
 3|accordion|accordéon|Akkordeon|fisarmonica|acordeón|acordeão|аккордеон
 3|saxophone|saxophone|Saxofon|sassofono|saxofón|saxofone|саксофон
 3|orchestra|orchestre|Orchester|orchestra|orquesta|orquestra|оркестр
@@ -1630,6 +1940,16 @@ const BANK_SRC=`#animals
 3|DJ|DJ|DJ|DJ|DJ|DJ|диджей
 3|selfie stick|perche à selfie|Selfie-Stick|bastone per selfie|palo selfie|pau de selfie|палка для селфи
 3|treasure map|carte au trésor|Schatzkarte|mappa del tesoro|mapa del tesoro|mapa do tesouro|карта сокровищ
+3|sewing machine|machine à coudre|Nähmaschine|macchina da cucire|máquina de coser|máquina de costura|швейная машинка
+3|pottery|poterie|Töpfern|ceramica|cerámica|cerâmica|гончарное дело
+3|model train|train miniature|Modelleisenbahn|trenino elettrico|tren de juguete|trenzinho de brinquedo|игрушечная железная дорога
+3|metal detector|détecteur de métaux|Metalldetektor|metal detector|detector de metales|detector de metais|металлоискатель
+3|ventriloquist|ventriloque|Bauchredner|ventriloquo|ventrílocuo|ventríloquo|чревовещатель
+3|rock band|groupe de rock|Rockband|gruppo rock|banda de rock|banda de rock|рок-группа
+3|air guitar|air guitar|Luftgitarre|chitarra immaginaria|guitarra invisible|guitarra imaginária|воображаемая гитара
+3|sheet music|partition|Notenblatt|spartito|partitura|partitura|ноты
+3|calligraphy|calligraphie|Kalligrafie|calligrafia|caligrafía|caligrafia|каллиграфия
+3|tap dancing|claquettes|Stepptanz|tip tap|claqué|sapateado|чечётка
 #actions
 1|sleeping|dormir|schlafen|dormire|dormir|dormir|спать
 1|running|courir|rennen|correre|correr|correr|бежать
@@ -1643,6 +1963,10 @@ const BANK_SRC=`#animals
 1|drinking|boire|trinken|bere|beber|beber|пить
 1|waving|saluer|winken|salutare|saludar|acenar|махать рукой
 1|walking|marcher|gehen|camminare|caminar|andar|идти
+1|writing|écrire|schreiben|scrivere|escribir|escrever|писать
+1|smiling|sourire|lächeln|sorridere|sonreír|sorrir|улыбаться
+1|clapping|applaudir|klatschen|applaudire|aplaudir|aplaudir|хлопать в ладоши
+1|flying|voler|fliegen|volare|volar|voar|летать
 2|fishing|pêcher|angeln|pescare|pescar|pescar|рыбачить
 2|brushing teeth|se brosser les dents|Zähne putzen|lavarsi i denti|lavarse los dientes|escovar os dentes|чистить зубы
 2|juggling|jongler|jonglieren|fare il giocoliere|hacer malabares|fazer malabarismo|жонглировать
@@ -1664,6 +1988,22 @@ const BANK_SRC=`#animals
 2|washing hands|se laver les mains|Hände waschen|lavarsi le mani|lavarse las manos|lavar as mãos|мыть руки
 2|blowing bubbles|faire des bulles|Seifenblasen pusten|fare le bolle|hacer pompas|fazer bolhas de sabão|пускать пузыри
 2|watering plants|arroser les plantes|Blumen gießen|annaffiare le piante|regar las plantas|regar as plantas|поливать цветы
+2|pushing|pousser|schieben|spingere|empujar|empurrar|толкать
+2|pulling|tirer|ziehen|tirare|tirar|puxar|тянуть
+2|falling|tomber|fallen|cadere|caer|cair|падать
+2|whispering|chuchoter|flüstern|sussurrare|susurrar|sussurrar|шептать
+2|shouting|crier|schreien|urlare|gritar|gritar|кричать
+2|thinking|réfléchir|nachdenken|pensare|pensar|pensar|думать
+2|stretching|s'étirer|sich strecken|stiracchiarsi|estirarse|espreguiçar-se|потягиваться
+2|bowing|faire la révérence|sich verbeugen|inchinarsi|hacer una reverencia|fazer reverência|кланяться
+2|knocking on a door|frapper à la porte|an die Tür klopfen|bussare alla porta|llamar a la puerta|bater na porta|стучать в дверь
+2|tying shoelaces|lacer ses chaussures|Schuhe binden|allacciarsi le scarpe|atarse los cordones|amarrar o cadarço|завязывать шнурки
+2|pointing|montrer du doigt|mit dem Finger zeigen|indicare|señalar|apontar|показывать пальцем
+2|vacuuming|passer l'aspirateur|staubsaugen|passare l'aspirapolvere|pasar la aspiradora|passar aspirador|пылесосить
+2|doing the dishes|faire la vaisselle|abwaschen|lavare i piatti|fregar los platos|lavar a louça|мыть посуду
+2|getting dressed|s'habiller|sich anziehen|vestirsi|vestirse|vestir-se|одеваться
+2|blowing out candles|souffler les bougies|Kerzen auspusten|spegnere le candeline|soplar las velas|apagar as velas|задувать свечи
+2|taking a bath|prendre un bain|baden|fare il bagno|bañarse|tomar banho|принимать ванну
 3|hiccuping|avoir le hoquet|Schluckauf haben|avere il singhiozzo|tener hipo|soluçar|икать
 3|sailing|faire de la voile|segeln|andare in barca a vela|navegar a vela|velejar|плыть под парусом
 3|knitting a scarf|tricoter une écharpe|einen Schal stricken|fare la sciarpa a maglia|tejer una bufanda|tricotar um cachecol|вязать шарф
@@ -1684,6 +2024,13 @@ const BANK_SRC=`#animals
 3|hitchhiking|faire du stop|trampen|fare l'autostop|hacer autostop|pedir carona|ехать автостопом
 3|meditating|méditer|meditieren|meditare|meditar|meditar|медитировать
 3|texting|envoyer un texto|eine Nachricht schreiben|scrivere un messaggio|escribir un mensaje|mandar mensagem|писать сообщение
+3|parallel parking|faire un créneau|einparken|parcheggiare|aparcar|fazer baliza|парковаться
+3|doing a handstand|faire le poirier|Handstand machen|fare la verticale|hacer el pino|plantar bananeira|стоять на руках
+3|stargazing|observer les étoiles|Sterne beobachten|guardare le stelle|mirar las estrellas|observar as estrelas|смотреть на звёзды
+3|daydreaming|rêvasser|tagträumen|sognare ad occhi aperti|soñar despierto|sonhar acordado|мечтать
+3|running late|être en retard|zu spät kommen|essere in ritardo|llegar tarde|estar atrasado|опаздывать
+3|losing your keys|perdre ses clés|Schlüssel verlieren|perdere le chiavi|perder las llaves|perder as chaves|терять ключи
+3|moonwalking|faire le moonwalk|Moonwalk tanzen|fare il moonwalk|hacer el moonwalk|fazer o moonwalk|танцевать лунную походку
 #body
 1|eye|œil|Auge|occhio|ojo|olho|глаз
 1|nose|nez|Nase|naso|nariz|nariz|нос
@@ -1694,6 +2041,11 @@ const BANK_SRC=`#animals
 1|heart|cœur|Herz|cuore|corazón|coração|сердце
 1|happy|content|fröhlich|felice|feliz|feliz|радостный
 1|sad|triste|traurig|triste|triste|triste|грустный
+1|toe|orteil|Zeh|dito del piede|dedo del pie|dedo do pé|палец ноги
+1|lips|lèvres|Lippen|labbra|labios|lábios|губы
+1|thumb|pouce|Daumen|pollice|pulgar|polegar|большой палец
+1|neck|cou|Hals|collo|cuello|pescoço|шея
+1|hungry|affamé|hungrig|affamato|hambriento|faminto|голодный
 2|tooth|dent|Zahn|dente|diente|dente|зуб
 2|hair|cheveux|Haare|capelli|pelo|cabelo|волосы
 2|beard|barbe|Bart|barba|barba|barba|борода
@@ -1709,6 +2061,14 @@ const BANK_SRC=`#animals
 2|sick|malade|krank|malato|enfermo|doente|больной
 2|footprint|empreinte de pas|Fußabdruck|impronta|huella|pegada|след
 2|bandage|pansement|Pflaster|cerotto|tirita|curativo|пластырь
+2|shoulder|épaule|Schulter|spalla|hombro|ombro|плечо
+2|muscles|muscles|Muskeln|muscoli|músculos|músculos|мускулы
+2|chin|menton|Kinn|mento|barbilla|queixo|подбородок
+2|ponytail|queue de cheval|Pferdeschwanz|coda di cavallo|coleta|rabo de cavalo|хвостик
+2|bald|chauve|Glatze|calvo|calvo|careca|лысый
+2|excited|surexcité|aufgeregt|emozionato|emocionado|animado|взволнованный
+2|confused|perplexe|verwirrt|confuso|confundido|confuso|растерянный
+2|tattoo|tatouage|Tattoo|tatuaggio|tatuaje|tatuagem|татуировка
 3|brain|cerveau|Gehirn|cervello|cerebro|cérebro|мозг
 3|elbow|coude|Ellbogen|gomito|codo|cotovelo|локоть
 3|eyebrow|sourcil|Augenbraue|sopracciglio|ceja|sobrancelha|бровь
@@ -1723,6 +2083,16 @@ const BANK_SRC=`#animals
 3|goosebumps|chair de poule|Gänsehaut|pelle d'oca|piel de gallina|arrepio|мурашки
 3|broken arm|bras cassé|gebrochener Arm|braccio rotto|brazo roto|braço quebrado|сломанная рука
 3|wink|clin d'œil|Zwinkern|occhiolino|guiño|piscadela|подмигивание
+3|jealous|jaloux|eifersüchtig|geloso|celoso|ciumento|ревнивый
+3|nervous|nerveux|nervös|nervoso|nervioso|nervoso|нервный
+3|grumpy|grincheux|mürrisch|scontroso|gruñón|rabugento|ворчливый
+3|embarrassed|gêné|verlegen|imbarazzato|avergonzado|envergonhado|смущённый
+3|headache|mal de tête|Kopfschmerzen|mal di testa|dolor de cabeza|dor de cabeça|головная боль
+3|sunburn|coup de soleil|Sonnenbrand|scottatura|quemadura solar|queimadura de sol|солнечный ожог
+3|heartbeat|battement de cœur|Herzschlag|battito del cuore|latido del corazón|batimento cardíaco|сердцебиение
+3|black eye|œil au beurre noir|blaues Auge|occhio nero|ojo morado|olho roxo|синяк под глазом
+3|lungs|poumons|Lunge|polmoni|pulmones|pulmões|лёгкие
+3|stomach ache|mal de ventre|Bauchschmerzen|mal di pancia|dolor de barriga|dor de barriga|боль в животе
 #fantasy
 1|ghost|fantôme|Gespenst|fantasma|fantasma|fantasma|привидение
 1|dragon|dragon|Drache|drago|dragón|dragão|дракон
@@ -1730,6 +2100,9 @@ const BANK_SRC=`#animals
 1|princess|princesse|Prinzessin|principessa|princesa|princesa|принцесса
 1|monster|monstre|Monster|mostro|monstruo|monstro|чудовище
 1|magic wand|baguette magique|Zauberstab|bacchetta magica|varita mágica|varinha mágica|волшебная палочка
+1|angel|ange|Engel|angelo|ángel|anjo|ангел
+1|sword|épée|Schwert|spada|espada|espada|меч
+1|shield|bouclier|Schild|scudo|escudo|escudo|щит
 2|unicorn|licorne|Einhorn|unicorno|unicornio|unicórnio|единорог
 2|mermaid|sirène|Meerjungfrau|sirena|sirena|sereia|русалка
 2|wizard|magicien|Zauberer|mago|mago|feiticeiro|волшебник
@@ -1746,6 +2119,18 @@ const BANK_SRC=`#animals
 2|troll|troll|Troll|troll|trol|troll|тролль
 2|magic carpet|tapis volant|fliegender Teppich|tappeto volante|alfombra mágica|tapete voador|ковёр-самолёт
 2|crystal ball|boule de cristal|Kristallkugel|sfera di cristallo|bola de cristal|bola de cristal|хрустальный шар
+2|garden gnome|nain de jardin|Gartenzwerg|nano da giardino|gnomo de jardín|anão de jardim|садовый гном
+2|dwarf|nain|Zwerg|nano|enano|anão|гном
+2|goblin|gobelin|Kobold|folletto|duende|duende|гоблин
+2|ogre|ogre|Oger|orco|ogro|ogro|огр
+2|magic potion|potion magique|Zaubertrank|pozione magica|poción mágica|poção mágica|волшебное зелье
+2|spell book|grimoire|Zauberbuch|libro degli incantesimi|libro de hechizos|livro de feitiços|книга заклинаний
+2|tooth fairy|petite souris|Zahnfee|fatina dei denti|ratoncito Pérez|fada do dente|зубная фея
+2|fairy godmother|bonne fée|gute Fee|fata madrina|hada madrina|fada madrinha|фея-крёстная
+2|wizard hat|chapeau de magicien|Zauberhut|cappello da mago|sombrero de mago|chapéu de mago|колпак волшебника
+2|dragon egg|œuf de dragon|Drachenei|uovo di drago|huevo de dragón|ovo de dragão|яйцо дракона
+2|magic mirror|miroir magique|Zauberspiegel|specchio magico|espejo mágico|espelho mágico|волшебное зеркало
+2|cauldron|chaudron|Hexenkessel|calderone|caldero|caldeirão|котёл
 3|genie in a lamp|génie de la lampe|Flaschengeist|genio della lampada|genio de la lámpara|gênio da lâmpada|джинн из лампы
 3|werewolf|loup-garou|Werwolf|lupo mannaro|hombre lobo|lobisomem|оборотень
 3|phoenix|phénix|Phönix|fenice|fénix|fênix|феникс
@@ -1762,12 +2147,24 @@ const BANK_SRC=`#animals
 3|Loch Ness monster|monstre du loch Ness|Nessie|mostro di Loch Ness|monstruo del lago Ness|monstro do Lago Ness|лох-несское чудовище
 3|cyclops|cyclope|Zyklop|ciclope|cíclope|ciclope|циклоп
 3|yeti|yéti|Yeti|yeti|yeti|ieti|снежный человек
+3|enchanted forest|forêt enchantée|Zauberwald|foresta incantata|bosque encantado|floresta encantada|волшебный лес
+3|griffin|griffon|Greif|grifone|grifo|grifo|грифон
+3|kraken|kraken|Kraken|kraken|kraken|kraken|кракен
+3|wishing well|puits à souhaits|Wunschbrunnen|pozzo dei desideri|pozo de los deseos|poço dos desejos|колодец желаний
+3|minotaur|minotaure|Minotaurus|minotauro|minotauro|minotauro|минотавр
+3|sphinx|sphinx|Sphinx|sfinge|esfinge|esfinge|сфинкс
+3|snow queen|reine des neiges|Schneekönigin|regina delle nevi|reina de las nieves|rainha da neve|Снежная королева
+3|pumpkin carriage|carrosse citrouille|Kürbiskutsche|carrozza di zucca|carroza de calabaza|carruagem de abóbora|карета из тыквы
+3|leprechaun|farfadet|Leprechaun|leprecauno|leprechaun|leprechaun|лепрекон
+3|sea serpent|serpent de mer|Seeschlange|serpente marino|serpiente marina|serpente marinha|морской змей
 #holiday
 1|Christmas tree|sapin de Noël|Weihnachtsbaum|albero di Natale|árbol de Navidad|árvore de Natal|ёлка
 1|Santa Claus|Père Noël|Weihnachtsmann|Babbo Natale|Papá Noel|Papai Noel|Дед Мороз
 1|present|paquet cadeau|Päckchen|pacco regalo|paquete de regalo|embrulho|подарочная коробка
 1|fireworks|feu d'artifice|Feuerwerk|fuochi d'artificio|fuegos artificiales|fogos de artifício|салют
 1|Easter egg|œuf de Pâques|Osterei|uovo di Pasqua|huevo de Pascua|ovo de Páscoa|пасхальное яйцо
+1|suitcase|valise|Koffer|valigia|maleta|mala|чемодан
+1|postcard|carte postale|Postkarte|cartolina|postal|cartão-postal|открытка
 2|Easter bunny|lapin de Pâques|Osterhase|coniglietto pasquale|conejo de Pascua|coelho da Páscoa|пасхальный кролик
 2|jack-o'-lantern|citrouille d'Halloween|Kürbislaterne|zucca di Halloween|calabaza de Halloween|abóbora de Halloween|тыква с лицом
 2|costume|déguisement|Kostüm|costume|disfraz|fantasia|маскарадный костюм
@@ -1784,6 +2181,19 @@ const BANK_SRC=`#animals
 2|wreath|couronne de Noël|Adventskranz|ghirlanda di Natale|corona navideña|guirlanda de Natal|рождественский венок
 2|sparkler|cierge magique|Wunderkerze|stellina|bengala|estrelinha|бенгальский огонь
 2|lantern|lanterne|Laterne|lanterna|farolillo|lanterna|фонарик
+2|Christmas lights|guirlande lumineuse|Lichterkette|luci di Natale|luces de Navidad|pisca-pisca|гирлянда
+2|gift wrap|papier cadeau|Geschenkpapier|carta da regalo|papel de regalo|papel de presente|подарочная бумага
+2|party popper|lance-confettis|Konfettikanone|spara coriandoli|lanzaconfeti|lança-confete|хлопушка
+2|birthday party|fête d'anniversaire|Geburtstagsparty|festa di compleanno|fiesta de cumpleaños|festa de aniversário|вечеринка в день рождения
+2|witch hat|chapeau de sorcière|Hexenhut|cappello da strega|sombrero de bruja|chapéu de bruxa|шляпа ведьмы
+2|snowball fight|bataille de boules de neige|Schneeballschlacht|battaglia di palle di neve|guerra de bolas de nieve|guerra de bolas de neve|игра в снежки
+2|Christmas star|étoile de Noël|Weihnachtsstern|stella di Natale|estrella de Navidad|estrela de Natal|рождественская звезда
+2|bauble|boule de Noël|Christbaumkugel|pallina di Natale|bola de Navidad|bola de Natal|ёлочный шар
+2|bouquet|bouquet de fleurs|Blumenstrauß|mazzo di fiori|ramo de flores|buquê|букет
+2|souvenir|souvenir|Andenken|souvenir|recuerdo|lembrancinha|сувенир
+2|deck chair|transat|Liegestuhl|sdraio|tumbona|espreguiçadeira|шезлонг
+2|beach ball|ballon de plage|Strandball|pallone da spiaggia|pelota de playa|bola de praia|пляжный мяч
+2|Easter basket|panier de Pâques|Osterkorb|cestino pasquale|cesta de Pascua|cesta de Páscoa|пасхальная корзинка
 3|wedding|mariage|Hochzeit|matrimonio|boda|casamento|свадьба
 3|New Year|Nouvel An|Neujahr|Capodanno|Año Nuevo|Ano-Novo|Новый год
 3|Valentine's card|carte de la Saint-Valentin|Valentinskarte|biglietto di San Valentino|tarjeta de San Valentín|cartão de Dia dos Namorados|валентинка
@@ -1798,10 +2208,22 @@ const BANK_SRC=`#animals
 3|Advent calendar|calendrier de l'Avent|Adventskalender|calendario dell'Avvento|calendario de Adviento|calendário do Advento|адвент-календарь
 3|snow globe|boule à neige|Schneekugel|palla di neve|bola de nieve|globo de neve|снежный шар
 3|parade float|char de carnaval|Festwagen|carro allegorico|carroza|carro alegórico|праздничная платформа
+3|menorah|menorah|Menora|menorah|menorá|menorá|ханукия
+3|Diwali lamp|lampe de Diwali|Diwali-Lampe|lampada di Diwali|lámpara de Diwali|lamparina de Diwali|лампа Дивали
+3|dragon dance|danse du dragon|Drachentanz|danza del drago|danza del dragón|dança do dragão|танец дракона
+3|red envelope|enveloppe rouge|roter Umschlag|busta rossa|sobre rojo|envelope vermelho|красный конверт
+3|graduation cap|toque de diplômé|Doktorhut|tocco|birrete|capelo|выпускная шапочка
+3|countdown|compte à rebours|Countdown|conto alla rovescia|cuenta atrás|contagem regressiva|обратный отсчёт
+3|egg hunt|chasse aux œufs|Eiersuche|caccia alle uova|búsqueda de huevos|caça aos ovos|поиск пасхальных яиц
+3|Christmas dinner|repas de Noël|Weihnachtsessen|cenone di Natale|cena de Navidad|ceia de Natal|рождественский ужин
+3|lucky cat|chat porte-bonheur|Winkekatze|gatto della fortuna|gato de la suerte|gato da sorte|манэки-нэко
 #space
 1|planet|planète|Planet|pianeta|planeta|planeta|планета
 1|Earth|Terre|Erde|Terra|Tierra|Terra|Земля
 1|astronaut helmet|casque d'astronaute|Raumhelm|casco da astronauta|casco de astronauta|capacete de astronauta|шлем космонавта
+1|half moon|demi-lune|Halbmond|mezzaluna|media luna|meia-lua|полумесяц
+1|full moon|pleine lune|Vollmond|luna piena|luna llena|lua cheia|полнолуние
+1|globe|globe|Globus|mappamondo|globo terráqueo|globo terrestre|глобус
 2|comet|comète|Komet|cometa|cometa|cometa|комета
 2|telescope|télescope|Teleskop|telescopio|telescopio|telescópio|телескоп
 2|satellite|satellite|Satellit|satellite|satélite|satélite|спутник
@@ -1811,6 +2233,17 @@ const BANK_SRC=`#animals
 2|magnet|aimant|Magnet|calamita|imán|ímã|магнит
 2|microscope|microscope|Mikroskop|microscopio|microscopio|microscópio|микроскоп
 2|battery|pile|Batterie|batteria|pila|pilha|батарейка
+2|Mars|Mars|Mars|Marte|Marte|Marte|Марс
+2|Jupiter|Jupiter|Jupiter|Giove|Júpiter|Júpiter|Юпитер
+2|asteroid|astéroïde|Asteroid|asteroide|asteroide|asteroide|астероид
+2|lab coat|blouse de labo|Laborkittel|camice|bata de laboratorio|jaleco|лабораторный халат
+2|safety goggles|lunettes de protection|Schutzbrille|occhiali protettivi|gafas de protección|óculos de proteção|защитные очки
+2|flask|fiole|Glaskolben|beuta|matraz|frasco de laboratório|колба
+2|crystal|cristal|Kristall|cristallo|cristal|cristal|кристалл
+2|wind turbine|éolienne|Windrad|pala eolica|aerogenerador|turbina eólica|ветряк
+2|rocket launch|lancement de fusée|Raketenstart|lancio del razzo|lanzamiento de cohete|lançamento de foguete|запуск ракеты
+2|stethoscope|stéthoscope|Stethoskop|stetoscopio|estetoscopio|estetoscópio|стетоскоп
+2|x-ray|radiographie|Röntgenbild|radiografia|radiografía|raio-x|рентгеновский снимок
 3|black hole|trou noir|schwarzes Loch|buco nero|agujero negro|buraco negro|чёрная дыра
 3|galaxy|galaxie|Galaxie|galassia|galaxia|galáxia|галактика
 3|solar eclipse|éclipse solaire|Sonnenfinsternis|eclissi solare|eclipse solar|eclipse solar|солнечное затмение
@@ -1828,7 +2261,150 @@ const BANK_SRC=`#animals
 3|rainbow prism|prisme|Prisma|prisma|prisma|prisma|призма
 3|dinosaur fossil|fossile de dinosaure|Dinosaurierfossil|fossile di dinosauro|fósil de dinosaurio|fóssil de dinossauro|скелет динозавра
 3|thermometer|thermomètre|Thermometer|termometro|termómetro|termômetro|градусник
-3|compass|boussole|Kompass|bussola|brújula|bússola|компас`;
+3|compass|boussole|Kompass|bussola|brújula|bússola|компас
+3|launch pad|pas de tir|Startrampe|rampa di lancio|plataforma de lanzamiento|plataforma de lançamento|стартовая площадка
+3|Milky Way|Voie lactée|Milchstraße|Via Lattea|Vía Láctea|Via Láctea|Млечный Путь
+3|atom|atome|Atom|atomo|átomo|átomo|атом
+3|periodic table|tableau périodique|Periodensystem|tavola periodica|tabla periódica|tabela periódica|таблица Менделеева
+3|planetarium|planétarium|Planetarium|planetario|planetario|planetário|планетарий
+3|sundial|cadran solaire|Sonnenuhr|meridiana|reloj de sol|relógio de sol|солнечные часы
+3|mad scientist|savant fou|verrückter Wissenschaftler|scienziato pazzo|científico loco|cientista maluco|безумный учёный
+3|Neptune|Neptune|Neptun|Nettuno|Neptuno|Netuno|Нептун
+3|Big Bang|big bang|Urknall|Big Bang|Big Bang|Big Bang|Большой взрыв
+3|zero gravity|apesanteur|Schwerelosigkeit|assenza di gravità|ingravidez|gravidade zero|невесомость
+3|spacewalk|sortie dans l'espace|Weltraumspaziergang|passeggiata spaziale|paseo espacial|caminhada espacial|выход в открытый космос
+3|electricity|électricité|Strom|elettricità|electricidad|eletricidade|электричество
+#movies
+1|movie|film|Film|film|película|filme|фильм
+1|ticket|billet|Eintrittskarte|biglietto|entrada|ingresso|билет
+1|cartoon|dessin animé|Zeichentrick|cartone animato|dibujos animados|desenho animado|мультфильм
+1|emoji|émoji|Emoji|emoji|emoji|emoji|эмодзи
+1|smiley face|smiley|Smiley|faccina sorridente|carita sonriente|carinha sorridente|смайлик
+2|rock star|rock star|Rockstar|rockstar|estrella de rock|astro do rock|рок-звезда
+2|film camera|caméra|Filmkamera|cinepresa|cámara de cine|câmera de cinema|кинокамера
+2|clapperboard|clap|Filmklappe|ciak|claqueta|claquete|кинохлопушка
+2|red carpet|tapis rouge|roter Teppich|tappeto rosso|alfombra roja|tapete vermelho|красная дорожка
+2|director|réalisateur|Regisseur|regista|director de cine|diretor de cinema|режиссёр
+2|stuntman|cascadeur|Stuntman|stuntman|doble de acción|dublê|каскадёр
+2|autograph|autographe|Autogramm|autografo|autógrafo|autógrafo|автограф
+2|secret agent|agent secret|Geheimagent|agente segreto|agente secreto|agente secreto|секретный агент
+2|villain|méchant|Bösewicht|cattivo|villano|vilão|злодей
+2|3D glasses|lunettes 3D|3D-Brille|occhiali 3D|gafas 3D|óculos 3D|3D-очки
+2|movie poster|affiche de film|Filmplakat|locandina|cartel de cine|cartaz de filme|киноафиша
+2|stage|scène|Bühne|palco|escenario|palco|сцена
+2|spotlight|projecteur|Scheinwerfer|riflettore|foco|holofote|прожектор
+2|disco ball|boule à facettes|Discokugel|palla da discoteca|bola de discoteca|globo de espelhos|диско-шар
+2|comedian|humoriste|Komiker|comico|cómico|comediante|комик
+2|cameraman|caméraman|Kameramann|cameraman|camarógrafo|cinegrafista|кинооператор
+2|monster truck|monster truck|Monstertruck|monster truck|monster truck|monster truck|монстр-трак
+2|breakdance|breakdance|Breakdance|breakdance|breakdance|break|брейк-данс
+2|treasure hunt|chasse au trésor|Schatzsuche|caccia al tesoro|búsqueda del tesoro|caça ao tesouro|поиск сокровищ
+3|paparazzi|paparazzi|Paparazzi|paparazzi|paparazzi|paparazzi|папарацци
+3|talent show|télé-crochet|Talentshow|talent show|concurso de talentos|show de talentos|шоу талантов
+3|game show|jeu télévisé|Spielshow|quiz televisivo|concurso de televisión|programa de auditório|телевикторина
+3|influencer|influenceur|Influencer|influencer|influencer|influenciador|блогер
+3|podcast|podcast|Podcast|podcast|pódcast|podcast|подкаст
+3|boy band|boys band|Boyband|boy band|boy band|boy band|бойз-бэнд
+3|music video|clip|Musikvideo|videoclip|videoclip|videoclipe|клип
+3|western|western|Western|western|película del oeste|faroeste|вестерн
+3|horror movie|film d'horreur|Horrorfilm|film horror|película de terror|filme de terror|фильм ужасов
+3|car chase|course-poursuite|Verfolgungsjagd|inseguimento|persecución|perseguição de carro|погоня
+3|standing ovation|ovation|Standing Ovations|standing ovation|ovación|aplauso de pé|овация
+3|guitar solo|solo de guitare|Gitarrensolo|assolo di chitarra|solo de guitarra|solo de guitarra|гитарное соло
+3|dance battle|battle de danse|Tanzbattle|sfida di ballo|batalla de baile|batalha de dança|танцевальный баттл
+3|drive-in cinema|cinéma drive-in|Autokino|drive-in|autocine|cinema drive-in|автокинотеатр
+3|meme|mème|Meme|meme|meme|meme|мем
+3|viral video|vidéo virale|virales Video|video virale|vídeo viral|vídeo viral|вирусное видео
+3|reality show|téléréalité|Reality-Show|reality show|reality show|reality show|реалити-шоу
+#school
+1|ruler|règle|Lineal|righello|regla|régua|линейка
+1|eraser|gomme|Radiergummi|gomma|goma de borrar|borracha|ластик
+1|pen|stylo|Kugelschreiber|penna|bolígrafo|caneta|ручка
+1|notebook|cahier|Heft|quaderno|cuaderno|caderno|тетрадь
+1|blackboard|tableau noir|Tafel|lavagna|pizarra|quadro-negro|школьная доска
+1|desk|bureau|Schreibtisch|scrivania|escritorio|escrivaninha|письменный стол
+1|chalk|craie|Kreide|gesso|tiza|giz|мел
+1|glue|colle|Kleber|colla|pegamento|cola|клей
+1|map|carte|Landkarte|mappa|mapa|mapa|карта
+2|pencil sharpener|taille-crayon|Anspitzer|temperamatite|sacapuntas|apontador|точилка
+2|calculator|calculatrice|Taschenrechner|calcolatrice|calculadora|calculadora|калькулятор
+2|stapler|agrafeuse|Hefter|spillatrice|grapadora|grampeador|степлер
+2|sticky note|post-it|Haftnotiz|post-it|nota adhesiva|post-it|стикер
+2|highlighter|surligneur|Textmarker|evidenziatore|subrayador|marca-texto|маркер
+2|homework|devoirs|Hausaufgaben|compiti|deberes|lição de casa|домашнее задание
+2|report card|bulletin scolaire|Zeugnis|pagella|boletín de notas|boletim escolar|табель успеваемости
+2|exam|examen|Prüfung|esame|examen|prova|экзамен
+2|classroom|salle de classe|Klassenzimmer|aula|aula|sala de aula|класс
+2|locker|casier|Spind|armadietto|taquilla|armário|шкафчик
+2|briefcase|mallette|Aktentasche|valigetta|maletín|pasta executiva|портфель
+2|boss|patron|Chef|capo|jefe|chefe|начальник
+2|rubber stamp|tampon|Stempel|timbro|sello|carimbo|печать
+2|hole punch|perforatrice|Locher|perforatrice|perforadora|furador|дырокол
+2|name tag|badge|Namensschild|cartellino|etiqueta con nombre|crachá|бейдж
+2|diploma|diplôme|Diplom|diploma|diploma|diploma|диплом
+2|alphabet|alphabet|Alphabet|alfabeto|abecedario|alfabeto|алфавит
+2|math|maths|Mathe|matematica|matemáticas|matemática|математика
+2|folder|classeur|Ordner|cartellina|carpeta|pasta|папка
+2|sticky tape|ruban adhésif|Klebeband|nastro adesivo|cinta adhesiva|fita adesiva|скотч
+2|class photo|photo de classe|Klassenfoto|foto di classe|foto de clase|foto da turma|фото класса
+3|recess|récréation|Pause|ricreazione|recreo|recreio|перемена
+3|protractor|rapporteur|Geodreieck|goniometro|transportador|transferidor|транспортир
+3|meeting|réunion|Besprechung|riunione|reunión|reunião|совещание
+3|filing cabinet|classeur à tiroirs|Aktenschrank|schedario|archivador|arquivo|картотека
+3|coffee break|pause café|Kaffeepause|pausa caffè|pausa para el café|pausa para o café|кофе-брейк
+3|shredder|déchiqueteuse|Aktenvernichter|distruggidocumenti|trituradora de papel|fragmentadora|шредер
+3|bar chart|diagramme en barres|Balkendiagramm|grafico a barre|gráfico de barras|gráfico de barras|столбчатая диаграмма
+3|presentation|présentation|Präsentation|presentazione|presentación|apresentação|презентация
+3|school trip|sortie scolaire|Klassenfahrt|gita scolastica|excursión escolar|passeio escolar|школьная экскурсия
+3|raising your hand|lever la main|sich melden|alzare la mano|levantar la mano|levantar a mão|поднимать руку
+#tech
+1|laptop|ordinateur portable|Laptop|portatile|portátil|notebook|ноутбук
+1|keyboard|clavier|Tastatur|tastiera|teclado|teclado|клавиатура
+1|tablet|tablette|Tablet|tablet|tableta|tablet|планшет
+1|smartphone|smartphone|Smartphone|smartphone|móvil|celular|смартфон
+1|screen|écran|Bildschirm|schermo|pantalla|tela|экран
+1|microwave|micro-ondes|Mikrowelle|microonde|microondas|micro-ondas|микроволновка
+1|elevator|ascenseur|Aufzug|ascensore|ascensor|elevador|лифт
+2|computer mouse|souris d'ordinateur|Computermaus|mouse|ratón del ordenador|mouse|компьютерная мышь
+2|plug|prise électrique|Stecker|spina|enchufe|plugue|штепсельная вилка
+2|charger|chargeur|Ladegerät|caricabatterie|cargador|carregador|зарядка
+2|robot vacuum|aspirateur robot|Saugroboter|robot aspirapolvere|robot aspirador|robô aspirador|робот-пылесос
+2|video call|appel vidéo|Videoanruf|videochiamata|videollamada|chamada de vídeo|видеозвонок
+2|printer|imprimante|Drucker|stampante|impresora|impressora|принтер
+2|drone|drone|Drohne|drone|dron|drone|дрон
+2|USB stick|clé USB|USB-Stick|chiavetta USB|memoria USB|pen drive|флешка
+2|smartwatch|montre connectée|Smartwatch|smartwatch|reloj inteligente|relógio inteligente|умные часы
+2|Wi-Fi|wifi|WLAN|wi-fi|wifi|wi-fi|вайфай
+2|password|mot de passe|Passwort|password|contraseña|senha|пароль
+2|email|e-mail|E-Mail|email|correo electrónico|e-mail|электронное письмо
+2|webcam|webcam|Webcam|webcam|cámara web|webcam|веб-камера
+2|game controller|manette de jeu|Controller|controller|mando|controle de videogame|джойстик
+2|loudspeaker|haut-parleur|Lautsprecher|altoparlante|altavoz|caixa de som|колонка
+2|earbuds|écouteurs sans fil|kabellose Ohrhörer|auricolari wireless|auriculares inalámbricos|fones sem fio|наушники-вкладыши
+2|power button|bouton marche-arrêt|Einschaltknopf|tasto di accensione|botón de encendido|botão de ligar|кнопка включения
+2|low battery|batterie faible|Akku leer|batteria scarica|batería baja|bateria fraca|села батарейка
+2|QR code|QR code|QR-Code|codice QR|código QR|QR code|QR-код
+2|barcode|code-barres|Strichcode|codice a barre|código de barras|código de barras|штрихкод
+2|electric car|voiture électrique|Elektroauto|auto elettrica|coche eléctrico|carro elétrico|электромобиль
+2|text message|SMS|SMS|SMS|mensaje de texto|mensagem de texto|эсэмэска
+2|satellite dish|antenne parabolique|Satellitenschüssel|antenna parabolica|antena parabólica|antena parabólica|спутниковая тарелка
+2|walkie-talkie|talkie-walkie|Walkie-Talkie|walkie-talkie|walkie-talkie|walkie-talkie|рация
+2|vending machine|distributeur automatique|Verkaufsautomat|distributore automatico|máquina expendedora|máquina de venda automática|торговый автомат
+2|ATM|distributeur de billets|Geldautomat|bancomat|cajero automático|caixa eletrônico|банкомат
+2|escalator|escalator|Rolltreppe|scala mobile|escalera mecánica|escada rolante|эскалатор
+2|GPS|GPS|Navi|navigatore|GPS|GPS|навигатор
+2|electric scooter|trottinette électrique|E-Scooter|monopattino elettrico|patinete eléctrico|patinete elétrico|электросамокат
+2|app|appli|App|app|aplicación|aplicativo|приложение
+3|virtual reality headset|casque de réalité virtuelle|VR-Brille|visore VR|gafas de realidad virtual|óculos de realidade virtual|VR-шлем
+3|3D printer|imprimante 3D|3D-Drucker|stampante 3D|impresora 3D|impressora 3D|3D-принтер
+3|computer virus|virus informatique|Computervirus|virus informatico|virus informático|vírus de computador|компьютерный вирус
+3|loading bar|barre de chargement|Ladebalken|barra di caricamento|barra de carga|barra de carregamento|полоса загрузки
+3|self-driving car|voiture autonome|selbstfahrendes Auto|auto a guida autonoma|coche autónomo|carro autônomo|беспилотный автомобиль
+3|hologram|hologramme|Hologramm|ologramma|holograma|holograma|голограмма
+3|cyborg|cyborg|Cyborg|cyborg|cíborg|ciborgue|киборг
+3|circuit board|circuit imprimé|Platine|circuito stampato|placa de circuito|placa de circuito|микросхема
+3|screenshot|capture d'écran|Screenshot|screenshot|captura de pantalla|print de tela|скриншот
+3|download|téléchargement|Download|download|descarga|download|скачивание`;
 const WLANGS=['en','fr','de','it','es','pt-BR','ru'];
 const BANK=(()=>{const out=[];let cat='';
   for(const ln of BANK_SRC.split('\n')){if(!ln)continue;if(ln[0]==='#'){cat=ln.slice(1);continue;}
@@ -2209,6 +2785,7 @@ function route(){
   if(name!=='split'){$('#split-screen').removeAttribute('src');$('#split-draw').removeAttribute('src');}
   if(name==='split'){netDisconnect();stopTimers();const base=location.href.split('#')[0];
     $('#split-screen').src=base+'#screen';$('#split-draw').src=base+'#draw';return;}
+  document.documentElement.classList.toggle('drawing',name==='draw');
   if(name==='screen')enterScreen();
   else if(name==='draw')enterDraw();
   else{netDisconnect();stopTimers();}
@@ -2273,7 +2850,7 @@ function enterScreen(){
     if(s.lang&&s.lang!==S.lastLang){S.lastLang=s.lang;if(s.lang!==LANG){setLang(s.lang,true);return;}}renderScreen();}};
   netConnect('screen',code);
   renderScreen();
-  timers.push(setInterval(screenTick,200));
+  timers.push(setInterval(screenTick,100));audio();setTimeout(syncSnd,100);
   timers.push(setInterval(()=>{if(net.R)net.R.presence({sig:sigOf(screenList())}).catch(()=>{});},700));
   const loop=()=>{if(currentView!=='screen')return;if(S.dirty){S.dirty=false;paint($('#sc-cv'),screenList());}requestAnimationFrame(loop);};
   requestAnimationFrame(loop);
@@ -2302,13 +2879,61 @@ function qrBlock(url){
   const svg=url&&/^https?:/.test(url)?qrSvg(url):null;
   return svg?h('figure',{class:'qr'},svg,h('figcaption',{text:tr('qr.cap')})):null;
 }
+/* --- timer drama --- */
+const RMOTION=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// '' calm, 'warn' orange from 15 s (rounds over 20 s), 'low' red from 10 s, 'final' from 5 s.
+function tenseOf(left,total){return left<=0?'':left<=5000?'final':left<=10000?'low':left<=15000&&total>20000?'warn':'';}
+function popClock(el,tense){
+  if(RMOTION()||!el.animate)return;
+  el.animate([{transform:'scale('+(tense==='final'?1.4:tense?1.22:1.08)+')'},{transform:'scale(1)'}],{duration:tense?450:260,easing:'cubic-bezier(.2,.9,.3,1.3)'});
+}
+/* --- sound: made with Web Audio, no files. Only the big screen plays it. --- */
+let AC=null,sndOn=lsGet('sd-sound')!==false;
+function audio(){
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{AC=new C();AC.onstatechange=syncSnd;}catch(e){return null;}}
+  if(AC.state!=='running')AC.resume().catch(()=>{});
+  return AC;
+}
+function tone(a,o){
+  const t0=a.currentTime+(o.t||0),d=o.d||.08,osc=a.createOscillator(),g=a.createGain();
+  osc.type=o.type||'sine';osc.frequency.setValueAtTime(o.f,t0);if(o.f2)osc.frequency.exponentialRampToValueAtTime(o.f2,t0+d);
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(o.v||.2,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  osc.connect(g);g.connect(a.destination);osc.start(t0);osc.stop(t0+d+.05);
+}
+function sfx(k){
+  if(!sndOn||currentView!=='screen')return;const a=audio();if(!a||a.state!=='running')return;
+  if(k==='tick')tone(a,{f:1050,type:'triangle',d:.06,v:.22});
+  else if(k==='tock'){tone(a,{f:1480,type:'square',d:.05,v:.12});tone(a,{f:740,type:'triangle',d:.14,v:.26});}
+  else if(k==='go'){tone(a,{f:523,type:'triangle',d:.13,v:.24});tone(a,{f:784,type:'triangle',t:.13,d:.3,v:.24});}
+  else if(k==='buzz'){tone(a,{f:190,f2:110,type:'sawtooth',d:.8,v:.2});tone(a,{f:193,f2:108,type:'square',d:.8,v:.08});}
+  else if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(a,{f,type:'triangle',t:i*.09,d:i===3?.5:.14,v:.2}));
+}
+function syncSnd(){
+  const b=$('#sc-sound');if(!b)return;
+  b.setAttribute('aria-pressed',String(sndOn));
+  b.querySelector('span').textContent=tr(!sndOn?'snd.off':AC&&AC.state==='running'?'snd.on':'snd.tap');
+}
+$('#sc-sound').addEventListener('click',()=>{sndOn=!sndOn;lsSet('sd-sound',sndOn);if(sndOn){audio();setTimeout(()=>sfx('tick'),60);}syncSnd();});
+// Browsers start audio only after a tap or key press on the page; any one will do.
+for(const ev of['pointerdown','keydown'])document.addEventListener(ev,()=>{if(sndOn&&currentView==='screen'&&(!AC||AC.state!=='running')){audio();setTimeout(syncSnd,50);}},{passive:true});
+let scSec=-1,scPh='',scLeft=0,scWin='';
 function screenTick(){
-  const s=S.state;const t=$('#sc-time'),b=$('#sc-bar');
-  if(s&&s.ph==='play'){
-    const left=Math.max(0,s.left-(Date.now()-S.recvAt));
-    t.textContent=Math.ceil(left/1000);t.classList.toggle('low',left<=10000&&left>0);
-    b.style.width=(left/s.total*100)+'%';
-  }else{t.textContent='';t.classList.remove('low');b.style.width=s&&s.ph==='ready'?'100%':'0%';}
+  const s=S.state,t=$('#sc-time'),b=$('#sc-bar'),v=$('#v-screen'),ph=s?s.ph:'idle';
+  let tense='';
+  if(ph==='play'){
+    const left=Math.max(0,s.left-(Date.now()-S.recvAt)),sec=Math.ceil(left/1000);tense=tenseOf(left,s.total);
+    if(sec!==scSec){t.textContent=sec;
+      if(scSec>=0){popClock(t,tense);if(sec>0&&sec<=10)sfx(sec<=5?'tock':'tick');}
+      scSec=sec;}
+    b.style.width=(left/s.total*100)+'%';scLeft=left;
+  }else{t.textContent='';b.style.width=ph==='ready'?'100%':'0%';scSec=-1;}
+  if(t.dataset.tense!==tense){t.dataset.tense=tense;v.dataset.tense=tense;}
+  if(ph!==scPh){
+    if(ph==='play'&&scPh==='ready')sfx('go');
+    else if(ph==='reveal'&&scPh==='play'&&scLeft<1500)sfx('buzz');
+    scPh=ph;}
+  const w=ph==='reveal'&&s.winner||'';if(w&&w!==scWin&&scPh==='reveal')sfx('win');scWin=w;
 }
 function renderScreen(){
   const s=S.state;
@@ -2390,7 +3015,9 @@ new ResizeObserver(()=>{S.dirty=true;}).observe($('#sc-cv'));
 const saved=lsGet('sd-setup')||{};
 function loadCats(){
   const c=Array.isArray(saved.cats)?saved.cats.filter(x=>CATS.includes(x)):[];
-  if(c.length)return c;
+  // Categories added since this choice was saved start switched on (saves before catsSeen knew the first 15).
+  const seen=Array.isArray(saved.catsSeen)?saved.catsSeen:CATS.filter(x=>!['movies','tech','school'].includes(x));
+  if(c.length)return c.concat(CATS.filter(x=>!seen.includes(x)&&!c.includes(x)));
   const old=saved.cat==='things'?'home':saved.cat;
   return CATS.includes(old)?[old]:CATS.slice();
 }
@@ -2400,16 +3027,21 @@ const G={
   drawerIdx:0,cats:loadCats(),wordLang:typeof saved.wordLang==='string'&&STR[saved.wordLang]?saved.wordLang:'',wordId:'',roundCat:'',curWl:'en',customWord:'',
   presetId:saved.presetId||'classic',rules:saved.rules&&Array.isArray(saved.rules.tools)?Object.assign({},RDEF,saved.rules):clone(PRESETS[0].r),
   round:0,phase:'setup',word:'',revealed:[],hintsDone:0,active:[],tools:[],strokes:[],color:'black',tool:'pen',size:9,
-  endsAt:0,totalMs:0,winner:'',picked:false,used:{}
+  endsAt:0,totalMs:0,winner:'',picked:false,used:{},wordD:2
 };
-function save(){lsSet('sd-setup',{players:G.players,scores:G.scores,cats:G.cats,wordLang:G.wordLang,presetId:G.presetId,rules:G.rules});}
+function save(){lsSet('sd-setup',{players:G.players,scores:G.scores,cats:G.cats,catsSeen:CATS,wordLang:G.wordLang,presetId:G.presetId,rules:G.rules});}
 const drawerName=()=>G.players.length?G.players[G.drawerIdx%G.players.length]:'';
 const modeName=()=>{const p=PRESETS.find(x=>x.id===G.presetId);return p?tr('mode.'+p.id):tr('custom');};
 let cur=null,lastEnd=0,replaying=false,lastReplay=0,pushT=0;
 const inkMax=()=>G.rules.ink*W;
 const inkUsedNow=()=>G.strokes.reduce((n,s)=>n+inkOf(s),0)+(cur?cur.len||inkOf(cur):0);
+/* Harder words get more time: easy x0.75, medium x1, hard x1.35 of the base time, rounded to 5 s.
+   A typed word counts as medium. */
+const TIME_F={1:.75,2:1,3:1.35};
+function secsFor(r,d){return r.timeByDiff?Math.max(10,Math.min(240,Math.round(r.time*(TIME_F[d]||1)/5)*5)):r.time;}
 function chipsFor(r,active){
-  const o=[tr('chip.sec',{n:r.time})];
+  const o=[tr('chip.sec',{n:active?secsFor(r,G.wordD):r.timeByDiff&&r.diff?secsFor(r,r.diff):r.time})];
+  if(!active&&r.timeByDiff&&!r.diff)o[0]=tr('chip.secRange',{a:secsFor(r,1),b:secsFor(r,3)});
   if(active&&active.length){o.push(active.length>=COLORS.length?tr('chip.allColors'):active.length===1?tr('chip.only',{x:cname(active[0])}):active.map(cname).join(' + '));}
   else if(r.pick>0)o.push(r.pick===1?tr('chip.oneRandom'):tr('chip.nRandom',{n:r.pick}));
   else o.push(r.colors.length>=COLORS.length?tr('chip.allColors'):tr('chip.only',{x:r.colors.map(cname).join(', ')}));
@@ -2535,7 +3167,13 @@ function renderRules(){
     inp.addEventListener('input',()=>{const v=+inp.value;out.textContent=fmt(v);on(v);});
     return h('div',{class:'field'},h('label',{for:id},label+': ',out),inp);
   };
-  box.append(range('r-time',tr('r.time'),10,180,5,r.time,v=>tr('chip.sec',{n:v}),v=>{r.time=v;custom();}));
+  const th=h('p',{class:'hint',id:'r-time-hint'});
+  const updTH=()=>{th.hidden=!r.timeByDiff;th.textContent=r.timeByDiff?tr('r.timeHint',{e:secsFor(r,1),m:secsFor(r,2),h:secsFor(r,3)}).replace(/(\d) /g,'$1\u00a0'):'';};
+  const tf=range('r-time',tr('r.time'),10,180,5,r.time,v=>tr('chip.sec',{n:v}),v=>{r.time=v;custom();updTH();});
+  const tdi=h('input',{type:'checkbox',id:'r-timediff',checked:!!r.timeByDiff});
+  tdi.addEventListener('change',()=>{r.timeByDiff=tdi.checked;custom();updTH();});
+  tf.append(h('div',{class:'checks'},h('label',{for:'r-timediff'},tdi,tr('r.timeDiff'))),th);updTH();
+  box.append(tf);
   box.append(range('r-ink',tr('r.ink'),0,30,1,r.ink,v=>v?tr('r.inkVal',{n:v}):tr('r.off'),v=>{r.ink=v;custom();}));
   box.append(range('r-str',tr('r.strokes'),0,30,1,r.strokes,v=>v?String(v):tr('r.off'),v=>{r.strokes=v;custom();}));
   const colors=h('div',{class:'sw'});
@@ -2575,7 +3213,7 @@ $('#custom-word').addEventListener('input',e=>{G.customWord=e.target.value;});
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function pickWord(){
   const typed=G.customWord.trim().slice(0,40);G.curWl=wl();
-  if(typed){G.customWord='';$('#custom-word').value='';G.wordId='';G.roundCat='';return typed;}
+  if(typed){G.customWord='';$('#custom-word').value='';G.wordId='';G.roundCat='';G.wordD=2;return typed;}
   const r=G.rules;let cats=G.cats.length?G.cats:CATS;
   if(r.catRoulette)cats=[cats[Math.floor(Math.random()*cats.length)]];
   const pool=poolFor(cats,r.diff);
@@ -2583,7 +3221,7 @@ function pickWord(){
   if(!fresh.length){for(const e of pool)USED.delete(e.id);fresh=pool;}
   const e=fresh[Math.floor(Math.random()*fresh.length)];
   USED.delete(e.id);USED.add(e.id);saveUsed();
-  G.wordId=e.id;G.roundCat=e.cat;return wordIn(e,G.curWl);
+  G.wordId=e.id;G.roundCat=e.cat;G.wordD=e.d;return wordIn(e,G.curWl);
 }
 function startRound(){
   const r=G.rules;G.round++;
@@ -2592,7 +3230,7 @@ function startRound(){
   G.strokes=[];cur=null;G.color=G.active[0];G.tool=G.tools[0];
   G.phase='ready';save();send('order',{ids:[]});showPhase();pushState();
 }
-function beginPlay(){const r=G.rules;G.totalMs=r.time*1000;G.endsAt=Date.now()+G.totalMs;G.phase='play';showPhase();pushState();}
+function beginPlay(){const r=G.rules;G.totalMs=secsFor(r,G.wordD)*1000;G.endsAt=Date.now()+G.totalMs;G.phase='play';showPhase();pushState();}
 function endRound(){
   if(G.phase!=='play')return;
   if(cur)finishStroke();
@@ -2680,7 +3318,9 @@ function renderLimits(){
 function drawerTick(){
   if(G.phase!=='play')return;
   const left=Math.max(0,G.endsAt-Date.now()),t=$('#p-time');
-  t.textContent=Math.ceil(left/1000);t.classList.toggle('low',left<=10000);
+  const sec=Math.ceil(left/1000),tense=tenseOf(left,G.totalMs);
+  if(t.textContent!==String(sec)){t.textContent=sec;if(tense)popClock(t,tense);}
+  if(t.dataset.tense!==tense)t.dataset.tense=tense;
   const frac=1-left/G.totalMs;
   if(G.rules.hints&&G.word){
     const want=frac>=.75?2:frac>=.5?1:0;
@@ -2757,6 +3397,12 @@ function finishStroke(){
   lastEnd=Date.now();renderLimits();requestPaint();queuePush();
 }
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>{if(cur)finishStroke();});
+/* iPad Safari: pinch-zoom, double-tap zoom, the long-press menu and stray text selection all fight the pen.
+   touch-action in the CSS covers most; these catch what Safari still lets through. */
+for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+for(const t of['contextmenu','dblclick','selectstart'])cv.addEventListener(t,e=>e.preventDefault());
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>{if(currentView==='draw')e.preventDefault();},{passive:false});
+document.addEventListener('selectstart',e=>{if(currentView==='draw'&&!(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))e.preventDefault();});
 
 $('#open-screen').addEventListener('click',()=>openTab('screen'));
 $('#d-status').addEventListener('click',retryNet);$('#sc-status').addEventListener('click',retryNet);$('#d-net button').addEventListener('click',retryNet);
