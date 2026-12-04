@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "schibsted grotesk",
+        "files": [
+          ".lavish/compare/index.html"
+        ],
+        "createdAt": "2026-12-04T12:49:57.242Z",
+        "reason": "Claude: review page for comparing prototypes, not part of the game; DESIGN.md is the game's own type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "files": [
+          ".lavish/compare/index.html"
+        ],
+        "createdAt": "2026-12-04T12:49:57.251Z",
+        "reason": "Claude: same review-page font stack"
+      }
+    ]
+  }
+}

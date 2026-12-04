@@ -29,6 +29,20 @@ PROTOS = {
                 ("andika-700-latin.woff2", "Andika", "700", None)]),
     "boardgame": ("Board game", "A printed game board. A track of coloured spaces around the drawing, cards for modes and words.",
                   [("archivo-wdth-latin.woff2", "Archivo", "100 900", "62% 125%")]),
+    "riso": ("Riso zine", "A home-printed zine: two fluorescent inks overprinting on cream paper, grain and slight misregistration.",
+             [("dela-gothic-one-latin.woff2", "Dela Gothic One", "400", None),
+              ("lexend-latin.woff2", "Lexend", "300 800", None)]),
+    "sketchbook": ("Sketchbook", "A kid's sketchbook: graph paper, wobbly marker outlines, highlighter swipes and tape.",
+                   [("gaegu-700-latin.woff2", "Gaegu", "700", None),
+                    ("comic-neue-400-latin.woff2", "Comic Neue", "400", None),
+                    ("comic-neue-700-latin.woff2", "Comic Neue", "700", None)]),
+    "cinema": ("Late show", "Quiet and dark: a black room, one warm spotlight on the drawing, big serif numbers, nothing else.",
+               [("young-serif-latin.woff2", "Young Serif", "400", None),
+                ("public-sans-latin.woff2", "Public Sans", "300 900", None)]),
+    "cozy": ("Cozy toybox", "Soft pastel toys: rounded puffy shapes, lavender, mint and peach, everything squishy and friendly.",
+             [("baloo2-latin.woff2", "Baloo 2", "400 800", None)]),
+    "bauhaus": ("Bauhaus poster", "A geometric poster: circles, squares and triangles in orange, teal and ink on warm paper, strict grid.",
+                [("league-spartan-latin.woff2", "League Spartan", "300 900", None)]),
 }
 
 
