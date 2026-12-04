@@ -59,7 +59,13 @@ devices from seeing each other), and VPN on the iPad must be off.
 3. Hold the word button to peek at the secret word, tap Start the clock and draw.
 4. Tap "Someone got it" when someone guesses, then pick who. The guesser and the drawer each get a point.
 
-Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский. Every language has its own word lists (animals, food, things, places, actions, holidays). Pick the language on the home page or in the pad's top bar; the projector screen follows the drawer pad.
+Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский.
+
+Words: a bank of about 660 words, each translated into all seven languages and sorted into 15 categories (animals, food, home and things, clothes, nature and weather, places, transport, people and jobs, sports and games, music and hobbies, actions, body and feelings, fairy tales, holidays, space and science). Each word is tagged easy, medium or hard.
+
+- Pick any mix of categories on the pad. Words are not repeated until every word in the chosen pool has been played; this is remembered between games.
+- Rules add word difficulty, a category hint on the big screen (on or off) and a random category each round. The Category Roulette and Mystery Words modes use them; One Stroke, Blind Draw and Speed Round use easy words.
+- The word language is separate from the menu language, for language practice: for example French words with English menus. The drawer sees the translation while peeking, and the big screen shows it when the word is revealed.
 
 ## Project layout
 
