@@ -74,6 +74,8 @@ jobs:
           mkdir -p public
           cp site/index.html public/index.html
           cp browser/scribble-showdown.html public/test.html
+          python3 tools/build_prototypes.py
+          cp -r site/proto public/proto
 
       - uses: actions/configure-pages@v5
 
