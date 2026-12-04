@@ -17,8 +17,9 @@ There are three ways to play. They all run the same game.
 
 ## Website
 
-Open the site on the big screen and choose **Projector screen**. It shows a four letter code.
-On the iPad, open the same site in Safari, choose **Drawer pad** and type the code.
+Open the site on the big screen and choose **Projector screen**. It shows a QR code and a four letter code.
+On the iPad, scan the QR code with the camera: it opens the drawer pad with the code filled in. Or open the
+same site in Safari, choose **Drawer pad** and type the code.
 
 - Site: https://braidner.github.io/scribble-showdown/
 - Test page: https://braidner.github.io/scribble-showdown/test.html
@@ -30,7 +31,8 @@ if one of them is on a strict office or school network.
 ## Android TV app (APK)
 
 The projector app shows the big screen and also hosts the game on your Wi-Fi. It shows an address like
-`http://192.168.1.23:8080`; open it in Safari on the iPad.
+`http://192.168.1.23:8080` and a QR code for it; scan the QR code with the iPad camera, or type the address
+in Safari on the iPad.
 
 Every push to `main` builds the APK. The latest build is always at:
 

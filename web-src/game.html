@@ -211,7 +211,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);border
 .s-bar{height:10px;background:#03051c;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
 .s-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hot),var(--gold));border-radius:99px;transition:width .25s linear}
 .s-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);gap:1.4rem;align-items:start}
-.s-canvas{--r:.7rem;position:relative;width:min(100% - 32px,calc((100dvh - 13.5rem) * 16 / 9));margin:16px}
+.s-canvas{--r:.7rem;position:relative;container-type:inline-size;width:min(100% - 32px,calc((100dvh - 13.5rem) * 16 / 9));margin:16px}
 .s-canvas::before{background:var(--lamp-off) 0 0/16px 16px space border-box,var(--stage)}
 .screen.revealing .s-canvas::before,.s-canvas:has(.over:not([hidden]))::before{background:var(--lamp) 0 0/16px 16px space border-box,var(--stage-2);animation:flash 1s steps(1) infinite}
 .s-canvas canvas{box-shadow:none}
@@ -224,6 +224,16 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);border
 @media (max-width:900px){.split-grid{grid-template-columns:minmax(0,1fr);height:auto}.split-grid iframe{height:44rem}}
 .over{position:absolute;inset:0;border-radius:.7rem;background:radial-gradient(80% 90% at 50% 40%,var(--stage-2),var(--night));display:grid;place-content:center;justify-items:center;gap:1rem;text-align:center;padding:1.5rem}
 .over h2{font-size:clamp(1.8rem,4.5vw,4rem);color:var(--fg)}
+.over.has-qr{grid-template-columns:auto minmax(0,auto);grid-template-areas:"qr h" "qr p" "qr code";column-gap:clamp(1.5rem,4vw,4rem);align-content:center;justify-content:center;justify-items:start;text-align:left}
+.over.has-qr h2{grid-area:h;align-self:end}.over.has-qr p{grid-area:p}.over.has-qr .code{grid-area:code;align-self:start}
+.qr{grid-area:qr;margin:0;display:grid;gap:.7rem;justify-items:center;align-self:center}
+.qr svg{display:block;width:min(36vh,22rem);width:min(34cqw,24rem);height:auto;border-radius:.6rem;box-shadow:0 0 0 6px var(--gold),var(--lift)}
+.qr figcaption{font-weight:800;font-size:clamp(.86rem,1.5vw,1.3rem);font-size:clamp(.86rem,1.6cqw,1.3rem);color:var(--fg)}
+.over.has-qr{padding:1rem 1.5rem;row-gap:.8rem;row-gap:min(1rem,1.6cqw)}
+.over.has-qr h2{font-size:clamp(1.15rem,3.2vw,4rem);font-size:clamp(1.15rem,4.6cqw,4rem)}
+.over.has-qr p{font-size:clamp(.85rem,1.4vw,1.4rem);font-size:clamp(.86rem,1.9cqw,1.5rem);max-width:30ch}
+.over.has-qr .code{font-size:clamp(1.8rem,6vw,6rem);font-size:clamp(1.8rem,8cqw,6rem)}
+.over.has-qr .code.url{font-size:clamp(.9rem,1.9vw,2.2rem);font-size:clamp(.85rem,2.9cqw,2.4rem);white-space:nowrap}
 .over p{color:var(--muted);font-size:clamp(1rem,1.8vw,1.6rem);max-width:36ch}
 .over .code{font:clamp(3rem,9vw,7.5rem)/1 var(--display);letter-spacing:.14em;color:var(--gold);text-shadow:0 8px 22px rgba(2,4,24,.6)}
 .banner{font:clamp(1.3rem,2.6vw,2.6rem)/1.05 var(--display);color:var(--fg);text-align:right;animation:pop .6s var(--ease) .4s both}
@@ -457,6 +467,85 @@ const ICON={
   line:'<path d="M5 19L19 5"/>',rect:'<rect x="4.5" y="6.5" width="15" height="11" rx="1"/>',oval:'<ellipse cx="12" cy="12" rx="8" ry="5.5"/>',
   undo:'<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 8h-3"/>',clear:'<path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/>',x:'<path d="M7 7l10 10M17 7L7 17"/>'};
 const svgIcon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=ICON[n];return s;};
+/* ---------- QR code (byte mode, error correction M, versions 1-10) ---------- */
+const qrEncode=(()=>{
+  // per version: [ec codewords per block, [blocks, data codewords per block]...]
+  const BLK=[null,[10,[1,16]],[16,[1,28]],[26,[1,44]],[18,[2,32]],[24,[2,43]],[16,[4,27]],[18,[4,31]],[22,[2,38],[2,39]],[22,[3,36],[2,37]],[26,[4,43],[1,44]]];
+  const ALIGN=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x;}return z;};
+  const rsDiv=n=>{const r=new Array(n).fill(0);r[n-1]=1;let root=1;
+    for(let i=0;i<n;i++){for(let j=0;j<n;j++){r[j]=mul(r[j],root);if(j+1<n)r[j]^=r[j+1];}root=mul(root,2);}return r;};
+  const rsRem=(data,div)=>{const r=new Array(div.length).fill(0);
+    for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f);});}return r;};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  return text=>{
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0,cap=0;
+    for(let v=1;v<=10;v++){const [,...g]=BLK[v];cap=g.reduce((n,[b,d])=>n+b*d,0);
+      if(4+(v<10?8:16)+8*bytes.length<=cap*8){ver=v;break;}}
+    if(!ver)return null;
+    // data bits
+    const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1);};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+    const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a<<1|b,0));
+    for(let p=0xec;data.length<cap;p^=0xec^0x11)data.push(p);
+    // blocks, error correction, interleave
+    const [ecn,...groups]=BLK[ver];const div=rsDiv(ecn);const blocks=[];let k=0;
+    for(const [b,d] of groups)for(let i=0;i<b;i++){const dat=data.slice(k,k+d);k+=d;blocks.push([dat,rsRem(dat,div)]);}
+    const cw=[];const maxD=Math.max(...blocks.map(b=>b[0].length));
+    for(let i=0;i<maxD;i++)for(const [d] of blocks)if(i<d.length)cw.push(d[i]);
+    for(let i=0;i<ecn;i++)for(const [,e] of blocks)cw.push(e[i]);
+    // function patterns
+    const n=ver*4+17;const M=[...Array(n)].map(()=>new Array(n).fill(false));const F=[...Array(n)].map(()=>new Array(n).fill(false));
+    const set=(x,y,v)=>{M[y][x]=v;F[y][x]=true;};
+    for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+    for(const [cx,cy] of [[3,3],[n-4,3],[3,n-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+      const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!==2&&d!==4);}
+    const al=ALIGN[ver];
+    for(let i=0;i<al.length;i++)for(let j=0;j<al.length;j++){
+      if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))continue;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+    const format=mask=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412;
+      for(let i=0;i<=5;i++)set(8,i,bit(b,i));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));
+      for(let i=9;i<15;i++)set(14-i,8,bit(b,i));for(let i=0;i<8;i++)set(n-1-i,8,bit(b,i));
+      for(let i=8;i<15;i++)set(8,n-15+i,bit(b,i));set(8,n-8,true);};
+    format(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const b=ver<<12|r;
+      for(let i=0;i<18;i++){const a=n-11+i%3,c=Math.floor(i/3);set(a,c,bit(b,i));set(c,a,bit(b,i));}}
+    // data in the zigzag
+    let i=0;
+    for(let right=n-1;right>=1;right-=2){if(right===6)right=5;
+      for(let v=0;v<n;v++)for(let j=0;j<2;j++){const x=right-j,y=((right+1)&2)===0?n-1-v:v;
+        if(!F[y][x]&&i<cw.length*8){M[y][x]=bit(cw[i>>>3],7-(i&7));i++;}}}
+    // pick the mask with the lowest penalty
+    const MASKS=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,x=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,
+      (x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASKS[m](x,y))M[y][x]=!M[y][x];};
+    const penalty=()=>{let p=0,dark=0;
+      for(let a=0;a<n;a++){let rx=1,ry=1;for(let b=1;b<n;b++){
+        if(M[a][b]===M[a][b-1]){if(++rx===5)p+=3;else if(rx>5)p++;}else rx=1;
+        if(M[b][a]===M[b-1][a]){if(++ry===5)p+=3;else if(ry>5)p++;}else ry=1;}}
+      for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3;}
+      M.forEach(r=>r.forEach(c=>{if(c)dark++;}));
+      return p+Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;};
+    let best=0,bestP=Infinity;
+    for(let m=0;m<8;m++){apply(m);format(m);const p=penalty();if(p<bestP){bestP=p;best=m;}apply(m);}
+    apply(best);format(best);
+    return M;
+  };
+})();
+// An SVG of the code: dark modules on a light card with a four-module quiet zone.
+function qrSvg(text){
+  const M=qrEncode(text);if(!M)return null;
+  const n=M.length,q=4,ns='http://www.w3.org/2000/svg';let d='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+='M'+(x+q)+' '+(y+q)+'h1v1h-1z';
+  const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 '+(n+2*q)+' '+(n+2*q));
+  s.setAttribute('shape-rendering','crispEdges');s.setAttribute('role','img');s.setAttribute('aria-label','QR code that opens '+text);
+  const bg=document.createElementNS(ns,'rect');bg.setAttribute('width',n+2*q);bg.setAttribute('height',n+2*q);bg.setAttribute('fill','#fff');
+  const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','#090d33');
+  s.append(bg,p);return s;
+}
 const SIZES=[5,9,16];
 
 const PRESETS=[
@@ -820,8 +909,12 @@ function openTab(view){
 function setOver(title,sub,code,cls,extra){
   const o=$('#sc-over');
   if(title==null){o.hidden=true;return;}
-  o.hidden=false;
+  o.hidden=false;o.classList.toggle('has-qr',!!(extra&&extra.classList&&extra.classList.contains('qr')));
   o.replaceChildren(...[h('h2',{text:title}),sub?h('p',{text:sub}):null,code?h('div',{class:'code'+(cls?' '+cls:''),text:code}):null,extra||null].filter(Boolean));
+}
+function qrBlock(url){
+  const svg=url&&/^https?:/.test(url)?qrSvg(url):null;
+  return svg?h('figure',{class:'qr'},svg,h('figcaption',{text:'Scan with the iPad camera'})):null;
 }
 function screenTick(){
   const s=S.state;const t=$('#sc-time'),b=$('#sc-bar');
@@ -844,7 +937,9 @@ function renderScreen(){
   const drawer=s&&s.drawer?s.drawer:'The drawer';
   if(!s&&TABS)setOver('Waiting for the drawer','This test version needs no code. Open the drawer pad from here and the two windows link up.',null,null,
     EMBEDDED?null:h('div',null,h('button',{class:'btn primary',type:'button',onclick:()=>openTab('draw')},'Open the drawer pad')));
-  else if(!s&&LOCAL)setOver('Waiting for the iPad',S.url?'On the iPad, open Safari and go to':'Connect the projector to Wi-Fi, then open this app again.',S.url||null,'url');
+  else if(!s&&LOCAL)setOver('Waiting for the iPad',S.url?'Scan the code with the iPad camera, or open Safari on the iPad and go to':'Connect the projector to Wi-Fi, then open this app again.',S.url||null,'url',qrBlock(S.url));
+  else if(!s&&PEER&&code)setOver('Waiting for the iPad','Scan the code with the iPad camera, or open the Drawer page on the iPad and type this code.',code,null,
+    qrBlock(location.origin+location.pathname+'?code='+code+'#draw'));
   else if(!s)setOver('Waiting for the iPad','Open the Drawer page on the iPad and enter this game code.',code);
   else if(s.ph==='idle')setOver(s.drawer?drawer+' draws next':'Next round',s.rules.mode?'Mode: '+s.rules.mode:'',null);
   else if(s.ph==='ready')setOver(drawer+' is getting ready','Look away from the iPad. The clock starts soon.',null);
@@ -944,6 +1039,8 @@ async function replay(){
 }
 function enterDraw(){
   stopTimers();
+  if(PEER){const qc=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
+    if(/^[A-Z]{4}$/.test(qc)){lsSet('sd-code',qc);try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}}
   const code=(lsGet('sd-code')||'');$('#code-in').value=/^[A-Z]{4}$/.test(code)?code:'';
   net.handlers={};
   if(LOCAL)netConnect('draw','LOCAL');
