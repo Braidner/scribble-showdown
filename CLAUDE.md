@@ -49,4 +49,10 @@ The APK is signed with the debug key on purpose, so it installs without extra se
 - The game has been tested end-to-end with Playwright (two pages driving a real round) against each
   transport: a mock `room`, the real Java server, BroadcastChannel/postMessage, and a fake PeerJS.
   Re-run something similar after transport changes. PeerJS itself has not been exercised against the
-  real public server from a test.
+  real public server from a test, but it has been against a local `peerjs` server (npm `peer`) behind a TCP
+  proxy that can silently drop every socket: point the game at it with `window.SD_PEER`.
+- `peerRoom` recovers on its own: a 3 s watchdog (also on `visibilitychange`/`pageshow`/`online`), the screen
+  probes its own code every 15 s with a throwaway peer and re-registers on EXPIRE, the iPad names its own
+  peer id (PeerJS's id request has no timeout), and `diag()` reports `phase`/`err` for the on-screen notes.
+- PeerJS is vendored in `web-src/vendor/` (unpkg only as a fallback). The site also ships
+  `manifest.webmanifest` and `web-src/icons/` for Add to Home Screen.

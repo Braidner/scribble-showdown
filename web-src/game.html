@@ -13,6 +13,7 @@
    projector), thick marker outlines, saturated highlighters, tape and doodles in the margins.
    The drawing is the one white sheet taped to the page. */
 :root{
+  --vh:100vh;
   --ground:#f1e6cb; --ground-2:#e8dbbb; --grid:#c5d0e2; --card:#fffaf0; --ink:#1f2229; --ink-2:#4a4e57;
   --yellow:#ffd60a; --hi:#ffd60a; --pink:#ff5fa2; --pink-hi:#ff8cc0; --mint:#2fd39a; --mint-hi:#7fe8bf; --sky:#3fa9f5; --sky-hi:#8fd0ff;
   --orange:#ff8c2b; --red:#e3342b; --purple:#7c5cff; --tape:rgba(255,226,140,.82);
@@ -28,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html{background:var(--ground)}
-body{margin:0;min-height:100dvh;color:var(--fg);font:700 18px/1.45 var(--body);
+body{margin:0;min-height:var(--vh);color:var(--fg);font:700 18px/1.45 var(--body);
   background-color:var(--ground);background-image:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(120,90,30,.14)),linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);
   background-size:100% 100%,28px 28px,28px 28px;background-attachment:fixed;
   padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -149,7 +150,7 @@ input:focus,select:focus{outline:none;background:#fff7c2}
 .startbar b{font:700 2.1rem var(--display)}
 .startbar .btn.primary{font-size:1.9rem;min-height:60px;padding-inline:1.8rem}
 
-.center{max-width:42rem;margin:0 auto;min-height:calc(100dvh - 8rem);align-content:center;display:grid;gap:1.3rem;text-align:center;justify-items:center}
+.center{max-width:42rem;margin:0 auto;min-height:calc(var(--vh) - 8rem);align-content:center;display:grid;gap:1.3rem;text-align:center;justify-items:center}
 .center h2{font-size:clamp(2.8rem,8vw,4.8rem)}
 .peek{width:100%;min-height:8rem;padding:1rem;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overflow-wrap:anywhere;
   background:var(--card);color:var(--ink);border:3.5px dashed var(--ink);border-radius:var(--wob);font:700 clamp(2rem,6vw,3.2rem)/1 var(--display)}
@@ -175,7 +176,7 @@ input:focus,select:focus{outline:none;background:#fff7c2}
 .size i{display:block;border-radius:50%;background:currentColor}
 .tool[aria-pressed=true],.size[aria-pressed=true]{background:var(--yellow);box-shadow:inset 0 0 0 2.5px var(--ink)}
 .sheetwrap{display:grid;gap:.6rem;min-width:0;justify-items:center}
-.sheet{position:relative;width:min(100%,calc((100dvh - 14rem) * 16 / 9));min-width:min(100%,18rem);border:var(--marker);border-radius:6px 10px 5px 12px;overflow:hidden}
+.sheet{position:relative;width:min(100%,calc((var(--vh) - 14rem) * 16 / 9));min-width:min(100%,18rem);border:var(--marker);border-radius:6px 10px 5px 12px;overflow:hidden}
 canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-action:none}
 .blindnote{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:1rem;background:rgba(31,34,41,.86);color:#fff;font:700 2rem var(--display)}
 .meter{height:14px;overflow:hidden;min-width:9rem;background:var(--card);border:2.5px solid var(--ink);border-radius:var(--wob)}
@@ -211,7 +212,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .s-bar{height:16px;overflow:hidden;border:3px solid var(--ink);border-radius:var(--wob);background:var(--card)}
 .s-bar i{display:block;height:100%;width:100%;transition:width .25s linear;background:repeating-linear-gradient(-45deg,var(--sky) 0 9px,#2b8fdc 9px 16px)}
 .s-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);gap:1.6rem;align-items:start}
-.s-canvas{position:relative;container-type:inline-size;width:min(100% - 40px,calc((100dvh - 14rem) * 16 / 9));margin:20px}
+.s-canvas{position:relative;container-type:inline-size;width:min(100% - 40px,calc((var(--vh) - 14rem) * 16 / 9));margin:20px}
 .s-canvas canvas{border:4px solid var(--ink);border-radius:6px 12px 5px 14px;box-shadow:var(--lift)}
 .s-canvas::before,.s-canvas::after{content:"";position:absolute;width:120px;height:32px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.1);pointer-events:none;z-index:2}
 .s-canvas::before{left:-34px;top:8px;rotate:-38deg}.s-canvas::after{right:-34px;bottom:8px;rotate:-38deg}
@@ -272,14 +273,14 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .wifi .back,.local .codebox,.tv #sc-full{display:none}
 .tabs .only-claude,.peer .only-claude,body:not(.tabs) .only-tabs,body:not(.peer) .only-peer{display:none}
 .embedded .back,.embedded #open-screen{display:none}
-.split-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;height:calc(100dvh - 6rem);min-height:32rem}
+.split-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;height:calc(var(--vh) - 6rem);min-height:32rem}
 .split-grid iframe{width:100%;height:100%;border:var(--marker);border-radius:8px;background:var(--ground)}
 @media (max-width:900px){.split-grid{grid-template-columns:minmax(0,1fr);height:auto}.split-grid iframe{height:44rem}
   .s-main{grid-template-columns:minmax(0,1fr)}.s-canvas{width:calc(100% - 40px)}.s-top{grid-template-columns:1fr auto}.blanks{grid-column:1/-1;order:3}.s-rail::after{display:none}.doodles{display:none!important}}
 @media (max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}.entry{grid-auto-rows:minmax(2rem,auto) auto auto}.marquee::after{width:5.2rem;top:-.4rem;right:0}}
 @media (max-height:640px) and (min-width:901px){
   body{padding-block:10px}.screen{gap:.55rem}.s-main{grid-template-columns:minmax(0,1fr) minmax(13rem,17rem);gap:1rem}
-  .s-canvas{width:min(100% - 40px,calc((100dvh - 9.5rem) * 16 / 9))}
+  .s-canvas{width:min(100% - 40px,calc((var(--vh) - 9.5rem) * 16 / 9))}
   .s-time{width:4.8rem;font-size:2.6rem}.s-meta b{font-size:2rem}.s-meta span{font-size:1.3rem}
   .s-rail{gap:.7rem}.s-rail h3{font-size:1.5rem}.mode-name{font-size:1.9rem}.rule-list{display:flex;flex-wrap:wrap;gap:.2rem .7rem}.scores{gap:0}.scores li{font-size:1.1rem}.scores .pts{font-size:1.6rem}
   .shout{font-size:1.4rem}.s-rail::after{min-height:4rem}.doodles i{width:2.2rem}}
@@ -295,6 +296,19 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 #p-peek small{font-size:.75em}
 .rv-trans{font:700 1.6rem/1.2 var(--body);color:var(--ink-2)}
 .over .code.cat{letter-spacing:0;font-size:clamp(2.6rem,8cqw,6rem)}
+@supports (height:100dvh){:root{--vh:100dvh}}
+/* connection status and problems */
+.pill{min-width:0;overflow-wrap:anywhere}
+.pill.bad::before{background:var(--red)}
+.netnote{display:grid;gap:.35rem;justify-items:start;margin:0 0 1.1rem;padding:.8rem 1.1rem;background:var(--note-p);border:3px solid var(--ink);border-radius:var(--wob2);box-shadow:var(--lift);max-width:52rem}
+.netnote b{font:700 1.6rem/1.05 var(--display);color:var(--red)}
+.netnote span{font-weight:700;color:var(--ink)}
+.s-tools .netnote{flex-basis:100%;margin:0;padding:.6rem .8rem}
+.s-tools .netnote b{font-size:1.4rem}
+.s-tools .netnote span{font-size:.95rem}
+/* full screen */
+.fs-btn{display:inline-flex;align-items:center;gap:.4rem}
+.fs-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <main id="app">
@@ -327,6 +341,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
     <li data-i18n-html="how.peer.2"><b>iPad:</b> open the same site in Safari, choose Drawer pad and type the code.</li>
     <li data-i18n-html="how.play"><b>Play:</b> add players, pick a mode, start a round and draw.</li>
   </ol>
+  <p class="hint only-peer" data-i18n="hint.pwa">On the iPad, tap Share, then Add to Home Screen.</p>
   <p class="hint only-peer" data-i18n="hint.peer">The two devices connect directly to each other. No accounts needed, only an internet connection on both.</p>
 </section>
 
@@ -348,7 +363,9 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
     <button id="open-screen" class="btn ghost only-tabs" type="button" data-i18n="draw.openScreen">Open the projector screen</button>
     <label class="codebox"><span data-i18n="draw.code">Game code</span> <input id="code-in" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD" aria-label="Game code shown on the projector" data-i18n-aria="draw.codeAria"></label>
     <span id="d-status" class="pill warn">Enter the code</span>
+    <button id="d-full" class="btn ghost fs-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-i18n="screen.full">Full screen</span></button>
   </header>
+  <div id="d-net" class="netnote" role="alert" hidden><b></b><span></span><button class="btn ghost" type="button" data-i18n="net.retry">Retry</button></div>
 
   <div id="d-setup">
     <div class="setup">
@@ -460,9 +477,10 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
       <p class="shout" data-i18n="screen.shout">Shout your guesses!</p>
       <div class="s-tools">
         <span id="sc-status" class="pill warn">Waiting for the iPad</span>
+        <div id="sc-net" class="netnote" role="alert" hidden><b></b><span></span></div>
         <span id="sc-url" class="hint"></span>
         <label class="langpick"><span class="sr" data-i18n="lang.label">Language</span><select id="lang-screen"></select></label>
-        <button id="sc-full" class="btn ghost" type="button" data-i18n="screen.full">Full screen</button>
+        <button id="sc-full" class="btn ghost fs-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-i18n="screen.full">Full screen</span></button>
         <a class="back" href="#" data-i18n="nav.home">Home</a>
       </div>
     </aside>
@@ -959,6 +977,56 @@ Object.assign(STR.ru,{"setup.word":"Слова","setup.wordLang":"Язык сл�
 "mode.roulette":"Рулетка тем","blurb.roulette":"В каждом раунде новая категория-сюрприз.","mode.mystery":"Загадочные слова","blurb.mystery":"Сложные слова и никаких подсказок о категории.",
 "cat.custom":"Своё слово","cat.holiday":"Праздники","cat.home":"Дом и вещи","cat.clothes":"Одежда","cat.nature":"Природа и погода","cat.transport":"Транспорт",
 "cat.jobs":"Люди и профессии","cat.sports":"Спорт и игры","cat.hobbies":"Музыка и хобби","cat.body":"Тело и чувства","cat.fantasy":"Сказки","cat.space":"Космос и наука"});
+/* connection problems, full screen, home screen app */
+Object.assign(STR.en,{"st.server":"Connecting to the server","net.retry":"Retry","full.exit":"Exit full screen","err.newcode":"Code was taken, new code: {code}",
+"err.server.t":"Can't reach the connection server","err.server.d":"Check that this device is online. Some school, office or hotel networks block it: try another Wi-Fi or a phone hotspot. Retrying on its own.",
+"err.noscreen.t":"No screen with code {code}","err.noscreen.d":"Check the code on the projector and keep its page open. If it shows a different code, type that one or scan the QR code again. Still trying.",
+"err.p2p.t":"Screen found, but the link failed","err.p2p.d":"The networks block a direct link between the devices. Put both on the same Wi-Fi and turn off any VPN, then tap Retry.",
+"err.taken.t":"Code {code} is still in use","err.taken.d":"An earlier copy of this page, or another projector tab, still holds the code. It is usually freed within a minute; close other projector tabs. Retrying.",
+"err.webrtc.t":"This browser can't make live connections","err.webrtc.d":"Update the browser, or use Safari, Chrome or Edge.",
+"hint.pwa":"On the iPad, tap Share, then Add to Home Screen, to play full screen without the address bar. The Home Screen app keeps its own settings, so type the game code there once."});
+Object.assign(STR.fr,{"st.server":"Connexion au serveur","net.retry":"Réessayer","full.exit":"Quitter le plein écran","err.newcode":"Code déjà pris, nouveau code : {code}",
+"err.server.t":"Serveur de connexion injoignable","err.server.d":"Vérifiez que l'appareil est en ligne. Certains réseaux d'école, de bureau ou d'hôtel le bloquent : essayez un autre Wi-Fi ou un partage de connexion. Nouvel essai automatique.",
+"err.noscreen.t":"Aucun écran avec le code {code}","err.noscreen.d":"Vérifiez le code sur le projecteur et laissez sa page ouverte. S'il affiche un autre code, tapez celui-là ou scannez de nouveau le QR code. Recherche en cours.",
+"err.p2p.t":"Écran trouvé, mais la liaison a échoué","err.p2p.d":"Les réseaux bloquent la liaison directe entre les appareils. Mettez-les sur le même Wi-Fi, coupez tout VPN, puis touchez Réessayer.",
+"err.taken.t":"Le code {code} est encore utilisé","err.taken.d":"Une ancienne copie de cette page, ou un autre onglet du projecteur, garde le code. Il se libère en général en moins d'une minute ; fermez les autres onglets du projecteur. Nouvel essai.",
+"err.webrtc.t":"Ce navigateur ne peut pas se connecter en direct","err.webrtc.d":"Mettez le navigateur à jour, ou utilisez Safari, Chrome ou Edge.",
+"hint.pwa":"Sur l'iPad, touchez Partager puis Sur l'écran d'accueil pour jouer en plein écran sans barre d'adresse. L'app de l'écran d'accueil garde ses propres réglages : tapez-y le code une fois."});
+Object.assign(STR.de,{"st.server":"Verbinde mit dem Server","net.retry":"Erneut versuchen","full.exit":"Vollbild beenden","err.newcode":"Code war belegt, neuer Code: {code}",
+"err.server.t":"Verbindungsserver nicht erreichbar","err.server.d":"Prüfe, ob das Gerät online ist. Manche Schul-, Büro- oder Hotelnetze blockieren ihn: anderes WLAN oder einen Handy-Hotspot probieren. Neuer Versuch läuft automatisch.",
+"err.noscreen.t":"Kein Bildschirm mit Code {code}","err.noscreen.d":"Prüfe den Code auf dem Beamer und lass die Seite dort offen. Zeigt er einen anderen Code, gib diesen ein oder scanne den QR-Code neu. Suche läuft weiter.",
+"err.p2p.t":"Bildschirm gefunden, Verbindung gescheitert","err.p2p.d":"Die Netzwerke blockieren eine direkte Verbindung. Beide Geräte ins selbe WLAN bringen, VPN ausschalten und dann Erneut versuchen tippen.",
+"err.taken.t":"Code {code} ist noch belegt","err.taken.d":"Eine ältere Kopie dieser Seite oder ein anderer Beamer-Tab hält den Code. Meist ist er nach einer Minute frei; andere Beamer-Tabs schließen. Neuer Versuch läuft.",
+"err.webrtc.t":"Dieser Browser kann keine Live-Verbindung","err.webrtc.d":"Browser aktualisieren oder Safari, Chrome oder Edge nutzen.",
+"hint.pwa":"Auf dem iPad: Teilen, dann Zum Home-Bildschirm, um im Vollbild ohne Adressleiste zu spielen. Die App vom Home-Bildschirm hat eigene Einstellungen, also dort einmal den Spielcode eingeben."});
+Object.assign(STR.it,{"st.server":"Connessione al server","net.retry":"Riprova","full.exit":"Esci da schermo intero","err.newcode":"Codice occupato, nuovo codice: {code}",
+"err.server.t":"Server di connessione irraggiungibile","err.server.d":"Controlla che il dispositivo sia online. Alcune reti di scuole, uffici o hotel lo bloccano: prova un altro Wi-Fi o l'hotspot del telefono. Nuovo tentativo automatico.",
+"err.noscreen.t":"Nessuno schermo con codice {code}","err.noscreen.d":"Controlla il codice sul proiettore e lascia aperta la sua pagina. Se mostra un altro codice, scrivi quello o inquadra di nuovo il codice QR. Ricerca in corso.",
+"err.p2p.t":"Schermo trovato, ma il collegamento non riesce","err.p2p.d":"Le reti bloccano il collegamento diretto tra i dispositivi. Mettili sullo stesso Wi-Fi, spegni le VPN e tocca Riprova.",
+"err.taken.t":"Il codice {code} è ancora in uso","err.taken.d":"Una copia precedente di questa pagina, o un'altra scheda del proiettore, tiene il codice. Di solito si libera entro un minuto; chiudi le altre schede del proiettore. Nuovo tentativo.",
+"err.webrtc.t":"Questo browser non supporta i collegamenti dal vivo","err.webrtc.d":"Aggiorna il browser, oppure usa Safari, Chrome o Edge.",
+"hint.pwa":"Sull'iPad tocca Condividi, poi Aggiungi alla schermata Home, per giocare a schermo intero senza barra degli indirizzi. L'app della schermata Home ha impostazioni sue: scrivi lì il codice una volta."});
+Object.assign(STR.es,{"st.server":"Conectando con el servidor","net.retry":"Reintentar","full.exit":"Salir de pantalla completa","err.newcode":"El código estaba ocupado, nuevo código: {code}",
+"err.server.t":"No se puede contactar con el servidor","err.server.d":"Comprueba que el dispositivo tenga internet. Algunas redes de colegios, oficinas u hoteles lo bloquean: prueba otra wifi o compartir datos del móvil. Se reintenta solo.",
+"err.noscreen.t":"No hay pantalla con el código {code}","err.noscreen.d":"Revisa el código del proyector y deja su página abierta. Si muestra otro código, escribe ese o vuelve a escanear el código QR. Sigue buscando.",
+"err.p2p.t":"Pantalla encontrada, pero la conexión falló","err.p2p.d":"Las redes bloquean la conexión directa entre los dispositivos. Ponlos en la misma wifi, desactiva la VPN y toca Reintentar.",
+"err.taken.t":"El código {code} sigue en uso","err.taken.d":"Una copia anterior de esta página u otra pestaña del proyector conserva el código. Suele liberarse en menos de un minuto; cierra las otras pestañas del proyector. Reintentando.",
+"err.webrtc.t":"Este navegador no admite conexiones en vivo","err.webrtc.d":"Actualiza el navegador o usa Safari, Chrome o Edge.",
+"hint.pwa":"En el iPad, toca Compartir y luego Añadir a pantalla de inicio para jugar a pantalla completa sin barra de direcciones. La app de inicio guarda sus propios ajustes: escribe allí el código una vez."});
+Object.assign(STR["pt-BR"],{"st.server":"Conectando ao servidor","net.retry":"Tentar de novo","full.exit":"Sair da tela cheia","err.newcode":"O código estava ocupado, novo código: {code}",
+"err.server.t":"Não foi possível falar com o servidor","err.server.d":"Veja se o aparelho está com internet. Algumas redes de escola, escritório ou hotel bloqueiam: tente outro Wi-Fi ou o roteador do celular. Tentando de novo sozinho.",
+"err.noscreen.t":"Nenhuma tela com o código {code}","err.noscreen.d":"Confira o código no projetor e deixe a página dele aberta. Se aparecer outro código, digite esse ou escaneie o QR code de novo. Ainda procurando.",
+"err.p2p.t":"Tela encontrada, mas a conexão falhou","err.p2p.d":"As redes bloqueiam a conexão direta entre os aparelhos. Coloque os dois no mesmo Wi-Fi, desligue a VPN e toque em Tentar de novo.",
+"err.taken.t":"O código {code} ainda está em uso","err.taken.d":"Uma cópia anterior desta página ou outra aba do projetor segura o código. Em geral ele fica livre em até um minuto; feche as outras abas do projetor. Tentando de novo.",
+"err.webrtc.t":"Este navegador não faz conexões ao vivo","err.webrtc.d":"Atualize o navegador ou use Safari, Chrome ou Edge.",
+"hint.pwa":"No iPad, toque em Compartilhar e depois em Adicionar à Tela de Início para jogar em tela cheia sem a barra de endereço. O app da Tela de Início tem configurações próprias: digite o código lá uma vez."});
+Object.assign(STR.ru,{"st.server":"Подключение к серверу","net.retry":"Повторить","full.exit":"Выйти из полноэкранного режима","err.newcode":"Код был занят, новый код: {code}",
+"err.server.t":"Сервер соединения недоступен","err.server.d":"Проверьте, что устройство в сети. Некоторые сети школ, офисов и гостиниц его блокируют: попробуйте другой Wi-Fi или раздачу с телефона. Повтор идёт автоматически.",
+"err.noscreen.t":"Нет экрана с кодом {code}","err.noscreen.d":"Проверьте код на проекторе и не закрывайте его страницу. Если там другой код, введите его или снова отсканируйте QR-код. Поиск продолжается.",
+"err.p2p.t":"Экран найден, но связь не установилась","err.p2p.d":"Сети блокируют прямую связь между устройствами. Подключите оба к одному Wi-Fi, выключите VPN и нажмите «Повторить».",
+"err.taken.t":"Код {code} ещё занят","err.taken.d":"Код держит старая копия этой страницы или другая вкладка проектора. Обычно он освобождается в течение минуты; закройте другие вкладки проектора. Повторяем.",
+"err.webrtc.t":"Этот браузер не умеет живое соединение","err.webrtc.d":"Обновите браузер или используйте Safari, Chrome или Edge.",
+"hint.pwa":"На iPad нажмите «Поделиться», затем «На экран „Домой“», чтобы играть во весь экран без адресной строки. У приложения с экрана «Домой» свои настройки, поэтому введите там код игры один раз."});
 let LANG=(()=>{const s=lsGet('sd-lang');if(typeof s==='string'&&STR[s])return s;
   const n=String(navigator.language||'en');if(/^pt/i.test(n))return 'pt-BR';const b=n.slice(0,2).toLowerCase();return STR[b]?b:'en';})();
 // tr(key,{var}) looks a string up in the current language, falling back to English.
@@ -968,6 +1036,7 @@ const isLetter=ch=>/[\p{L}\p{N}]/u.test(ch);
 const up=ch=>{const u=ch.toUpperCase();return u.length===1?u:ch;};
 const cname=id=>tr('color.'+id), tname=id=>tr('tool.'+id);
 function applyI18n(){
+  if(typeof syncFS==='function')setTimeout(syncFS);
   document.documentElement.lang=LANG;
   for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=tr(e.dataset.i18n);
   for(const e of document.querySelectorAll('[data-i18n-html]'))e.innerHTML=tr(e.dataset.i18nHtml);
@@ -1779,22 +1848,38 @@ const saveUsed=()=>lsSet('sd-used',[...USED].slice(-2000));
 /* PEER: the public website; devices link through PeerJS (WebRTC), the projector screen is the hub. */
 const PEER=window.SD_LOCAL==='peer';
 const LOCAL=!!window.SD_LOCAL&&!PEER, TABS=window.SD_LOCAL==='tabs', IS_TV=LOCAL&&!TABS&&/[?&]tv=1/.test(location.search);
+// Launched from the Home Screen (display: standalone), there is no browser chrome to leave.
+const STANDALONE=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;}catch(e){return false;}})();
+document.documentElement.classList.toggle('standalone',STANDALONE);
 const EMBEDDED=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
 document.body.classList.toggle('local',LOCAL);document.body.classList.toggle('wifi',LOCAL&&!TABS);
 document.body.classList.toggle('tabs',TABS);document.body.classList.toggle('peer',PEER);
+/* PeerJS settings. STUN servers let each device learn its public address; the PeerJS TURN relay carries the
+   data when the two networks block a direct link. window.SD_PEER, set before this script, can point the game at
+   another PeerJS server, for example {host:'peer.example.com',port:443,path:'/',secure:true}. */
+const PEER_OPTS=Object.assign({debug:0,pingInterval:4000,config:{iceServers:[
+    {urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+    {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],
+  sdpSemantics:'unified-plan'}},typeof window.SD_PEER==='object'&&window.SD_PEER?window.SD_PEER:{});
 function peerRoom(role,code,onTaken){
   if(typeof window.Peer!=='function')return null;
   const HUB='scribble-showdown-'+code.toLowerCase(),isHub=role==='screen';
-  const me=Math.random().toString(36).slice(2,10),pres={},lis={},pl=[],cl=[],others=new Map(),conns=new Set();
-  let peer=null,closed=false,open=false,dialT=0,peers=Object.freeze([]);
+  const me=Math.random().toString(36).slice(2,10),pres={},lis={},pl=[],cl=[],dl=[],others=new Map(),conns=new Set();
+  let peer=null,closed=false,left=false,open=false,peers=Object.freeze([]);
+  let dialT=0,rcT=0,startT=0,pending=null,takenSince=0,probing=false,lastProbe=0;
+  /* What the user sees: phase is server (registering), ready (screen registered), dialing (iPad looking for
+     the screen) or linked; err is '', server, noscreen, p2p or taken. */
+  let phase='server',err='';const fails={server:0,missing:0,p2p:0};
   const call=(arr,v)=>arr.slice().forEach(f=>{try{f(v)}catch(e){}});
   const setOpen=v=>{if(open!==v){open=v;call(cl,v);}};
+  function setDiag(p,e){const np=p==null?phase:p,ne=e===undefined?err:e;if(np===phase&&ne===err)return;phase=np;err=ne;call(dl,{phase,err});}
   function rebuild(){
     const now=Date.now(),list=[{peer:me,presence:Object.freeze(JSON.parse(JSON.stringify(pres))),isMe:true,sameTab:true}];
     for(const [id,o] of others){if(now-o.seen>7000)others.delete(id);else list.push({peer:id,presence:o.p,isMe:false,sameTab:false});}
     peers=Object.freeze(list.map(x=>Object.freeze(Object.assign({kind:'viewer',guest:false,by:null,updatedAt:now},x))));
     call(pl,{peers,joined:[],left:[],updated:[]});
   }
+  const live=()=>[...conns].some(c=>c.open);
   function sendAll(m,except){for(const c of conns)if(c!==except&&c.open){try{c.send(m);}catch(e){}}}
   function onData(c,m){
     c._rx=Date.now();
@@ -1808,41 +1893,111 @@ function peerRoom(role,code,onTaken){
   function redial(ms){if(closed||isHub)return;clearTimeout(dialT);dialT=setTimeout(dial,ms);}
   function setup(c){
     let gone=false;
-    c.on('open',()=>{c._rx=Date.now();conns.add(c);try{c.send({k:'p',from:me,p:pres});if(isHub)for(const [id,o] of others)c.send({k:'p',from:id,p:o.p});}catch(e){}if(!isHub)setOpen(true);});
+    c.on('open',()=>{c._rx=Date.now();if(pending===c)pending=null;conns.add(c);fails.p2p=0;fails.missing=0;
+      try{c.send({k:'p',from:me,p:pres});if(isHub)for(const [id,o] of others)c.send({k:'p',from:id,p:o.p});}catch(e){}
+      if(!isHub){setOpen(true);setDiag('linked','');}});
     c.on('data',d=>onData(c,d));
-    const end=()=>{if(gone)return;gone=true;conns.delete(c);for(const [id,o] of others)if(o.via===c)others.delete(id);rebuild();
-      if(!isHub&&!closed){setOpen(false);redial(1500);}};
+    const end=()=>{if(gone)return;gone=true;if(pending===c)pending=null;conns.delete(c);
+      for(const [id,o] of others)if(o.via===c)others.delete(id);rebuild();
+      if(!isHub&&!closed){setOpen(live());if(!live()){if(phase==='linked')setDiag('dialing');redial(1500);}}};
     c._end=end;c.on('close',end);c.on('error',end);
   }
   function dial(){
-    if(closed||!peer||peer.destroyed)return;
-    if(peer.disconnected){try{peer.reconnect();}catch(e){}redial(2500);return;}
-    for(const c of conns)if(c.open)return;
-    try{setup(peer.connect(HUB,{reliable:true,serialization:'json'}));}catch(e){redial(2500);}
+    dialT=0;
+    if(closed||!peer||peer.destroyed||isHub)return;
+    if(peer.disconnected){schedReconnect(0);redial(2500);return;}
+    if(!peer.open){redial(1500);return;}
+    if(live()||pending)return;
+    if(phase!=='linked')setDiag('dialing');
+    let c=null;try{c=peer.connect(HUB,{reliable:true,serialization:'json'});}catch(e){c=null;}
+    if(!c){redial(2500);return;}
+    pending=c;c._t0=Date.now();setup(c);
   }
-  let takenTries=0;
+  /* Reconnect to the signaling server with the same id and token, which the server accepts even while it
+     still remembers the old socket. */
+  function schedReconnect(ms){
+    clearTimeout(rcT);
+    rcT=setTimeout(()=>{rcT=0;const p=peer;if(closed||!p)return;
+      if(p.destroyed){peer=null;start();}
+      else if(p.disconnected){try{p.reconnect();}catch(e){peer=null;try{p.destroy();}catch(_){}start();}}},ms);
+  }
+  function serverTroubleCount(){fails.server++;if(fails.server>=2)setDiag('server','server');}
+  function serverTrouble(){
+    fails.server++;setOpen(isHub?false:live());
+    setDiag('server',fails.server>=2||err==='server'?'server':err==='taken'?'taken':'');
+    schedReconnect(Math.min(15000,1500*fails.server));
+  }
   function start(){
-    if(closed)return;
+    startT=0;if(closed)return;
     let p;
-    try{p=isHub?new window.Peer(HUB,{debug:0}):new window.Peer({debug:0});}catch(e){setTimeout(start,3000);return;}
-    peer=p;
-    p.on('open',()=>{if(p!==peer)return;takenTries=0;if(isHub)setOpen(true);else dial();});
-    if(isHub)p.on('connection',c=>{if(p===peer)setup(c);});
-    p.on('disconnected',()=>{if(closed||p!==peer)return;if(isHub)setOpen(false);
-      setTimeout(()=>{if(!closed&&p===peer&&!p.destroyed&&p.disconnected){try{p.reconnect();}catch(e){}}},1500);});
+    /* The iPad names itself instead of asking the server for an id: that HTTP request has no timeout, and after a
+       network change it can wait forever on a dead connection. */
+    try{p=new window.Peer(isHub?HUB:'sd-'+me+'-'+Math.random().toString(36).slice(2,8),PEER_OPTS);}catch(e){startT=setTimeout(start,3000);return;}
+    peer=p;p._t0=Date.now();
+    p.on('open',()=>{if(p!==peer)return;takenSince=0;fails.server=0;
+      if(isHub){setOpen(true);setDiag('ready','');lastProbe=Date.now();}
+      else{setDiag(live()?'linked':'dialing',err==='server'?'':undefined);if(!live()){clearTimeout(dialT);dial();}}});
+    if(isHub)p.on('connection',c=>{if(p!==peer)return;
+      // A probe from this screen's own self-test: reaching here proves the server routes the code to us.
+      if(c.metadata&&c.metadata.probe){setTimeout(()=>{try{c.close();}catch(e){}},50);return;}
+      setup(c);});
+    p.on('disconnected',()=>{if(closed||p!==peer)return;if(isHub)setOpen(false);setDiag('server');schedReconnect(1000);});
     p.on('error',e=>{const t=e&&e.type;if(closed||p!==peer)return;
       if(t==='unavailable-id'){
-        /* After a reload the old page can hold the code for a few seconds: retry it before giving up on it. */
+        /* An earlier copy of this page (a reload, a crashed tab, a laptop that went to sleep) can hold the code
+           until the server notices it is gone, which takes up to a minute. Keep the code that long, because the
+           iPad may already have it; only then move to a new one. */
         peer=null;try{p.destroy();}catch(_){}
-        if(++takenTries<=3){setTimeout(start,2000);return;}
+        if(!takenSince)takenSince=Date.now();setOpen(false);setDiag('server','taken');
+        if(Date.now()-takenSince<75000){startT=setTimeout(start,4000);return;}
         closed=true;if(onTaken)onTaken();return;}
-      if(t==='peer-unavailable'){setOpen(false);redial(2500);return;}
-      if(['network','server-error','socket-error','socket-closed','disconnected'].includes(t)){setOpen(false);
-        setTimeout(()=>{if(closed||p!==peer)return;if(p.destroyed){peer=null;start();}else if(p.disconnected){try{p.reconnect();}catch(_){}}},3000);}});
-    p.on('close',()=>{if(closed||p!==peer)return;peer=null;setOpen(false);setTimeout(start,3000);});
+      if(t==='peer-unavailable'){
+        if(isHub)return; // an answer to an iPad that has gone; nothing to do
+        fails.missing++;if(fails.missing>=2)setDiag('dialing','noscreen');
+        if(pending){const c=pending;pending=null;try{c.close();}catch(_){}if(c._end)c._end();}
+        setOpen(live());redial(2000);return;}
+      if(t==='browser-incompatible'){setDiag(null,'webrtc');return;}
+      if(['network','server-error','socket-error','socket-closed','disconnected'].includes(t))serverTrouble();});
+    p.on('close',()=>{if(closed||p!==peer)return;peer=null;setOpen(false);setDiag('server');startT=setTimeout(start,2000);});
   }
+  /* Screen self-test. The PeerJS client never hears when the server drops it (sleep, Wi-Fi change, a throttled
+     background tab), so the screen would look ready while every iPad gets "screen not found". A throwaway peer
+     asks the server to reach our code: an EXPIRE answer means we are not registered, so register again. */
+  function probe(){
+    if(!isHub||probing||closed||!peer||!peer.open||live())return;
+    probing=true;lastProbe=Date.now();
+    let pr=null,to=0;
+    const done=lost=>{if(!probing)return;probing=false;clearTimeout(to);try{pr&&pr.destroy();}catch(_){}
+      if(lost&&!closed&&peer&&!peer.destroyed&&!live()){setOpen(false);setDiag('server');try{peer.disconnect();}catch(_){}schedReconnect(300);}};
+    try{pr=new window.Peer('sd-probe-'+Math.random().toString(36).slice(2,10),PEER_OPTS);}catch(e){probing=false;return;}
+    to=setTimeout(()=>done(false),9000);
+    pr.on('open',()=>{clearTimeout(to);to=setTimeout(()=>done(false),12000);
+      try{pr.connect(HUB,{metadata:{probe:1},serialization:'json'});}catch(_){done(false);}});
+    pr.on('error',e=>done(!!e&&e.type==='peer-unavailable'));
+  }
+  /* Watchdog: recover from anything the events above missed, including Safari pausing the page. */
+  function check(woke){
+    if(closed)return;
+    const p=peer;
+    if(!p||p.destroyed){if(!startT){peer=null;start();}return;}
+    if(p.disconnected){if(!rcT)schedReconnect(woke?0:500);return;}
+    // Still not registered after 15 s: the request is stuck, so start over with a fresh connection.
+    if(!p.open){if(Date.now()-p._t0>15000){peer=null;try{p.destroy();}catch(_){}serverTroubleCount();start();}return;}
+    if(isHub){if(p.open&&!live()&&Date.now()-lastProbe>(woke?4000:15000))probe();return;}
+    if(pending&&Date.now()-pending._t0>12000){
+      /* Signaling worked (no EXPIRE) but the devices never linked. The first time, our own server link may be
+         stale, so register again; after that, report that the networks block the link. */
+      const c=pending;pending=null;try{c.close();}catch(_){}if(c._end)c._end();
+      fails.p2p++;if(fails.p2p>=2)setDiag('dialing','p2p');
+      else{try{p.disconnect();}catch(_){}schedReconnect(300);}
+      return;}
+    if(p.open&&!pending&&!live()&&!dialT)dial();
+  }
+  const tick=setInterval(()=>check(false),3000);
+  const wake=()=>{if(document.visibilityState!=='hidden')check(true);};
+  const onHide=e=>{if(!e.persisted){try{peer&&peer.destroy();}catch(_){}}};
+  document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);addEventListener('pagehide',onHide);
   start();
-  addEventListener('pagehide',()=>{try{peer&&peer.destroy();}catch(e){}});
   const beat=setInterval(()=>{if(closed)return;sendAll({k:'p',from:me,p:pres});
     const now=Date.now();
     for(const c of conns)if(now-(c._rx||now)>8000){try{c.close();}catch(e){}if(c._end)c._end();}
@@ -1855,10 +2010,17 @@ function peerRoom(role,code,onTaken){
     onPeers:(f)=>{pl.push(f);return()=>{const i=pl.indexOf(f);if(i>=0)pl.splice(i,1);};},
     connected:()=>open,
     onConnection:(f)=>{cl.push(f);setTimeout(()=>f(open));return()=>{const i=cl.indexOf(f);if(i>=0)cl.splice(i,1);};},
-    leave:async()=>{if(closed&&!peer)return;closed=true;clearInterval(beat);clearTimeout(dialT);sendAll({k:'bye',from:me});
-      setTimeout(()=>{try{peer&&peer.destroy();}catch(e){}},100);}
+    diag:()=>({phase,err}),
+    onDiag:(f)=>{dl.push(f);return()=>{const i=dl.indexOf(f);if(i>=0)dl.splice(i,1);};},
+    retry:()=>{fails.server=0;fails.missing=0;fails.p2p=0;setDiag(null,err==='taken'?'taken':'');
+      if(pending){const c=pending;pending=null;try{c.close();}catch(_){}if(c._end)c._end();}
+      if(peer&&peer.open&&!isHub){clearTimeout(dialT);dial();}else check(true);},
+    leave:async()=>{if(left)return;left=true;closed=true;clearInterval(beat);clearInterval(tick);clearTimeout(dialT);clearTimeout(rcT);clearTimeout(startT);
+      document.removeEventListener('visibilitychange',wake);removeEventListener('online',wake);removeEventListener('pageshow',wake);removeEventListener('pagehide',onHide);
+      sendAll({k:'bye',from:me});const p=peer;setTimeout(()=>{try{p&&p.destroy();}catch(e){}},100);}
   };
-}document.body.classList.toggle('tv',IS_TV);document.body.classList.toggle('embedded',TABS&&EMBEDDED);
+}
+document.body.classList.toggle('tv',IS_TV);document.body.classList.toggle('embedded',TABS&&EMBEDDED);
 function tabsRoom(){
   const me=Math.random().toString(36).slice(2,10),pres={},lis={},pl=[],cl=[],others=new Map();
   let closed=false,peers=Object.freeze([]);
@@ -1945,7 +2107,8 @@ async function netConnect(role,code){
   netDisconnect();const tok=net.tok;net.role=role;net.code=code;net.online=false;net.unavailable=false;onNetChange();
   if(LOCAL){wireRoom(TABS?tabsRoom():localRoom(),role);return;}
   if(PEER){
-    const R=peerRoom(role,code,role==='screen'?()=>{const c=genCode();lsSet('sd-screen-code',c);netConnect('screen',c);}:null);
+    if(typeof window.RTCPeerConnection!=='function'){net.unavailable='webrtc';onNetChange();return;}
+    const R=peerRoom(role,code,role==='screen'?()=>{const c=genCode();lsSet('sd-screen-code',c);netConnect('screen',c);toast(tr('err.newcode',{code:c}));}:null);
     if(!R){net.unavailable='nolib';onNetChange();return;}
     wireRoom(R,role);return;
   }
@@ -1965,12 +2128,23 @@ function wireRoom(R,role){
   const onErr=()=>{net.online=false;onNetChange();};
   net.offs.push(R.onConnection(c=>{net.online=!!c;onNetChange();},onErr));
   net.offs.push(R.onPeers(()=>{onNetChange(true);},onErr));
+  if(R.onDiag)net.offs.push(R.onDiag(()=>onNetChange()));
   for(const t of ['stroke','order','state']){net.offs.push(R.on(t,m=>{if(m.sameTab)return;const f=net.handlers[t];if(f)f(m.data);},onErr));}
   R.presence({role}).catch(()=>{});
 }
 function unavailText(){if(net.unavailable==='nolib')return tr('un.nolib');
+  if(net.unavailable==='webrtc')return tr('err.webrtc.t')+'. '+tr('err.webrtc.d');
   return tr(net.unavailable==='outside'?'un.outside':'un.off');}
-function retryNet(){if(net.unavailable&&net.code&&net.role)netConnect(net.role,net.code);}
+function retryNet(){if(net.unavailable&&net.code&&net.role)netConnect(net.role,net.code);else if(net.R&&net.R.retry)net.R.retry();}
+// A connection problem worth explaining, from the PeerJS transport: {t:title, d:what to do}.
+function netIssue(){
+  if(!net.R||!net.R.diag)return null;
+  const e=net.R.diag().err;if(!e)return null;
+  return{t:tr('err.'+e+'.t',{code:net.code}),d:tr('err.'+e+'.d',{code:net.code})};
+}
+// The status pill beside the note already carries the title in red, so the note gives only the advice.
+function showIssue(box,iss){box.hidden=!iss;if(iss){const t=box.querySelector('b');t.textContent=iss.t;t.hidden=true;box.querySelector('span').textContent=iss.d;}}
+const netPhase=()=>net.R&&net.R.diag?net.R.diag().phase:'';
 function peersWith(role){return net.R?net.R.peers().filter(p=>!p.isMe&&p.presence&&p.presence.role===role):[];}
 
 /* ---------- drawing primitives (shared) ---------- */
@@ -2025,6 +2199,9 @@ let currentView='';
 function route(){
   const v=location.hash.slice(1);
   let name=v==='screen'||v==='draw'||(TABS&&v==='split'&&!EMBEDDED)?v:'home';
+  // A Home Screen app opens on the side this device used last (the iPad is nearly always the drawer).
+  if(!currentView&&!v&&STANDALONE){const lv=lsGet('sd-last-view');if(lv==='draw'||lv==='screen')name=lv;}
+  if(name==='draw'||name==='screen')lsSet('sd-last-view',name);
   if(LOCAL&&!TABS&&name==='home')name=IS_TV?'screen':'draw';
   if(name===currentView)return;
   currentView=name;
@@ -2105,7 +2282,9 @@ function screenNet(){
   const el=$('#sc-status');
   if(net.unavailable){el.className='pill warn';el.textContent=unavailText();}
   else if(peersWith('draw').length){el.className='pill ok';el.textContent=tr(TABS?'st.drawerOn':'st.ipadOn');}
-  else{el.className='pill warn';el.textContent=tr(!net.online?'st.connecting':TABS?'st.waitDrawer':'st.waitIpad');}
+  else if(netIssue()){el.className='pill bad';el.textContent=netIssue().t;}
+  else{el.className='pill warn';el.textContent=tr(PEER&&netPhase()==='server'?'st.server':!net.online?'st.connecting':TABS?'st.waitDrawer':'st.waitIpad');}
+  showIssue($('#sc-net'),peersWith('draw').length?null:netIssue());
   renderScreen();
 }
 function openTab(view){
@@ -2184,7 +2363,25 @@ function renderScreen(){
   }
   screenTick();
 }
-$('#sc-full').addEventListener('click',()=>{try{const r=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen():null;if(r&&r.catch)r.catch(()=>toast(tr('fullNA')));}catch(e){toast(tr('fullNA'));}});
+/* Full screen: the standard API, with the webkit-prefixed one that older iPadOS Safari needs. iPhone Safari
+   has neither for pages, and a Home Screen app is already full screen, so the button hides there. */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const fsOK=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function toggleFS(){
+  try{
+    if(fsEl()){const x=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen?document.webkitExitFullscreen():null;if(x&&x.catch)x.catch(()=>{});return;}
+    const d=document.documentElement;
+    const r=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen?d.webkitRequestFullscreen():undefined;
+    if(r===undefined&&!d.webkitRequestFullscreen)toast(tr('fullNA'));else if(r&&r.catch)r.catch(()=>toast(tr('fullNA')));
+  }catch(e){toast(tr('fullNA'));}
+}
+function syncFS(){
+  const on=!!fsEl();document.body.classList.toggle('is-fs',on);
+  for(const b of document.querySelectorAll('.fs-btn')){b.hidden=STANDALONE||!fsOK();b.setAttribute('aria-pressed',String(on));
+    b.querySelector('span').textContent=tr(on?'full.exit':'screen.full');}
+}
+for(const b of document.querySelectorAll('.fs-btn'))b.addEventListener('click',toggleFS);
+document.addEventListener('fullscreenchange',syncFS);document.addEventListener('webkitfullscreenchange',syncFS);
 new ResizeObserver(()=>{S.dirty=true;}).observe($('#sc-cv'));
 
 /* ======================================================================
@@ -2288,7 +2485,9 @@ function drawerNet(peersChanged){
   if(!net.code){el.className='pill warn';el.textContent=tr('st.enterCode');}
   else if(net.unavailable){el.className='pill warn';el.textContent=unavailText();}
   else if(n){el.className='pill ok';el.textContent=tr('st.screenOn');}
-  else{el.className='pill warn';el.textContent=tr(net.online?'st.waitScreen':PEER?'st.lookScreen':'st.connecting');}
+  else if(netIssue()){el.className='pill bad';el.textContent=netIssue().t;}
+  else{el.className='pill warn';el.textContent=tr(net.online?'st.waitScreen':PEER?(netPhase()==='server'?'st.connecting':'st.lookScreen'):'st.connecting');}
+  showIssue($('#d-net'),net.code&&!n?netIssue():null);
   if(peersChanged&&n>knownScreens){pushState();lastReplay=0;}
   knownScreens=n;
 }
@@ -2560,7 +2759,7 @@ function finishStroke(){
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>{if(cur)finishStroke();});
 
 $('#open-screen').addEventListener('click',()=>openTab('screen'));
-$('#d-status').addEventListener('click',retryNet);$('#sc-status').addEventListener('click',retryNet);
+$('#d-status').addEventListener('click',retryNet);$('#sc-status').addEventListener('click',retryNet);$('#d-net button').addEventListener('click',retryNet);
 /* ---------- language ---------- */
 function setLang(c,keep){
   if(!STR[c])return;if(keep)lsSet('sd-lang',c);

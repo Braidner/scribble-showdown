@@ -24,9 +24,26 @@ same site in Safari, choose **Drawer pad** and type the code.
 - Site: https://braidner.github.io/scribble-showdown/
 - Test page: https://braidner.github.io/scribble-showdown/test.html
 
+**Full screen on the iPad.** Tap Share, then **Add to Home Screen**. The game then opens from its own icon
+without the address bar, on the side the iPad used last (usually the drawer pad). The Home Screen app keeps
+its own settings, so type the game code there once. In Safari, the **Full screen** button does the same
+where the browser allows it.
+
 The devices connect directly to each other with WebRTC. PeerJS's free public server only introduces
-them. If the code does not connect, check that both devices are online, and try another network
-if one of them is on a strict office or school network.
+them; when a direct link is impossible, PeerJS's free relay (TURN) carries the game instead. Both sides
+show what is wrong in plain words when they cannot connect:
+
+- **Can't reach the connection server**: the device is offline, or the network blocks the server (common on
+  school, office and hotel Wi-Fi). Try another network or a phone hotspot.
+- **No screen with code ABCD**: the code is wrong, or the projector page is closed. The projector checks
+  its own registration every 15 s and re-registers if the server dropped it (after sleep or a Wi-Fi change),
+  so the iPad usually connects on its own within half a minute.
+- **Screen found, but the link failed**: the networks block a direct link. Put both devices on the same
+  Wi-Fi and turn off any VPN.
+- **Code ABCD is still in use**: another projector tab, or an old copy of the page, holds the code. The
+  screen keeps the code for over a minute before choosing a new one.
+
+To use your own PeerJS server, set `window.SD_PEER = {host, port, path, secure}` before the game script.
 
 ## Android TV app (APK)
 
