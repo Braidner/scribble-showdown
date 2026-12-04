@@ -13,16 +13,14 @@ Audience and job: families with kids at home. The room watches a projector; one 
 
 ## Direction contract
 
-THESIS: Saturday-night TV game show. The projector is the studio's big screen and the pad is the host's desk. Refuses the category default of a bright cartoon party game with confetti and rounded cards.
+THESIS: A kid's sketchbook, projector edition. Chosen by the user from eight prototypes (Sketchbook), then made more vibrant so it does not wash out on a projector.
 
-OWN-WORLD: Deep studio-blue set (#090d33 ground, #131a58 panels), marquee bulbs in gold (#ffc63a) around the title and the big screen, hot buzzer red (#e3134d) for the one primary action, lit scoreboard digits in Bungee on near-black, flip-board tiles for the word blanks, game-board category tiles for game modes. Atkinson Hyperlegible Next for every readable line.
+OWN-WORLD: Manila graph paper (#f1e6cb, #c5d0e2 grid), ink outlines (#1f2229) with wobbly radii, saturated markers (yellow #ffd60a, pink #ff5fa2, red #e3342b, sky #3fa9f5), sticky notes, masking tape and hand-drawn SVG doodles. Gaegu for display, Comic Neue for reading; Pangolin and Andika cover Cyrillic.
 
-STORY: The room sees a lit studio screen, the word as blank tiles, a studio clock and podium scores; the drawer sees a host desk with one buzzer per step (Start round, Start the clock, Someone got it, Next round).
+STORY: The room sees an open sketchbook: the word as marker dashes, a sun-ray clock note, the taped drawing and a rail of sticky notes ending in a doodle and a "Shout your guesses!" note. The drawer sees the same book as a control desk with one yellow button per step.
 
-FIRST VIEWPORT: Projector: round badge and category top-left, blank tiles centred, studio clock top-right, time bar under it, canvas filling the left inside a dim bulb ring that chases on reveal and idle overlays, mode and scoreboard rail on the right. Home: bulb-lit marquee title then three coloured doors (Split view, Projector screen, Drawer pad).
+FIRST VIEWPORT: Projector: round and highlighted category top-left, blanks centred, clock top-right, striped time bar, taped canvas left, rail of notes right. Home: tilted hand-lettered title with pencil doodle, language pills, three sticky-note doors.
 
-FORM: Game show, Impeccable's pick (user chose it over the rolled activity-book direction). seed:d0a6622922fd2615
+Signature interaction: on reveal a highlighter swipes across the word and doodles pop around it.
 
-Signature interaction: marquee bulbs chase when the word is revealed and on the waiting screens; dim and still while drawing so the drawing leads.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+LANGUAGES: en, fr, de, it, es, pt-BR, ru for every string and word list. The screen follows the drawer's language.

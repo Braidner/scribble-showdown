@@ -59,6 +59,8 @@ devices from seeing each other), and VPN on the iPad must be off.
 3. Hold the word button to peek at the secret word, tap Start the clock and draw.
 4. Tap "Someone got it" when someone guesses, then pick who. The guesser and the drawer each get a point.
 
+Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский. Every language has its own word lists (animals, food, things, places, actions, holidays). Pick the language on the home page or in the pad's top bar; the projector screen follows the drawer pad.
+
 ## Project layout
 
 - `web-src/game.html` - the game. All versions are built from this one file.
