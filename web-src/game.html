@@ -330,6 +330,42 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .snd-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .snd-btn[aria-pressed=false] .w,.snd-btn[aria-pressed=true] .x{display:none}
 /* Tablets: a stray touch must not select text, open the callout menu, zoom or pull the page. Text fields stay selectable. */
+/* floating reactions and shout-outs over a drawing */
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.fl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:clamp(2.2rem,6cqw,4.6rem);line-height:1;will-change:transform,opacity;filter:drop-shadow(0 3px 0 rgba(31,34,41,.22))}
+.sheet .fl{font-size:2.6rem}
+.fl.txt{font:700 clamp(1.8rem,4.6cqw,3.6rem)/1.1 var(--display);background:var(--note-y);border:3px solid var(--ink);border-radius:var(--wob);padding:.12em .55em;white-space:nowrap;box-shadow:var(--lift)}
+.sheet .fl.txt{font-size:2rem}
+.react-bar{display:grid;grid-template-columns:repeat(3,auto);gap:.45rem;justify-content:center}
+.react-bar button{font-size:1.9rem;line-height:1;width:3.4rem;height:3.4rem;display:grid;place-items:center;padding:0;background:var(--card);border:3px solid var(--ink);border-radius:var(--wob);box-shadow:var(--lift);cursor:pointer;transition:transform .12s}
+.react-bar button:hover{transform:translateY(-2px) rotate(-5deg)}
+.react-bar button:active{transform:scale(.88)}
+body.tv .react-bar,body.tv #sc-invite{display:none}
+#sc-watch:empty{display:none}
+.joinform{justify-content:center;gap:.6rem}
+.joinform input{width:8.5rem;font:700 2.2rem/1 var(--display);letter-spacing:.15em;text-align:center;text-transform:uppercase}
+/* Everyone Guesses: the award strip under the drawer's top bar */
+.award{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;margin:.55rem 0 0}
+.award .pick{justify-content:flex-start;gap:.45rem}
+.btn.aw.on{background:var(--mint-hi)}
+.play.multi .sheet{width:min(100%,calc((var(--vh) - 17.5rem) * 16 / 9))}
+.scores li.got .pts::before{content:"✓ ";color:#14895f}
+.nextp{display:grid;gap:.6rem;justify-items:center}
+.nextp h3{font:700 1.7rem var(--display)}
+/* the end-of-game gallery */
+.endv{display:grid;gap:1.1rem;justify-items:center;align-content:start;text-align:center;padding:1rem 0 2rem}
+.end-title{font:700 clamp(2.4rem,6vw,4.6rem)/1 var(--display);background:linear-gradient(transparent 55%,var(--yellow) 55% 92%,transparent 92%);padding-inline:.2em}
+.end-win{font:700 clamp(1.3rem,2.6vw,2.1rem) var(--display);min-height:1em}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,21rem));justify-content:center;align-items:start;gap:1.4rem;width:100%;max-width:84rem}
+.gcard{margin:0;background:var(--card);border:3px solid var(--ink);border-radius:var(--wob);padding:.6rem;box-shadow:var(--lift);rotate:-1deg}
+.gcard:nth-child(even){rotate:1.2deg}
+.gcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink);border-radius:4px;background:var(--paper)}
+.gcard figcaption{display:grid;gap:.15rem;padding-top:.45rem}
+.gcard b{font:700 1.7rem/1.05 var(--display);overflow-wrap:anywhere}
+.gcard small{color:var(--ink-2);font-weight:700}
+.end-acts{justify-content:center}
+#sc-end{position:fixed;inset:0;z-index:30;overflow:auto;padding:2rem;background:var(--ground) var(--grid-bg,none)}
+.entry a:nth-of-type(4){--c:var(--note-y);--dz:var(--dz-star)}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -350,6 +386,7 @@ html.drawing,html.drawing body{overscroll-behavior:none}
   <nav class="entry" aria-label="Choose a screen" data-i18n-aria="home.choose">
     <a href="#split" class="only-tabs"><h2 data-i18n="home.split.h">Split view</h2><p data-i18n="home.split.p">Test on one computer: the projector screen and the drawer pad side by side in this tab.</p></a>
     <a href="#screen"><h2 data-i18n="home.screen.h">Projector screen</h2><p data-i18n="home.screen.p">Open this on the screen everyone watches. It shows the drawing, the clock and the scores, never the secret word.</p></a>
+    <a href="#view"><h2 data-i18n="home.view.h">Watch remotely</h2><p data-i18n="home.view.p">For friends on a video call.</p></a>
     <a href="#draw"><h2 data-i18n="home.draw.h">Drawer pad</h2><p data-i18n="home.draw.p">Open this on the iPad. Pick the mode, see the secret word, draw with the Apple Pencil and score the round.</p></a>
   </nav>
   <ol class="how only-claude">
@@ -429,6 +466,7 @@ html.drawing,html.drawing body{overscroll-behavior:none}
     <div class="startbar">
       <b id="start-label">Round 1</b>
       <span id="start-sub" class="hint grow"></span>
+      <button id="end-btn" class="btn ghost" type="button" data-i18n="end.btn" hidden>End game</button>
       <button id="start-btn" class="btn primary" type="button" data-i18n="setup.start">Start round</button>
     </div>
   </div>
@@ -440,6 +478,7 @@ html.drawing,html.drawing body{overscroll-behavior:none}
     <div id="rd-tags" class="tags"></div>
     <div class="row" style="justify-content:center">
       <button id="rd-cancel" class="btn ghost" type="button" data-i18n="ready.back">Back</button>
+      <button id="rd-skip" class="btn ghost" type="button">Skip word</button>
       <button id="rd-go" class="btn primary" type="button" data-i18n="ready.go">Start the clock</button>
     </div>
   </div>
@@ -449,15 +488,18 @@ html.drawing,html.drawing body{overscroll-behavior:none}
       <strong id="p-mode"></strong>
       <span class="grow"></span>
       <button id="p-peek" class="btn" type="button" style="min-width:11rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none" data-i18n="peek.short">Hold to see word</button>
+      <button id="p-skip" class="btn ghost" type="button">Skip word</button>
       <span id="p-time" class="t num">60</span>
       <button id="p-got" class="btn primary" type="button" data-i18n="play.got">Someone got it</button>
       <button id="p-end" class="btn ghost" type="button" data-i18n="play.giveUp">Give up</button>
     </div>
+    <div id="p-award" class="award" hidden><span id="p-aw-l" class="hint"></span><div id="p-aw-b" class="pick"></div></div>
     <div class="pmain">
       <div id="rail" class="rail"></div>
       <div class="sheetwrap">
         <div class="sheet">
           <canvas id="d-cv" aria-label="Drawing area" data-i18n-aria="play.canvas"></canvas>
+          <div class="floaters" aria-hidden="true"></div>
           <div id="d-blind" class="blindnote" hidden data-i18n="play.blind">Blind round. Draw without looking. The projector shows your drawing.</div>
         </div>
         <div class="foot">
@@ -475,7 +517,23 @@ html.drawing,html.drawing body{overscroll-behavior:none}
     <h2 id="rv-ask" data-i18n="who">Who guessed it?</h2>
     <div id="rv-pick" class="pick"></div>
     <p id="rv-done" class="hint" hidden></p>
-    <button id="rv-next" class="btn primary" type="button" data-i18n="reveal.next">Next round</button>
+    <div id="rv-nextp" class="nextp" hidden></div>
+    <div class="row" style="justify-content:center">
+      <button id="rv-end" class="btn ghost" type="button" data-i18n="end.btn">End game</button>
+      <button id="rv-next" class="btn primary" type="button" data-i18n="reveal.next">Next round</button>
+    </div>
+  </div>
+
+  <div id="d-end" class="endv" hidden>
+    <h2 class="end-title" data-i18n="end.title">Masterpiece Gallery</h2>
+    <p class="end-win"></p>
+    <div class="gal"></div>
+    <div class="row end-acts">
+      <button class="btn primary end-save" type="button" data-i18n="end.save">Save image</button>
+      <button class="btn end-share" type="button" data-i18n="end.share" hidden>Share</button>
+      <button class="btn ghost end-back" type="button" data-i18n="end.back">Keep playing</button>
+      <button class="btn ghost end-new" type="button" data-i18n="end.new">New game</button>
+    </div>
   </div>
 </section>
 
@@ -494,6 +552,7 @@ html.drawing,html.drawing body{overscroll-behavior:none}
       <div class="s-canvas">
         <canvas id="sc-cv" aria-label="The drawing" data-i18n-aria="screen.canvas"></canvas>
         <div id="sc-over" class="over"></div>
+        <div class="floaters" aria-hidden="true"></div>
       </div>
     </div>
     <aside class="s-rail">
@@ -502,16 +561,28 @@ html.drawing,html.drawing body{overscroll-behavior:none}
       <div class="panel" id="sc-limits" hidden><h3 data-i18n="screen.limits">Limits</h3><div id="sc-ink-t" class="hint"></div><div class="meter" id="sc-ink-m"><i></i></div></div>
       <div class="panel" id="sc-scorep"><h3 data-i18n="screen.scores">Scores</h3><ol id="sc-scores" class="scores"></ol></div>
       <p class="shout" data-i18n="screen.shout">Shout your guesses!</p>
+      <div id="sc-react" class="react-bar" role="group" aria-label="Send a reaction" data-i18n-aria="react.label"></div>
       <div class="s-tools">
         <span id="sc-status" class="pill warn">Waiting for the iPad</span>
+        <span id="sc-watch" class="hint"></span>
         <div id="sc-net" class="netnote" role="alert" hidden><b></b><span></span></div>
         <span id="sc-url" class="hint"></span>
         <label class="langpick"><span class="sr" data-i18n="lang.label">Language</span><select id="lang-screen"></select></label>
         <button id="sc-full" class="btn ghost fs-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-i18n="screen.full">Full screen</span></button>
         <button id="sc-sound" class="btn ghost snd-btn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Sound on</span></button>
+        <button id="sc-invite" class="btn ghost" type="button" data-i18n="view.invite">Invite viewers</button>
         <a class="back" href="#" data-i18n="nav.home">Home</a>
       </div>
     </aside>
+  </div>
+  <div id="sc-end" class="endv" hidden>
+    <h2 class="end-title" data-i18n="end.title">Masterpiece Gallery</h2>
+    <p class="end-win"></p>
+    <div class="gal"></div>
+    <div class="row end-acts">
+      <button class="btn primary end-save" type="button" data-i18n="end.save">Save image</button>
+      <button class="btn end-share" type="button" data-i18n="end.share" hidden>Share</button>
+    </div>
   </div>
 </section>
 
@@ -1063,6 +1134,77 @@ Object.assign(STR.it,{"r.timeDiff":"Più tempo per le parole difficili","r.timeH
 Object.assign(STR.es,{"r.timeDiff":"Más tiempo para palabras difíciles","r.timeHint":"Fácil {e} s · Media {m} s · Difícil {h} s","chip.secRange":"De {a} a {b} segundos","snd.on":"Sonido activado","snd.off":"Sonido desactivado","snd.tap":"Toca para el sonido"});
 Object.assign(STR["pt-BR"],{"r.timeDiff":"Mais tempo para palavras difíceis","r.timeHint":"Fácil {e} s · Média {m} s · Difícil {h} s","chip.secRange":"De {a} a {b} segundos","snd.on":"Som ligado","snd.off":"Som desligado","snd.tap":"Toque para ativar o som"});
 Object.assign(STR.ru,{"r.timeDiff":"Больше времени на сложные слова","r.timeHint":"Лёгкие {e} с · Средние {m} с · Сложные {h} с","chip.secRange":"{a}–{b} сек","snd.on":"Звук включён","snd.off":"Звук выключен","snd.tap":"Нажмите для звука"});
+/* everyone guesses, viewers, reactions, gallery, skip */
+Object.assign(STR.en,{"mode.party":"Everyone Guesses","blurb.party":"One draws, the rest guess. Tap each person who gets it: faster guesses score more.","chip.multi":"Everyone guesses",
+"aw.label":"Who got it? Tap each name","aw.none":"Add players on the setup page to give points.","aw.end":"End round",
+"rv.scored":"Points this round","rv.noneGot":"Nobody got it this time.","rv.fix":"Tap a name to correct it.","rv.drawerPts":"{name} (drawing)",
+"next.h":"Who draws next?","next.random":"Random","ban.multi":"{names} got it!","float.guess":"{name} +{n}",
+"st.watching":"{n} watching","home.view.h":"Watch remotely","home.view.p":"For friends on a video call: the live drawing, clock and scores on their own laptop or tablet, with reaction buttons. Never the word.",
+"view.join":"Join as a viewer","view.joinSub":"Type the game code shown on the host's screen.","view.joinBtn":"Watch","view.wait":"Waiting for the host screen","view.waitSub":"The host opens the projector screen. You will see the drawing here.",
+"view.invite":"Invite viewers","view.copied":"Viewer link copied","view.copyFail":"Viewer link: {url}","react.label":"Send a reaction",
+"skip.btn":"Skip word","skip.used":"Word skipped","skip.toast":"New word. Hold to see it.","skip.banner":"New word!",
+"end.btn":"End game","end.title":"Masterpiece Gallery","end.winner":"{name} wins with {n} points!","end.tie":"A tie at {n} points: {names}","end.empty":"No drawings yet. Play a round first.",
+"end.save":"Save image","end.share":"Share","end.new":"New game","end.back":"Keep playing","end.by":"by {name}","end.got":"guessed by {names}","end.nobody":"nobody guessed it","end.saved":"Image saved","end.newDone":"New game: scores and gallery cleared"});
+Object.assign(STR.fr,{"mode.party":"Tout le monde devine","blurb.party":"Un dessine, les autres devinent. Touchez chaque joueur qui trouve : plus c'est rapide, plus ça rapporte.","chip.multi":"Tout le monde devine",
+"aw.label":"Qui a trouvé ? Touchez chaque nom","aw.none":"Ajoutez des joueurs dans la préparation pour donner des points.","aw.end":"Finir la manche",
+"rv.scored":"Points de la manche","rv.noneGot":"Personne n'a trouvé cette fois.","rv.fix":"Touchez un nom pour corriger.","rv.drawerPts":"{name} (dessin)",
+"next.h":"Qui dessine ensuite ?","next.random":"Au hasard","ban.multi":"{names} ont trouvé !","float.guess":"{name} +{n}",
+"st.watching":"{n} spectateurs","home.view.h":"Regarder à distance","home.view.p":"Pour les amis en appel vidéo : le dessin en direct, le chrono et les scores sur leur ordinateur ou tablette, avec des réactions. Jamais le mot.",
+"view.join":"Rejoindre comme spectateur","view.joinSub":"Tapez le code affiché sur l'écran de l'hôte.","view.joinBtn":"Regarder","view.wait":"En attente de l'écran de l'hôte","view.waitSub":"L'hôte ouvre l'écran du projecteur. Le dessin apparaîtra ici.",
+"view.invite":"Inviter des spectateurs","view.copied":"Lien spectateur copié","view.copyFail":"Lien spectateur : {url}","react.label":"Envoyer une réaction",
+"skip.btn":"Changer de mot","skip.used":"Mot changé","skip.toast":"Nouveau mot. Maintenez pour le voir.","skip.banner":"Nouveau mot !",
+"end.btn":"Finir la partie","end.title":"Galerie des chefs-d'œuvre","end.winner":"{name} gagne avec {n} points !","end.tie":"Égalité à {n} points : {names}","end.empty":"Pas encore de dessins. Jouez d'abord une manche.",
+"end.save":"Enregistrer l'image","end.share":"Partager","end.new":"Nouvelle partie","end.back":"Continuer","end.by":"par {name}","end.got":"trouvé par {names}","end.nobody":"personne n'a trouvé","end.saved":"Image enregistrée","end.newDone":"Nouvelle partie : scores et galerie effacés"});
+Object.assign(STR.de,{"mode.party":"Alle raten","blurb.party":"Einer zeichnet, alle anderen raten. Tippe jeden an, der es weiß: Wer schneller rät, bekommt mehr.","chip.multi":"Alle raten",
+"aw.label":"Wer hat's? Tippe jeden Namen an","aw.none":"Füge im Spielaufbau Spieler hinzu, um Punkte zu vergeben.","aw.end":"Runde beenden",
+"rv.scored":"Punkte dieser Runde","rv.noneGot":"Diesmal hat es keiner erraten.","rv.fix":"Tippe einen Namen an, um zu korrigieren.","rv.drawerPts":"{name} (zeichnet)",
+"next.h":"Wer zeichnet als Nächstes?","next.random":"Zufall","ban.multi":"{names} haben es!","float.guess":"{name} +{n}",
+"st.watching":"{n} schauen zu","home.view.h":"Aus der Ferne zuschauen","home.view.p":"Für Freunde im Videoanruf: Zeichnung, Uhr und Punkte live auf dem eigenen Laptop oder Tablet, mit Reaktionen. Nie das Wort.",
+"view.join":"Als Zuschauer beitreten","view.joinSub":"Gib den Spielcode vom Bildschirm des Gastgebers ein.","view.joinBtn":"Zuschauen","view.wait":"Warte auf den Bildschirm des Gastgebers","view.waitSub":"Der Gastgeber öffnet den Beamer-Bildschirm. Hier erscheint dann die Zeichnung.",
+"view.invite":"Zuschauer einladen","view.copied":"Zuschauer-Link kopiert","view.copyFail":"Zuschauer-Link: {url}","react.label":"Reaktion senden",
+"skip.btn":"Wort tauschen","skip.used":"Wort getauscht","skip.toast":"Neues Wort. Gedrückt halten zum Ansehen.","skip.banner":"Neues Wort!",
+"end.btn":"Spiel beenden","end.title":"Galerie der Meisterwerke","end.winner":"{name} gewinnt mit {n} Punkten!","end.tie":"Gleichstand bei {n} Punkten: {names}","end.empty":"Noch keine Zeichnungen. Spielt zuerst eine Runde.",
+"end.save":"Bild speichern","end.share":"Teilen","end.new":"Neues Spiel","end.back":"Weiterspielen","end.by":"von {name}","end.got":"erraten von {names}","end.nobody":"keiner hat es erraten","end.saved":"Bild gespeichert","end.newDone":"Neues Spiel: Punkte und Galerie gelöscht"});
+Object.assign(STR.it,{"mode.party":"Tutti indovinano","blurb.party":"Uno disegna, gli altri indovinano. Tocca chi indovina: più è veloce, più punti prende.","chip.multi":"Tutti indovinano",
+"aw.label":"Chi ha indovinato? Tocca ogni nome","aw.none":"Aggiungi giocatori nella preparazione per dare punti.","aw.end":"Chiudi la manche",
+"rv.scored":"Punti della manche","rv.noneGot":"Questa volta nessuno ha indovinato.","rv.fix":"Tocca un nome per correggere.","rv.drawerPts":"{name} (disegna)",
+"next.h":"Chi disegna adesso?","next.random":"A caso","ban.multi":"{names} hanno indovinato!","float.guess":"{name} +{n}",
+"st.watching":"{n} spettatori","home.view.h":"Guarda da remoto","home.view.p":"Per gli amici in videochiamata: disegno, timer e punteggi in diretta sul loro portatile o tablet, con le reazioni. Mai la parola.",
+"view.join":"Entra come spettatore","view.joinSub":"Scrivi il codice mostrato sullo schermo di chi ospita.","view.joinBtn":"Guarda","view.wait":"In attesa dello schermo di chi ospita","view.waitSub":"Chi ospita apre lo schermo del proiettore. Il disegno apparirà qui.",
+"view.invite":"Invita spettatori","view.copied":"Link spettatore copiato","view.copyFail":"Link spettatore: {url}","react.label":"Invia una reazione",
+"skip.btn":"Cambia parola","skip.used":"Parola cambiata","skip.toast":"Nuova parola. Tieni premuto per vederla.","skip.banner":"Nuova parola!",
+"end.btn":"Fine partita","end.title":"Galleria dei capolavori","end.winner":"{name} vince con {n} punti!","end.tie":"Pareggio a {n} punti: {names}","end.empty":"Ancora nessun disegno. Gioca prima una manche.",
+"end.save":"Salva immagine","end.share":"Condividi","end.new":"Nuova partita","end.back":"Continua a giocare","end.by":"di {name}","end.got":"indovinato da {names}","end.nobody":"nessuno ha indovinato","end.saved":"Immagine salvata","end.newDone":"Nuova partita: punteggi e galleria azzerati"});
+Object.assign(STR.es,{"mode.party":"Todos adivinan","blurb.party":"Uno dibuja y el resto adivina. Toca a cada persona que acierte: cuanto antes, más puntos.","chip.multi":"Todos adivinan",
+"aw.label":"¿Quién acertó? Toca cada nombre","aw.none":"Añade jugadores en la preparación para dar puntos.","aw.end":"Terminar la ronda",
+"rv.scored":"Puntos de la ronda","rv.noneGot":"Esta vez nadie acertó.","rv.fix":"Toca un nombre para corregir.","rv.drawerPts":"{name} (dibuja)",
+"next.h":"¿Quién dibuja ahora?","next.random":"Al azar","ban.multi":"¡{names} acertaron!","float.guess":"{name} +{n}",
+"st.watching":"{n} mirando","home.view.h":"Mirar a distancia","home.view.p":"Para amigos en videollamada: el dibujo en directo, el reloj y los puntos en su portátil o tableta, con reacciones. Nunca la palabra.",
+"view.join":"Entrar como espectador","view.joinSub":"Escribe el código que aparece en la pantalla del anfitrión.","view.joinBtn":"Mirar","view.wait":"Esperando la pantalla del anfitrión","view.waitSub":"El anfitrión abre la pantalla del proyector. Aquí verás el dibujo.",
+"view.invite":"Invitar espectadores","view.copied":"Enlace de espectador copiado","view.copyFail":"Enlace de espectador: {url}","react.label":"Enviar una reacción",
+"skip.btn":"Cambiar palabra","skip.used":"Palabra cambiada","skip.toast":"Palabra nueva. Mantén pulsado para verla.","skip.banner":"¡Palabra nueva!",
+"end.btn":"Terminar la partida","end.title":"Galería de obras maestras","end.winner":"¡{name} gana con {n} puntos!","end.tie":"Empate a {n} puntos: {names}","end.empty":"Aún no hay dibujos. Jugad primero una ronda.",
+"end.save":"Guardar imagen","end.share":"Compartir","end.new":"Partida nueva","end.back":"Seguir jugando","end.by":"de {name}","end.got":"lo adivinó {names}","end.nobody":"nadie lo adivinó","end.saved":"Imagen guardada","end.newDone":"Partida nueva: puntos y galería borrados"});
+Object.assign(STR["pt-BR"],{"mode.party":"Todo mundo adivinha","blurb.party":"Um desenha, o resto adivinha. Toque em cada pessoa que acertar: quem é mais rápido ganha mais.","chip.multi":"Todo mundo adivinha",
+"aw.label":"Quem acertou? Toque em cada nome","aw.none":"Adicione jogadores na preparação para dar pontos.","aw.end":"Encerrar a rodada",
+"rv.scored":"Pontos da rodada","rv.noneGot":"Ninguém acertou desta vez.","rv.fix":"Toque em um nome para corrigir.","rv.drawerPts":"{name} (desenhando)",
+"next.h":"Quem desenha agora?","next.random":"Sortear","ban.multi":"{names} acertaram!","float.guess":"{name} +{n}",
+"st.watching":"{n} assistindo","home.view.h":"Assistir de longe","home.view.p":"Para amigos na chamada de vídeo: o desenho ao vivo, o relógio e os pontos no próprio notebook ou tablet, com reações. Nunca a palavra.",
+"view.join":"Entrar como espectador","view.joinSub":"Digite o código que aparece na tela de quem hospeda.","view.joinBtn":"Assistir","view.wait":"Esperando a tela de quem hospeda","view.waitSub":"Quem hospeda abre a tela do projetor. O desenho aparece aqui.",
+"view.invite":"Convidar espectadores","view.copied":"Link de espectador copiado","view.copyFail":"Link de espectador: {url}","react.label":"Enviar uma reação",
+"skip.btn":"Trocar palavra","skip.used":"Palavra trocada","skip.toast":"Palavra nova. Segure para ver.","skip.banner":"Palavra nova!",
+"end.btn":"Encerrar o jogo","end.title":"Galeria de obras-primas","end.winner":"{name} vence com {n} pontos!","end.tie":"Empate com {n} pontos: {names}","end.empty":"Ainda não há desenhos. Jogue uma rodada primeiro.",
+"end.save":"Salvar imagem","end.share":"Compartilhar","end.new":"Novo jogo","end.back":"Continuar jogando","end.by":"por {name}","end.got":"acertado por {names}","end.nobody":"ninguém acertou","end.saved":"Imagem salva","end.newDone":"Novo jogo: pontos e galeria apagados"});
+Object.assign(STR.ru,{"mode.party":"Угадывают все","blurb.party":"Один рисует, остальные угадывают. Отмечайте каждого, кто угадал: чем быстрее, тем больше очков.","chip.multi":"Угадывают все",
+"aw.label":"Кто угадал? Отметьте каждого","aw.none":"Добавьте игроков в настройках, чтобы начислять очки.","aw.end":"Закончить раунд",
+"rv.scored":"Очки за раунд","rv.noneGot":"В этот раз никто не угадал.","rv.fix":"Нажмите на имя, чтобы исправить.","rv.drawerPts":"{name} (рисует)",
+"next.h":"Кто рисует следующим?","next.random":"Случайно","ban.multi":"{names} угадали!","float.guess":"{name} +{n}",
+"st.watching":"Зрителей: {n}","home.view.h":"Смотреть удалённо","home.view.p":"Для друзей по видеосвязи: рисунок, таймер и счёт в реальном времени на их ноутбуке или планшете, с реакциями. Слово не показывается.",
+"view.join":"Войти как зритель","view.joinSub":"Введите код с экрана ведущего.","view.joinBtn":"Смотреть","view.wait":"Ждём экран ведущего","view.waitSub":"Ведущий открывает экран проектора. Рисунок появится здесь.",
+"view.invite":"Пригласить зрителей","view.copied":"Ссылка для зрителей скопирована","view.copyFail":"Ссылка для зрителей: {url}","react.label":"Отправить реакцию",
+"skip.btn":"Другое слово","skip.used":"Слово заменено","skip.toast":"Новое слово. Удерживайте, чтобы увидеть.","skip.banner":"Новое слово!",
+"end.btn":"Закончить игру","end.title":"Галерея шедевров","end.winner":"{name} побеждает: {n} очков!","end.tie":"Ничья, по {n} очков: {names}","end.empty":"Рисунков пока нет. Сыграйте раунд.",
+"end.save":"Сохранить картинку","end.share":"Поделиться","end.new":"Новая игра","end.back":"Играть дальше","end.by":"рисует {name}","end.got":"угадали: {names}","end.nobody":"никто не угадал","end.saved":"Картинка сохранена","end.newDone":"Новая игра: счёт и галерея очищены"});
 let LANG=(()=>{const s=lsGet('sd-lang');if(typeof s==='string'&&STR[s])return s;
   const n=String(navigator.language||'en');if(/^pt/i.test(n))return 'pt-BR';const b=n.slice(0,2).toLowerCase();return STR[b]?b:'en';})();
 // tr(key,{var}) looks a string up in the current language, falling back to English.
@@ -1187,9 +1329,10 @@ const PRESETS=[
   {id:'blind',name:'Blind Draw',blurb:'You cannot see your drawing. Everyone else can.',r:{time:90,colors:ALLC,pick:0,tools:['pen','line'],ink:0,strokes:0,undo:false,blind:true,hints:true}},
   {id:'speed',name:'Speed Round',blurb:'Twenty seconds. Go.',r:{time:25,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:false}}];
 PRESETS.splice(1,0,{id:'roulette',r:{time:60,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:true,catRoulette:true}});
+PRESETS.splice(1,0,{id:'party',r:{time:80,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:true,multi:true}});
 PRESETS.push({id:'mystery',r:{time:90,colors:ALLC,pick:0,tools:TOOLS,ink:0,strokes:0,undo:true,blind:false,hints:true,diff:3,catHint:false}});
 // Word rules: diff 0 any, 1 easy, 2 medium, 3 hard. Modes that are hard to draw in get easy words.
-const RDEF={diff:0,catHint:true,catRoulette:false,timeByDiff:true},EASY={'one-stroke':1,blind:1,speed:1};
+const RDEF={diff:0,catHint:true,catRoulette:false,timeByDiff:true,multi:false},EASY={'one-stroke':1,blind:1,speed:1};
 for(const p of PRESETS)p.r=Object.assign({},RDEF,{diff:EASY[p.id]||0},p.r);
 /* Word bank: one line per word, "difficulty|en|fr|de|it|es|pt-BR|ru", grouped under "#category". */
 const BANK_SRC=`#animals
@@ -2705,7 +2848,7 @@ function wireRoom(R,role){
   net.offs.push(R.onConnection(c=>{net.online=!!c;onNetChange();},onErr));
   net.offs.push(R.onPeers(()=>{onNetChange(true);},onErr));
   if(R.onDiag)net.offs.push(R.onDiag(()=>onNetChange()));
-  for(const t of ['stroke','order','state']){net.offs.push(R.on(t,m=>{if(m.sameTab)return;const f=net.handlers[t];if(f)f(m.data);},onErr));}
+  for(const t of ['stroke','order','state','react']){net.offs.push(R.on(t,m=>{if(m.sameTab)return;const f=net.handlers[t];if(f)f(m.data);},onErr));}
   R.presence({role}).catch(()=>{});
 }
 function unavailText(){if(net.unavailable==='nolib')return tr('un.nolib');
@@ -2771,22 +2914,22 @@ function inkOf(s){
 const sigOf=list=>list.length*10000000+list.reduce((n,s)=>n+s.p.filter(Boolean).length,0);
 
 /* ---------- routing ---------- */
-let currentView='';
+let currentView='',routeName='';
 function route(){
   const v=location.hash.slice(1);
-  let name=v==='screen'||v==='draw'||(TABS&&v==='split'&&!EMBEDDED)?v:'home';
+  let name=v==='screen'||v==='draw'||v==='view'||(TABS&&v==='split'&&!EMBEDDED)?v:'home';
   // A Home Screen app opens on the side this device used last (the iPad is nearly always the drawer).
   if(!currentView&&!v&&STANDALONE){const lv=lsGet('sd-last-view');if(lv==='draw'||lv==='screen')name=lv;}
   if(name==='draw'||name==='screen')lsSet('sd-last-view',name);
   if(LOCAL&&!TABS&&name==='home')name=IS_TV?'screen':'draw';
-  if(name===currentView)return;
-  currentView=name;
-  for(const id of['home','draw','screen','split'])$('#v-'+id).hidden=id!==name;
+  if(name===routeName)return;
+  routeName=name;currentView=name==='view'?'screen':name;
+  for(const id of['home','draw','screen','split'])$('#v-'+id).hidden=id!==currentView;
   if(name!=='split'){$('#split-screen').removeAttribute('src');$('#split-draw').removeAttribute('src');}
   if(name==='split'){netDisconnect();stopTimers();const base=location.href.split('#')[0];
     $('#split-screen').src=base+'#screen';$('#split-draw').src=base+'#draw';return;}
   document.documentElement.classList.toggle('drawing',name==='draw');
-  if(name==='screen')enterScreen();
+  if(name==='screen'||name==='view')enterScreen(name==='view');
   else if(name==='draw')enterDraw();
   else{netDisconnect();stopTimers();}
 }
@@ -2801,7 +2944,7 @@ function onNetChange(peersChanged){
 /* ======================================================================
    PROJECTOR SCREEN
    ====================================================================== */
-const S={map:new Map(),order:[],state:null,recvAt:0,dirty:false,lastLang:''};
+const S={map:new Map(),order:[],state:null,recvAt:0,dirty:false,lastLang:'',viewer:false,gal:new Map(),gid:'',gk:'',gn:0,skipN:null,snapT:0,joinForm:null};
 function screenList(){return S.order.map(id=>S.map.get(id)).filter(Boolean);}
 function genCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return c;}
 function str(v,n){return typeof v==='string'?v.slice(0,n):'';}
@@ -2810,7 +2953,8 @@ function sanitizeState(d){
   if(!d||typeof d!=='object')return null;
   const r=d.rules&&typeof d.rules==='object'?d.rules:{};
   return{
-    ph:['idle','ready','play','reveal'].includes(d.ph)?d.ph:'idle',rd:num(d.rd,0,9999),cat:str(d.cat,40),drawer:str(d.drawer,24),
+    ph:['idle','ready','play','reveal','end'].includes(d.ph)?d.ph:'idle',multi:!!d.multi,gid:str(d.gid,12),skipN:num(d.skipN,0,99999),
+    guessed:Array.isArray(d.guessed)?d.guessed.slice(0,12).map(x=>Array.isArray(x)?[str(x[0],24),num(x[1],0,99)]:null).filter(Boolean):[],rd:num(d.rd,0,9999),cat:str(d.cat,40),drawer:str(d.drawer,24),
     blanks:str(d.blanks,90),left:num(d.left,0,3600000),total:num(d.total,1,3600000),word:str(d.word,60),winner:str(d.winner,24),picked:!!d.picked,lang:typeof d.lang==='string'&&STR[d.lang]?d.lang:'',wl:typeof d.wl==='string'&&STR[d.wl]?d.wl:'',wid:str(d.wid,40),
     inkUsed:num(d.inkUsed,0,999),strokesUsed:num(d.strokesUsed,0,9999),
     scores:Array.isArray(d.scores)?d.scores.slice(0,12).map(x=>Array.isArray(x)?[str(x[0],24),num(x[1],0,9999)]:null).filter(Boolean):[],
@@ -2834,9 +2978,13 @@ function applyOrder(d){
   const extra=S.order.filter(id=>S.map.has(id)&&!have.includes(id));
   S.order=have.concat(extra);S.dirty=true;
 }
-function enterScreen(){
-  stopTimers();
+function enterScreen(viewer){
+  stopTimers();S.viewer=!!viewer;document.body.classList.toggle('viewer',S.viewer);
   let code=(lsGet('sd-screen-code')||'');if(!/^[A-Z]{4}$/.test(code)){code=genCode();lsSet('sd-screen-code',code);}
+  if(S.viewer&&PEER){
+    const qc=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
+    if(/^[A-Z]{4}$/.test(qc)){lsSet('sd-view-code',qc);try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}
+    code=lsGet('sd-view-code')||'';}
   if(TABS)code='LOCAL';
   else if(LOCAL){code='LOCAL';
     fetch('/info',{cache:'no-store'}).then(r=>r.json()).then(j=>{
@@ -2846,13 +2994,16 @@ function enterScreen(){
   S.map.clear();S.order=[];S.state=null;S.dirty=true;
   net.handlers.stroke=d=>applyStroke(d);
   net.handlers.order=d=>applyOrder(d);
-  net.handlers.state=d=>{const s=sanitizeState(d);if(s){S.state=s;S.recvAt=Date.now();
+  net.handlers.react=d=>{if(d&&typeof d.e==='number')showReact(d.e);};
+  net.handlers.state=d=>{const s=sanitizeState(d);if(s){S.state=s;S.recvAt=Date.now();screenEvents(s);
     if(s.lang&&s.lang!==S.lastLang){S.lastLang=s.lang;if(s.lang!==LANG){setLang(s.lang,true);return;}}renderScreen();}};
-  netConnect('screen',code);
+  if(S.viewer&&PEER&&!/^[A-Z]{4}$/.test(code)){netDisconnect();net.code='';}
+  else netConnect(S.viewer?'view':'screen',code);
   renderScreen();
   timers.push(setInterval(screenTick,100));audio();setTimeout(syncSnd,100);
   timers.push(setInterval(()=>{if(net.R)net.R.presence({sig:sigOf(screenList())}).catch(()=>{});},700));
-  const loop=()=>{if(currentView!=='screen')return;if(S.dirty){S.dirty=false;paint($('#sc-cv'),screenList());}requestAnimationFrame(loop);};
+  const loop=()=>{if(currentView!=='screen')return;if(S.dirty){S.dirty=false;paint($('#sc-cv'),screenList());
+    if(S.state&&S.state.ph==='reveal')schedSnap();}requestAnimationFrame(loop);};
   requestAnimationFrame(loop);
 }
 function screenNet(){
@@ -2862,6 +3013,7 @@ function screenNet(){
   else if(netIssue()){el.className='pill bad';el.textContent=netIssue().t;}
   else{el.className='pill warn';el.textContent=tr(PEER&&netPhase()==='server'?'st.server':!net.online?'st.connecting':TABS?'st.waitDrawer':'st.waitIpad');}
   showIssue($('#sc-net'),peersWith('draw').length?null:netIssue());
+  const nv=peersWith('view').length+(S.viewer?1:0);$('#sc-watch').textContent=nv?tr('st.watching',{n:nv}):'';
   renderScreen();
 }
 function openTab(view){
@@ -2871,7 +3023,9 @@ function openTab(view){
 }
 function setOver(title,sub,code,cls,extra){
   const o=$('#sc-over');
-  if(title==null){o.hidden=true;return;}
+  if(title==null){o.hidden=true;o.dataset.k='';return;}
+  // Keep a form that is already showing, so typing in it is not interrupted.
+  const key=[title,sub,code,cls].join('|');if(!o.hidden&&o.dataset.k===key&&extra&&extra.tagName==='FORM'&&o.contains(extra))return;o.dataset.k=key;
   o.hidden=false;o.classList.toggle('has-qr',!!(extra&&extra.classList&&extra.classList.contains('qr')));
   o.replaceChildren(...[h('h2',{text:title}),sub?h('p',{text:sub}):null,code?h('div',{class:'code'+(cls?' '+cls:''),text:code}):null,extra||null].filter(Boolean));
 }
@@ -2907,6 +3061,7 @@ function sfx(k){
   else if(k==='tock'){tone(a,{f:1480,type:'square',d:.05,v:.12});tone(a,{f:740,type:'triangle',d:.14,v:.26});}
   else if(k==='go'){tone(a,{f:523,type:'triangle',d:.13,v:.24});tone(a,{f:784,type:'triangle',t:.13,d:.3,v:.24});}
   else if(k==='buzz'){tone(a,{f:190,f2:110,type:'sawtooth',d:.8,v:.2});tone(a,{f:193,f2:108,type:'square',d:.8,v:.08});}
+  else if(k==='ding'){tone(a,{f:880,type:'triangle',d:.12,v:.22});tone(a,{f:1320,type:'triangle',t:.08,d:.28,v:.2});}
   else if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(a,{f,type:'triangle',t:i*.09,d:i===3?.5:.14,v:.2}));
 }
 function syncSnd(){
@@ -2947,7 +3102,12 @@ function renderScreen(){
     ...[...bs].filter((_,i)=>i%2===0).map(ch=>h('i',{'aria-hidden':'true',style:'--n:'+(n++),class:ch==='_'?'e':ch===' '?'gap':isLetter(ch)?'':'p',text:ch==='_'?'':ch})),...(tt?[h('span',{class:'trans',lang:LANG,text:tt})]:[]));}
   const code=net.code||'';
   const drawer=s&&s.drawer?s.drawer:tr('theDrawer');
-  if(!s&&TABS)setOver(tr('st.waitDrawer'),tr('over.tabs'),null,null,
+  if(!s&&S.viewer){
+    const bad=net.R&&net.R.diag&&net.R.diag().err==='noscreen';
+    if(PEER&&(!net.code||bad))setOver(tr('view.join'),tr('view.joinSub'),null,null,joinForm());
+    else setOver(tr('view.wait'),tr('view.waitSub'),PEER?net.code:null);
+  }
+  else if(!s&&TABS)setOver(tr('st.waitDrawer'),tr('over.tabs'),null,null,
     EMBEDDED?null:h('div',null,h('button',{class:'btn primary',type:'button',onclick:()=>openTab('draw')},tr('over.openPad'))));
   else if(!s&&LOCAL)setOver(tr('st.waitIpad'),tr(S.url?'over.local':'over.noWifi'),S.url||null,'url',qrBlock(S.url));
   else if(!s&&PEER&&code)setOver(tr('st.waitIpad'),tr('over.peer'),code,null,
@@ -2959,7 +3119,8 @@ function renderScreen(){
   const ban=$('#sc-banner');
   if(s&&s.ph==='reveal'){
     ban.hidden=false;const [b0,b1]=tr('ban.got').split('{name}');
-    ban.replaceChildren(...(s.picked?(s.winner?[b0,h('b',{text:s.winner}),b1||'']:[tr('ban.nobody')]):[tr('ban.who')]));
+    if(s.multi){const g=s.guessed.map(x=>x[0]),[m0,m1]=tr('ban.multi').split('{names}');ban.replaceChildren(...(g.length?[m0,h('b',{text:g.join(', ')}),m1||'']:[tr('ban.nobody')]));}
+    else ban.replaceChildren(...(s.picked?(s.winner?[b0,h('b',{text:s.winner}),b1||'']:[tr('ban.nobody')]):[tr('ban.who')]));
   }else ban.hidden=true;
   $('#v-screen').classList.toggle('revealing',!ban.hidden);S.dirty=true;
   $('#sc-mode').textContent=s&&s.rules.mode?s.rules.mode:'';$('#sc-modep').hidden=!(s&&s.rules.mode);$('#sc-scorep').hidden=!s;
@@ -2983,9 +3144,13 @@ function renderScreen(){
   const ol=$('#sc-scores');ol.replaceChildren();
   if(s){
     const sorted=s.scores.slice().sort((a,b)=>b[1]-a[1]);
-    for(const [n,p] of sorted)ol.append(h('li',{class:n===s.drawer?'me':''},h('span',{text:n,'data-draws':tr('draws')}),h('span',{class:'pts',text:p})));
+    const got=new Set(s.ph==='play'||s.ph==='reveal'?s.guessed.map(x=>x[0]):[]);
+    for(const [n,p] of sorted)ol.append(h('li',{class:(n===s.drawer?'me':'')+(got.has(n)?' got':'')},h('span',{text:n,'data-draws':tr('draws')}),h('span',{class:'pts',text:p})));
     if(!sorted.length)ol.append(h('li',null,h('span',{class:'hint',text:tr('noPlayers')})));
   }
+  const end=$('#sc-end'),showEnd=!!(s&&s.ph==='end');end.hidden=!showEnd;
+  if(showEnd){const k=S.gid+'|'+S.gal.size+'|'+JSON.stringify(s.scores)+LANG;if(end.dataset.k!==k){end.dataset.k=k;fillEnd(end,screenGal(),s.scores);}}
+  else end.dataset.k='';
   screenTick();
 }
 /* Full screen: the standard API, with the webkit-prefixed one that older iPadOS Safari needs. iPhone Safari
@@ -3027,7 +3192,10 @@ const G={
   drawerIdx:0,cats:loadCats(),wordLang:typeof saved.wordLang==='string'&&STR[saved.wordLang]?saved.wordLang:'',wordId:'',roundCat:'',curWl:'en',customWord:'',
   presetId:saved.presetId||'classic',rules:saved.rules&&Array.isArray(saved.rules.tools)?Object.assign({},RDEF,saved.rules):clone(PRESETS[0].r),
   round:0,phase:'setup',word:'',revealed:[],hintsDone:0,active:[],tools:[],strokes:[],color:'black',tool:'pen',size:9,
-  endsAt:0,totalMs:0,winner:'',picked:false,used:{},wordD:2
+  endsAt:0,totalMs:0,winner:'',picked:false,used:{},wordD:2,
+  guessed:[],before:null,skipped:false,skipN:0,nextIdx:null,endFrom:'',
+  gallery:(()=>{const g=lsGet('sd-gallery');return Array.isArray(g)?g.filter(e=>e&&typeof e.w==='string'&&typeof e.img==='string'&&Array.isArray(e.g)):[];})(),
+  gid:(()=>{let g=lsGet('sd-gid');if(typeof g!=='string'){g=Math.random().toString(36).slice(2,8);lsSet('sd-gid',g);}return g;})()
 };
 function save(){lsSet('sd-setup',{players:G.players,scores:G.scores,cats:G.cats,catsSeen:CATS,wordLang:G.wordLang,presetId:G.presetId,rules:G.rules});}
 const drawerName=()=>G.players.length?G.players[G.drawerIdx%G.players.length]:'';
@@ -3055,6 +3223,7 @@ function chipsFor(r,active){
   if(r.strokes)o.push(r.strokes===1?tr('chip.oneStroke'):tr('chip.nStrokes',{n:r.strokes}));
   if(!r.undo)o.push(tr('chip.noUndo'));
   if(r.blind)o.push(tr('chip.blind'));
+  if(r.multi)o.push(tr('chip.multi'));
   if(r.diff)o.push(tr('chip.diff',{d:tr('diff.'+r.diff)}));
   if(r.catRoulette)o.push(tr('chip.catRoulette'));else if(!r.catHint)o.push(tr('chip.noCat'));
   return o;
@@ -3082,6 +3251,8 @@ function buildState(){
   if(G.phase==='ready'||G.phase==='play')d.blanks=wordBlanks();
   if(G.phase==='play'){d.left=Math.max(0,G.endsAt-Date.now());d.total=G.totalMs;}
   if(G.phase==='reveal'){d.word=G.word;d.wid=G.wordId;d.winner=G.winner;d.picked=G.picked;}
+  d.multi=!!G.rules.multi;d.gid=G.gid;d.skipN=G.skipN;
+  if(G.phase==='play'||G.phase==='reveal')d.guessed=G.guessed.map((n,i)=>[n,ptsFor(i)]);
   return d;
 }
 function pushState(){clearTimeout(pushT);send('state',buildState());}
@@ -3099,7 +3270,7 @@ function enterDraw(){
   if(PEER){const qc=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
     if(/^[A-Z]{4}$/.test(qc)){lsSet('sd-code',qc);try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}}
   const code=(lsGet('sd-code')||'');$('#code-in').value=/^[A-Z]{4}$/.test(code)?code:'';
-  net.handlers={};
+  net.handlers={react:d=>{if(d&&typeof d.e==='number')showReact(d.e);}};
   if(LOCAL)netConnect('draw','LOCAL');
   else if($('#code-in').value)netConnect('draw',$('#code-in').value);else{netDisconnect();net.code='';}
   drawerNet();showPhase();
@@ -3108,15 +3279,15 @@ function enterDraw(){
   timers.push(setInterval(()=>{
     if(!net.R||cur||replaying||Date.now()-lastEnd<1200||Date.now()-lastReplay<3000)return;
     const sig=sigOf(G.strokes);
-    if(peersWith('screen').some(p=>p.presence.sig!==sig))replay();
+    if(peersWith('screen').concat(peersWith('view')).some(p=>p.presence.sig!==sig))replay();
   },1000));
 }
 let knownScreens=0;
 function drawerNet(peersChanged){
-  const el=$('#d-status'),n=peersWith('screen').length;
+  const el=$('#d-status'),nv=peersWith('view').length,n=peersWith('screen').length+nv;
   if(!net.code){el.className='pill warn';el.textContent=tr('st.enterCode');}
   else if(net.unavailable){el.className='pill warn';el.textContent=unavailText();}
-  else if(n){el.className='pill ok';el.textContent=tr('st.screenOn');}
+  else if(n){el.className='pill ok';el.textContent=tr('st.screenOn')+(nv?' · '+tr('st.watching',{n:nv}):'');}
   else if(netIssue()){el.className='pill bad';el.textContent=netIssue().t;}
   else{el.className='pill warn';el.textContent=tr(net.online?'st.waitScreen':PEER?(netPhase()==='server'?'st.connecting':'st.lookScreen'):'st.connecting');}
   showIssue($('#d-net'),net.code&&!n?netIssue():null);
@@ -3199,6 +3370,7 @@ function renderRules(){
 function renderStartBar(){
   $('#start-label').textContent=tr('round',{n:G.round+1})+(drawerName()?' · '+tr('start.draws',{name:drawerName()}):'');
   $('#start-sub').textContent=modeName()+' · '+chipsFor(G.rules,null).slice(0,3).join(' · ');
+  $('#end-btn').hidden=!G.gallery.length;
 }
 function renderSetup(){renderPlayers();renderCats();renderModes();renderRules();renderStartBar();}
 $('#pl-form').addEventListener('submit',e=>{
@@ -3226,25 +3398,26 @@ function pickWord(){
 function startRound(){
   const r=G.rules;G.round++;
   G.active=r.pick>0?shuffle(r.colors).slice(0,Math.min(r.pick,r.colors.length)):r.colors.slice();
-  G.tools=r.tools.slice();G.word=pickWord();G.revealed=[];G.hintsDone=0;G.winner='';G.picked=false;
+  G.tools=r.tools.slice();G.word=pickWord();G.revealed=[];G.hintsDone=0;G.winner='';G.picked=false;G.guessed=[];G.before=null;G.skipped=false;G.nextIdx=null;
   G.strokes=[];cur=null;G.color=G.active[0];G.tool=G.tools[0];
   G.phase='ready';save();send('order',{ids:[]});showPhase();pushState();
 }
-function beginPlay(){const r=G.rules;G.totalMs=secsFor(r,G.wordD)*1000;G.endsAt=Date.now()+G.totalMs;G.phase='play';showPhase();pushState();}
+function beginPlay(){const r=G.rules;G.before=Object.assign({},G.scores);G.totalMs=secsFor(r,G.wordD)*1000;G.endsAt=Date.now()+G.totalMs;G.phase='play';showPhase();pushState();}
 function endRound(){
   if(G.phase!=='play')return;
   if(cur)finishStroke();
-  G.phase='reveal';showPhase();pushState();replay();
+  G.phase='reveal';if(G.rules.multi)G.picked=true;galSave();showPhase();pushState();replay();
 }
 function pickWinner(name){
   if(G.picked)return;G.picked=true;G.winner=name||'';
   if(name){G.scores[name]=(G.scores[name]||0)+1;const d=drawerName();if(d)G.scores[d]=(G.scores[d]||0)+1;}
-  save();renderReveal();pushState();
+  save();galSave();renderReveal();pushState();
 }
-function nextRound(){G.drawerIdx=(G.drawerIdx+1)%Math.max(1,G.players.length);G.phase='setup';showPhase();pushState();}
+function nextRound(){const n=Math.max(1,G.players.length);G.drawerIdx=G.nextIdx!=null&&G.nextIdx<n?G.nextIdx:(G.drawerIdx+1)%n;G.nextIdx=null;G.phase='setup';showPhase();pushState();}
 function showPhase(){
   $('#d-setup').hidden=G.phase!=='setup';$('#d-ready').hidden=G.phase!=='ready';
-  $('#d-play').hidden=G.phase!=='play';$('#d-reveal').hidden=G.phase!=='reveal';
+  $('#d-play').hidden=G.phase!=='play';$('#d-reveal').hidden=G.phase!=='reveal';$('#d-end').hidden=G.phase!=='end';
+  if(G.phase==='end')renderEnd();
   if(G.phase==='setup')renderSetup();
   if(G.phase==='ready')renderReady();
   if(G.phase==='play')renderPlay();
@@ -3261,7 +3434,7 @@ bindPeek($('#rd-peek'),'peek.long');bindPeek($('#p-peek'),'peek.short');
 function renderReady(){
   $('#rd-title').textContent=tr('ready.title',{name:drawerName()||tr('drawer')});
   $('#rd-peek').textContent=tr('peek.long');
-  tagList($('#rd-tags'),chipsFor(G.rules,G.active));
+  tagList($('#rd-tags'),chipsFor(G.rules,G.active));renderSkip();
 }
 $('#rd-cancel').addEventListener('click',()=>{G.phase='setup';G.round--;showPhase();pushState();});
 $('#rd-go').addEventListener('click',beginPlay);
@@ -3274,7 +3447,12 @@ function renderReveal(){
   const tt=transOf();$('#rv-trans').hidden=!tt;$('#rv-trans').textContent=tt;
   const pick=$('#rv-pick');pick.replaceChildren();
   const d=drawerName();
-  if(!G.picked){
+  renderNext();
+  if(G.rules.multi){
+    $('#rv-ask').textContent=tr(G.guessed.length?'rv.scored':'rv.noneGot');pick.hidden=!guessers().length;awardButtons(pick);
+    const parts=G.guessed.map((n,i)=>n+' +'+ptsFor(i));if(d&&G.guessed.length)parts.push(tr('rv.drawerPts',{name:d})+' +'+G.guessed.length);
+    $('#rv-done').hidden=!guessers().length;$('#rv-done').textContent=(parts.length?parts.join(' · ')+'. ':'')+tr('rv.fix');
+  }else if(!G.picked){
     $('#rv-ask').textContent=tr('who');$('#rv-done').hidden=true;pick.hidden=false;
     for(const n of G.players)if(n!==d)pick.append(h('button',{class:'btn',type:'button',onclick:()=>pickWinner(n)},n));
     pick.append(h('button',{class:'btn ghost',type:'button',onclick:()=>pickWinner('')},tr('nobody')));
@@ -3289,7 +3467,7 @@ function renderPlay(){
   $('#p-mode').textContent=modeName();
   tagList($('#p-tags'),chipsFor(G.rules,G.active));
   $('#d-blind').hidden=!G.rules.blind;
-  $('#p-got').hidden=false;
+  $('#p-got').hidden=false;renderAward();renderSkip();
   renderRail();renderLimits();requestPaint();
 }
 function renderRail(){
@@ -3406,12 +3584,213 @@ document.addEventListener('selectstart',e=>{if(currentView==='draw'&&!(e.target.
 
 $('#open-screen').addEventListener('click',()=>openTab('screen'));
 $('#d-status').addEventListener('click',retryNet);$('#sc-status').addEventListener('click',retryNet);$('#d-net button').addEventListener('click',retryNet);
+/* ---------- Everyone Guesses: points while the clock runs ---------- */
+// First correct guess 3 points, second 2, everyone after 1; the drawer gets 1 for each correct guess.
+const AWARD=[3,2],ptsFor=i=>AWARD[i]||1;
+function guessers(){const d=drawerName();return G.players.filter(n=>n!==d);}
+function applyGuesses(){
+  const d=drawerName(),sc=Object.assign({},G.before||G.scores);
+  G.guessed.forEach((n,i)=>{sc[n]=(sc[n]||0)+ptsFor(i);if(d)sc[d]=(sc[d]||0)+1;});
+  G.scores=sc;
+}
+function toggleGuess(n){
+  if(G.phase!=='play'&&G.phase!=='reveal')return;
+  const i=G.guessed.indexOf(n);
+  if(i>=0)G.guessed.splice(i,1);else{G.guessed.push(n);toast(tr('float.guess',{name:n,n:ptsFor(G.guessed.length-1)}));}
+  applyGuesses();save();renderAward();renderSkip();
+  if(G.phase==='reveal'){galSave();renderReveal();}
+  pushState();
+  const g=guessers();
+  if(i<0&&G.phase==='play'&&g.length&&g.every(x=>G.guessed.includes(x)))setTimeout(endRound,700);
+}
+function awardButtons(box){
+  box.replaceChildren(...guessers().map(n=>{const i=G.guessed.indexOf(n);
+    return h('button',{class:'btn aw'+(i>=0?' on':''),type:'button','aria-pressed':String(i>=0),onclick:()=>toggleGuess(n)},n,i>=0?h('b',{text:' +'+ptsFor(i)}):null);}));
+}
+function renderAward(){
+  const multi=!!G.rules.multi,g=guessers();
+  $('#d-play').classList.toggle('multi',multi);$('#p-award').hidden=!multi;
+  $('#p-got').hidden=multi&&g.length>0;
+  $('#p-end').textContent=tr(multi?'aw.end':'play.giveUp');
+  if(!multi)return;
+  $('#p-aw-l').textContent=tr(g.length?'aw.label':'aw.none');
+  awardButtons($('#p-aw-b'));
+}
+/* ---------- who draws next ---------- */
+function renderNext(){
+  const box=$('#rv-nextp'),n=G.players.length;
+  box.hidden=n<2||(!G.rules.multi&&!G.picked);if(box.hidden)return;
+  if(G.nextIdx==null||G.nextIdx>=n)G.nextIdx=(G.drawerIdx+1)%n;
+  box.replaceChildren(h('h3',{text:tr('next.h')}),h('div',{class:'pick'},
+    ...G.players.map((p,i)=>h('button',{class:'btn'+(i===G.nextIdx?' primary':''),type:'button','aria-pressed':String(i===G.nextIdx),onclick:()=>{G.nextIdx=i;renderNext();}},p)),
+    h('button',{class:'btn ghost',type:'button',onclick:()=>{const c=[...G.players.keys()].filter(i=>i!==G.drawerIdx%n&&i!==G.nextIdx);if(c.length)G.nextIdx=c[Math.floor(Math.random()*c.length)];renderNext();}},'🎲 '+tr('next.random'))));
+}
+/* ---------- skip the word, once per round ---------- */
+function skipWord(){
+  if(G.skipped||(G.phase!=='ready'&&G.phase!=='play')||G.guessed.length)return;
+  cur=null;G.customWord='';
+  G.word=pickWord();G.revealed=[];G.hintsDone=0;G.skipped=true;G.skipN++;
+  // The clock keeps running; the half-finished drawing was for the old word, so it goes.
+  if(G.phase==='play'){G.strokes=[];send('order',{ids:[]});renderLimits();requestPaint();}
+  save();renderSkip();if(G.phase==='ready')renderReady();pushState();toast(tr('skip.toast'));
+}
+function renderSkip(){
+  for(const b of[$('#rd-skip'),$('#p-skip')]){b.disabled=G.skipped||G.guessed.length>0;b.textContent=tr(G.skipped?'skip.used':'skip.btn');}
+}
+/* ---------- emoji reactions ---------- */
+const REACTS=['🔥','😂','❓','🤯','👏','😍'];
+let lastReact=0;
+function sendReact(i){const now=Date.now();if(now-lastReact<350)return;lastReact=now;send('react',{e:i});showReact(i);}
+function showReact(i){
+  const e=REACTS[i|0];if(!e||(i|0)!==i)return;
+  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,e,'emo');
+}
+function floatText(t){for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,t,'txt');}
+function floatUp(layer,text,cls){
+  while(layer.childElementCount>30)layer.firstElementChild.remove();
+  const emo=cls==='emo',el=h('span',{class:'fl '+cls,text,style:'left:'+(emo?8+Math.random()*84:50)+'%'});layer.append(el);
+  if(RMOTION()||!el.animate){el.style.bottom='40%';setTimeout(()=>el.remove(),1500);return;}
+  const ht=layer.clientHeight||300,dx=emo?(Math.random()-.5)*90:0;
+  el.animate([{transform:'translate(-50%,0) scale(.4)',opacity:0},
+    {transform:'translate(calc(-50% + '+dx/3+'px),'+(-ht*.18)+'px) scale(1.15)',opacity:1,offset:.14},
+    {transform:'translate(calc(-50% + '+dx+'px),'+(-ht*(emo?.95:.6))+'px) scale(1)',opacity:0}],
+    {duration:emo?2400:2600,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>el.remove();
+}
+$('#sc-react').replaceChildren(...REACTS.map((e,i)=>h('button',{type:'button','aria-label':e,onclick:()=>sendReact(i)},e)));
+/* ---------- viewers ---------- */
+function viewerURL(){
+  if(PEER&&net.code)return location.origin+location.pathname+'?code='+net.code+'#view';
+  if(LOCAL&&!TABS&&S.url)return S.url+'/#view';
+  return location.href.split('#')[0]+'#view';
+}
+$('#sc-invite').addEventListener('click',async()=>{
+  if(TABS){openTab('view');return;}
+  const url=viewerURL();
+  if(navigator.share){try{await navigator.share({title:'Scribble Showdown',url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);toast(tr('view.copied'));}catch(e){toast(tr('view.copyFail',{url}));}
+});
+function joinForm(){
+  if(!S.joinForm){
+    const inp=h('input',{maxlength:4,autocapitalize:'characters',autocomplete:'off',spellcheck:'false',placeholder:'ABCD','aria-label':tr('view.joinSub')});
+    inp.addEventListener('input',()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);});
+    const f=h('form',{class:'row joinform'},inp,h('button',{class:'btn primary',type:'submit'},tr('view.joinBtn')));
+    f.addEventListener('submit',e=>{e.preventDefault();const v=inp.value;if(!/^[A-Z]{4}$/.test(v))return;lsSet('sd-view-code',v);netConnect('view',v);renderScreen();});
+    S.joinForm=f;
+  }
+  S.joinForm.lastChild.textContent=tr('view.joinBtn');
+  const i=S.joinForm.firstChild;if(!i.value&&net.code)i.value=net.code;
+  return S.joinForm;
+}
+/* ---------- masterpiece gallery ---------- */
+function snapImg(strokes){
+  const c=document.createElement('canvas');c.width=640;c.height=360;const x=c.getContext('2d');
+  x.fillStyle='#fbf7ee';x.fillRect(0,0,640,360);x.setTransform(640/W,0,0,640/W,0,0);
+  for(const s of strokes)drawStroke(x,s);
+  try{return c.toDataURL('image/jpeg',.82);}catch(e){return '';}
+}
+function galSave(){
+  if(!G.word)return;
+  const e={r:G.round,w:G.word,wl:G.curWl,d:drawerName(),g:G.rules.multi?G.guessed.slice():(G.winner?[G.winner]:[]),img:snapImg(G.strokes)};
+  const i=G.gallery.findIndex(x=>x.r===e.r);if(i>=0)G.gallery[i]=e;else G.gallery.push(e);
+  G.gallery=G.gallery.slice(-30);lsSet('sd-gallery',G.gallery);
+}
+const padScores=()=>G.players.map(n=>[n,G.scores[n]||0]);
+function winLine(scores){
+  const s=scores.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);if(!s.length)return '';
+  const top=s[0][1],w=s.filter(x=>x[1]===top).map(x=>x[0]);
+  return w.length>1?tr('end.tie',{n:top,names:w.join(', ')}):tr('end.winner',{name:w[0],n:top});
+}
+const galCaption=e=>[e.d?tr('end.by',{name:e.d}):'',e.g&&e.g.length?tr('end.got',{names:e.g.join(', ')}):tr('end.nobody')].filter(Boolean).join(' · ');
+function canShareFiles(){try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}));}catch(e){return false;}}
+function fillEnd(box,entries,scores){
+  box.querySelector('.end-win').textContent=winLine(scores);
+  box.querySelector('.gal').replaceChildren(...(entries.length?entries.map(e=>h('figure',{class:'gcard'},h('img',{src:e.img,alt:e.w}),
+    h('figcaption',null,h('b',{lang:e.wl,text:e.w}),h('small',{text:galCaption(e)})))):[h('p',{class:'hint',text:tr('end.empty')})]));
+  box.querySelector('.end-share').hidden=!entries.length||!canShareFiles();
+  box.querySelector('.end-save').hidden=!entries.length||IS_TV;
+}
+// One picture of every drawing in the game, in the sketchbook style, for the group chat.
+async function collage(entries,scores){
+  try{await Promise.all([document.fonts.load('700 40px Gaegu'),document.fonts.load('700 20px "Comic Neue"')]);}catch(e){}
+  const n=entries.length,cols=n<=1?1:n<=4?2:3,cw=560,ih=315,ch=ih+110,gap=44,pad=64,head=210,rows=Math.ceil(n/cols);
+  const c=document.createElement('canvas');c.width=pad*2+cols*cw+(cols-1)*gap;c.height=head+rows*(ch+gap)-gap+pad+30;
+  const x=c.getContext('2d'),disp=s=>'700 '+s+'px Gaegu, "Comic Sans MS", cursive',body=s=>'700 '+s+'px "Comic Neue", "Comic Sans MS", sans-serif';
+  x.fillStyle='#f1e6cb';x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle='rgba(110,140,200,.22)';x.lineWidth=1;
+  for(let i=0;i<c.width;i+=32){x.beginPath();x.moveTo(i+.5,0);x.lineTo(i+.5,c.height);x.stroke();}
+  for(let j=0;j<c.height;j+=32){x.beginPath();x.moveTo(0,j+.5);x.lineTo(c.width,j+.5);x.stroke();}
+  x.textAlign='center';x.font=disp(Math.min(84,c.width/12));
+  const title=tr('end.title'),tw=Math.min(x.measureText(title).width,c.width-2*pad);
+  x.fillStyle='#ffd60a';x.fillRect(c.width/2-tw/2-14,104,tw+28,28);x.fillStyle='#1f2229';x.fillText(title,c.width/2,122,c.width-2*pad);
+  x.font=body(30);x.fillStyle='#4a4e57';x.fillText([winLine(scores),new Date().toLocaleDateString(LANG)].filter(Boolean).join('  ·  '),c.width/2,174,c.width-2*pad);
+  const imgs=await Promise.all(entries.map(e=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=e.img;})));
+  entries.forEach((e,k)=>{
+    const X=pad+(k%cols)*(cw+gap),Y=head+Math.floor(k/cols)*(ch+gap);
+    x.save();x.translate(X+cw/2,Y+ch/2);x.rotate(((k*37)%5-2)*.007);x.translate(-cw/2,-ch/2);
+    x.fillStyle='rgba(60,40,10,.16)';x.fillRect(6,9,cw,ch);
+    x.fillStyle='#fffaf0';x.fillRect(0,0,cw,ch);
+    if(imgs[k])x.drawImage(imgs[k],14,14,cw-28,(cw-28)*9/16);
+    x.strokeStyle='#1f2229';x.lineWidth=4;x.strokeRect(0,0,cw,ch);x.lineWidth=2;x.strokeRect(14,14,cw-28,(cw-28)*9/16);
+    x.save();x.translate(cw/2,0);x.rotate(k%2?.05:-.05);x.fillStyle='rgba(255,214,10,.6)';x.fillRect(-56,-13,112,26);x.restore();
+    x.fillStyle='#1f2229';x.font=disp(46);x.fillText(e.w,cw/2,ih+60,cw-40);
+    x.fillStyle='#4a4e57';x.font=body(22);x.fillText(galCaption(e),cw/2,ih+94,cw-40);
+    x.restore();
+  });
+  x.textAlign='right';x.font=disp(30);x.fillStyle='#4a4e57';x.fillText('Scribble Showdown',c.width-pad,c.height-22);
+  return c;
+}
+async function exportGallery(entries,scores,share){
+  if(!entries.length)return;
+  const c=await collage(entries,scores),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;
+  const name='scribble-showdown-'+new Date().toISOString().slice(0,10)+'.png';
+  if(share&&canShareFiles()){try{await navigator.share({files:[new File([blob],name,{type:'image/png'})],title:tr('end.title')});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const u=URL.createObjectURL(blob),a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),5000);toast(tr('end.saved'));
+}
+function endGame(){
+  if(G.phase==='play')return;
+  if(G.phase==='reveal')galSave();
+  G.endFrom=G.phase;G.phase='end';showPhase();pushState();
+}
+function renderEnd(){fillEnd($('#d-end'),G.gallery,padScores());}
+function newGame(){
+  G.scores={};G.round=0;G.drawerIdx=0;G.nextIdx=null;G.gallery=[];lsSet('sd-gallery',[]);
+  G.gid=Math.random().toString(36).slice(2,8);lsSet('sd-gid',G.gid);
+  G.phase='setup';save();showPhase();pushState();toast(tr('end.newDone'));
+}
+$('#rv-end').addEventListener('click',endGame);$('#end-btn').addEventListener('click',endGame);
+$('#d-end .end-save').addEventListener('click',()=>exportGallery(G.gallery,padScores(),false));
+$('#d-end .end-share').addEventListener('click',()=>exportGallery(G.gallery,padScores(),true));
+$('#d-end .end-back').addEventListener('click',()=>{if(G.endFrom==='reveal')nextRound();else{G.phase='setup';showPhase();pushState();}});
+$('#d-end .end-new').addEventListener('click',newGame);
+$('#rd-skip').addEventListener('click',skipWord);$('#p-skip').addEventListener('click',skipWord);
+/* The screens keep their own copy of each round's drawing, so viewers can save the gallery too. */
+const screenGal=()=>[...S.gal.values()].sort((a,b)=>a.r-b.r);
+// At most one snapshot every 0.8 s while the revealed drawing is still arriving.
+function schedSnap(){if(!S.snapT)S.snapT=setTimeout(()=>{S.snapT=0;screenSnap();},800);}
+function screenSnap(){
+  const s=S.state;if(!s||s.ph!=='reveal'||!s.word)return;
+  S.gal.set(s.rd,{r:s.rd,w:s.word,wl:s.wl,d:s.drawer,g:s.multi?s.guessed.map(x=>x[0]):(s.winner?[s.winner]:[]),img:snapImg(screenList())});
+}
+$('#sc-end .end-save').addEventListener('click',()=>exportGallery(screenGal(),S.state?S.state.scores:[],false));
+$('#sc-end .end-share').addEventListener('click',()=>exportGallery(screenGal(),S.state?S.state.scores:[],true));
+/* What a new state means for this screen: gallery, guesses and skipped words. */
+function screenEvents(s){
+  if(s.gid&&s.gid!==S.gid){if(S.gid)S.gal.clear();S.gid=s.gid;}
+  const gk=s.rd+':'+s.guessed.map(x=>x[0]).join(',');
+  if(S.gk&&S.gk.split(':')[0]===String(s.rd)&&s.guessed.length>S.gn&&(s.ph==='play'||s.ph==='reveal')){
+    const [n,p]=s.guessed[s.guessed.length-1];floatText(tr('float.guess',{name:n,n:p}));sfx('ding');}
+  S.gk=gk;S.gn=s.guessed.length;
+  if(S.skipN!=null&&s.skipN>S.skipN&&(s.ph==='play'||s.ph==='ready'))floatText(tr('skip.banner'));
+  S.skipN=s.skipN;
+  if(s.ph==='reveal')schedSnap();
+}
 /* ---------- language ---------- */
 function setLang(c,keep){
   if(!STR[c])return;if(keep)lsSet('sd-lang',c);
   LANG=c;applyI18n();
   if(currentView==='draw'){drawerNet();showPhase();if(net.R)pushState();}
-  else if(currentView==='screen')screenNet();
+  else if(currentView==='screen'){$('#sc-end').dataset.k='';screenNet();}
 }
 for(const id of['#lang-draw','#lang-screen'])$(id).addEventListener('change',e=>setLang(e.target.value,true));
 addEventListener('storage',e=>{if(e.key==='sd-lang'){const v=lsGet('sd-lang');if(typeof v==='string'&&v!==LANG&&STR[v])setLang(v,false);}});

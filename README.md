@@ -3,7 +3,7 @@
 A drawing and guessing party game. One person draws on an iPad with the Apple Pencil, everyone else
 watches the drawing appear on the big screen and shouts guesses. Every round can have its own rules.
 
-Game modes: Classic, One Color, Two Colors, Shapes Only, Straight Lines, One Stroke, Tight Ink,
+Game modes: Classic, Everyone Guesses, One Color, Two Colors, Shapes Only, Straight Lines, One Stroke, Tight Ink,
 Blind Draw, Speed Round, or your own rules (time, colors, color roulette, tools, ink limit,
 max strokes, undo, blind drawing, letter hints).
 
@@ -75,6 +75,30 @@ devices from seeing each other), and VPN on the iPad must be off.
 2. Add players, pick a category and a game mode, and tap Start round.
 3. Hold the word button to peek at the secret word, tap Start the clock and draw.
 4. Tap "Someone got it" when someone guesses, then pick who. The guesser and the drawer each get a point.
+5. When you are done, tap **End game** for the Masterpiece Gallery (see below).
+
+**Everyone Guesses** (a mode, or the "Everyone guesses" rule in your own rules): one person draws and everyone
+else guesses out loud, in the room or over a voice or video call. A strip of names sits above the canvas; tap
+a name when that player gets it. The first gets 3 points, everyone after gets 2, and the drawer gets 1 for
+each correct guess. Tap a name again to take it back. The round ends when everyone has it or time runs out.
+After each round, choose who draws next or tap Random; in Classic the same choice follows the winner pick.
+
+**Remote viewers.** Friends who are not in the room can follow along on their own laptop, tablet or phone.
+On the big screen, tap **Invite viewers** to copy the viewer link (or choose **Watch remotely** on the home
+page and type the code). Viewers see the live drawing, the clock, the letter blanks and the scores, but never
+the secret word before it is revealed. The pad shows how many are watching. On the website, the big screen
+page passes everything on, so it must stay open.
+
+**Reactions.** The big screen and viewers have 🔥 😂 ❓ 🤯 👏 😍 buttons. A tap floats the emoji up over the
+drawing on every screen, the pad included.
+
+**Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the
+drawing. The drawing is cleared and the clock keeps running; the screens show "New word!".
+
+**Masterpiece Gallery.** End game shows every drawing of the game with its word, its artist and who got it,
+and the winner. **Save image** downloads one collage picture to share in a group chat; on phones and
+tablets that can share files, **Share** opens the share sheet. The big screen and each viewer keep the
+rounds they saw. New game starts a fresh gallery and resets the scores.
 
 Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский.
 
