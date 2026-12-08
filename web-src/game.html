@@ -332,12 +332,15 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 /* Tablets: a stray touch must not select text, open the callout menu, zoom or pull the page. Text fields stay selectable. */
 /* floating reactions and shout-outs over a drawing */
 .floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
-.fl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:clamp(2.2rem,6cqw,4.6rem);line-height:1;will-change:transform,opacity;filter:drop-shadow(0 3px 0 rgba(31,34,41,.22))}
-.sheet .fl{font-size:2.6rem}
+.fl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);line-height:1;will-change:transform,opacity}
+.fl.emo{width:clamp(5.5rem,14cqw,10rem);bottom:-.5rem;filter:drop-shadow(3px 4px 0 rgba(31,34,41,.28))}
+.fl.emo svg{display:block;width:100%;height:auto;overflow:visible}
+.sheet .fl.emo{width:clamp(4.5rem,11cqw,6.5rem)}
 .fl.txt{font:700 clamp(1.8rem,4.6cqw,3.6rem)/1.1 var(--display);background:var(--note-y);border:3px solid var(--ink);border-radius:var(--wob);padding:.12em .55em;white-space:nowrap;box-shadow:var(--lift)}
 .sheet .fl.txt{font-size:2rem}
 .react-bar{display:grid;grid-template-columns:repeat(3,auto);gap:.45rem;justify-content:center}
-.react-bar button{font-size:1.9rem;line-height:1;width:3.4rem;height:3.4rem;display:grid;place-items:center;padding:0;background:var(--card);border:3px solid var(--ink);border-radius:var(--wob);box-shadow:var(--lift);cursor:pointer;transition:transform .12s}
+.react-bar svg.rx{width:2.9rem;height:2.9rem;overflow:visible;pointer-events:none}
+.react-bar button{line-height:1;width:3.9rem;height:3.9rem;display:grid;place-items:center;padding:0;background:var(--card);border:3px solid var(--ink);border-radius:var(--wob);box-shadow:var(--lift);cursor:pointer;transition:transform .12s}
 .react-bar button:hover{transform:translateY(-2px) rotate(-5deg)}
 .react-bar button:active{transform:scale(.88)}
 body.tv .react-bar,body.tv #sc-invite{display:none}
@@ -1208,6 +1211,13 @@ Object.assign(STR.ru,{"mode.party":"Угадывают все","blurb.party":"О
 let LANG=(()=>{const s=lsGet('sd-lang');if(typeof s==='string'&&STR[s])return s;
   const n=String(navigator.language||'en');if(/^pt/i.test(n))return 'pt-BR';const b=n.slice(0,2).toLowerCase();return STR[b]?b:'en';})();
 // tr(key,{var}) looks a string up in the current language, falling back to English.
+Object.assign(STR["en"],{"rx.fire":"Fire","rx.laugh":"Laughing","rx.huh":"Huh?","rx.wow":"Mind blown","rx.clap":"Applause","rx.love":"Love it"});
+Object.assign(STR["fr"],{"rx.fire":"En feu","rx.laugh":"Mort de rire","rx.huh":"Hein ?","rx.wow":"Époustouflant","rx.clap":"Bravo","rx.love":"J’adore"});
+Object.assign(STR["de"],{"rx.fire":"Feuer","rx.laugh":"Zum Totlachen","rx.huh":"Hä?","rx.wow":"Umwerfend","rx.clap":"Applaus","rx.love":"Liebe es"});
+Object.assign(STR["it"],{"rx.fire":"Fuoco","rx.laugh":"Che ridere","rx.huh":"Eh?","rx.wow":"Sbalorditivo","rx.clap":"Applausi","rx.love":"Lo adoro"});
+Object.assign(STR["es"],{"rx.fire":"Fuego","rx.laugh":"Me muero de risa","rx.huh":"¿Eh?","rx.wow":"Alucinante","rx.clap":"Aplausos","rx.love":"Me encanta"});
+Object.assign(STR["pt-BR"],{"rx.fire":"Fogo","rx.laugh":"Morrendo de rir","rx.huh":"Hein?","rx.wow":"Explodiu a mente","rx.clap":"Aplausos","rx.love":"Amei"});
+Object.assign(STR["ru"],{"rx.fire":"Огонь","rx.laugh":"Ржу не могу","rx.huh":"А?","rx.wow":"Взрыв мозга","rx.clap":"Браво","rx.love":"Обожаю"});
 function tr(k,v){let s=STR[LANG]&&STR[LANG][k];if(s==null)s=STR.en[k];if(s==null)s=k;
   return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?String(v[x]):m):s;}
 const isLetter=ch=>/[\p{L}\p{N}]/u.test(ch);
@@ -3637,26 +3647,97 @@ function skipWord(){
 function renderSkip(){
   for(const b of[$('#rd-skip'),$('#p-skip')]){b.disabled=G.skipped||G.guessed.length>0;b.textContent=tr(G.skipped?'skip.used':'skip.btn');}
 }
-/* ---------- emoji reactions ---------- */
-const REACTS=['🔥','😂','❓','🤯','👏','😍'];
+/* ---------- reactions: hand-drawn doodles ---------- */
+// Each icon is a list of [path, fill, stroke width]. The fill is laid down a hair off the ink line, like marker on paper.
+const RX_INK='#1f2229';
+const rxHeart=(x,y,k)=>{const q=(a,b)=>(x+a*k).toFixed(1)+' '+(y+b*k).toFixed(1);return 'M'+q(0,10)+'C'+q(-15,1)+' '+q(-16,-11)+' '+q(-8,-12.5)+'C'+q(-3,-13.5)+' '+q(-.5,-9)+' '+q(0,-5.5)+'C'+q(1,-9)+' '+q(3.5,-13.5)+' '+q(8.5,-12)+'C'+q(16.5,-10)+' '+q(14,2)+' '+q(0,10)+'Z';};
+const RX_FACE='M50 9C74 8 92 27 91 51C90 75 72 92 49 91C25 90 8 73 9 49C10 25 27 10 50 9Z';
+const RX_MITT='M-12 2L-14.5 -36C-15.5 -51 -11 -59 0 -59C12 -59 15.5 -50 14 -36L13 -15C19 -23 28.5 -22 26.5 -13C24.5 -5 16 3 5 5C-1 6 -10 5.5 -12 2Z';
+const RX_CUFF='M-14 0L15 3.5L14 15L-15.5 11.5Z';
+const REACT_ICONS=[
+ // fire
+ [['M50 93C28 93 17 78 19 61C21 46 31 40 33 25C42 31 45 40 45 47C49 36 55 23 52 7C67 17 82 36 81 59C80 79 68 93 50 93Z','#ff8c2b',5.5],
+  ['M50 86C41 86 35 79 36 71C37 63 44 59 46 51C51 57 55 61 58 55C62 61 64 66 64 72C64 80 58 86 50 86Z','#ffd60a',4.5],
+  ['M24 22L21 15M82 20L86 13M14 44L8 42','none',4.5]],
+ // laughing
+ [[RX_FACE,'#ffd60a',5.5],
+  ['M27 39C30 33 37 33 42 38M58 38C63 33 70 33 73 39','none',5],
+  ['M26 52C40 56 60 56 74 52C73 70 63 81 50 81C37 81 27 70 26 52Z','#e3342b',5],
+  ['M29 54C42 58 58 58 71 54L70 60C57 63 43 63 30 60Z','#fffdf6',3.5],
+  ['M38 75C42 68 58 68 62 75C57 80 43 80 38 75Z','#ff8cc0',3.5],
+  ['M10 40C4 49 4 57 10 58C16 57 16 49 10 40ZM90 40C84 49 84 57 90 58C96 57 96 49 90 40Z','#3fa9f5',4]],
+ // question mark: a thick ink line with a colored core
+ [['M31 33C30 17 44 9 53 10C67 11 75 23 71 34C67 45 52 46 51 61','none',21],
+  ['M31 33C30 17 44 9 53 10C67 11 75 23 71 34C67 45 52 46 51 61','#3fa9f5:line',11],
+  ['M51 73C57 73 60 77 60 82C60 88 56 91 51 91C45 91 42 87 42 82C42 76 46 73 51 73Z','#3fa9f5',5],
+  ['M80 14L86 9M84 28L92 28M18 52L10 55','none',4.5]],
+ // mind blown
+ [['M50 3L58 17L73 9L70 25L88 24L75 36L25 36L12 24L30 25L27 9L42 17Z','#ff8c2b',5],
+  ['M30 34C24 30 26 21 34 22C36 15 46 15 48 21C52 14 63 16 63 23C71 21 76 30 70 35Z','#ff5fa2',4.5],
+  ['M15 49C15 74 30 91 50 91C70 91 85 74 85 49L77 43L70 50L62 43L54 50L46 43L38 50L30 43L23 50Z','#ffd60a',5.5],
+  ['M37 55C43 55 45 59 45 63C45 68 42 71 37 71C32 71 29 67 29 63C29 58 32 55 37 55ZM63 55C69 55 71 59 71 63C71 68 68 71 63 71C58 71 55 67 55 63C55 58 58 55 63 55Z','#fffdf6',4],
+  ['M37 61L37 65M63 61L63 65','none',5.5],
+  ['M50 76C54 76 56 79 56 82C56 86 53 87 50 87C46 87 44 85 44 82C44 78 46 76 50 76Z',RX_INK,3]],
+ // clapping: two mittens meeting
+ [['@translate(29 84) rotate(9)'+RX_CUFF,'#3fa9f5',4.5],
+  ['@translate(29 84) rotate(9)'+RX_MITT,'#ffe55c',5],
+  ['@translate(29 84) rotate(9)M-5 -58L-5 -40M4 -58L4 -40','none',4],
+  ['@translate(72 85) rotate(-10) scale(-1 1)'+RX_CUFF,'#ff5fa2',4.5],
+  ['@translate(72 85) rotate(-10) scale(-1 1)'+RX_MITT,'#ffd60a',5],
+  ['@translate(72 85) rotate(-10) scale(-1 1)M-5 -58L-5 -40M4 -58L4 -40','none',4],
+  ['M50 17L50 5M32 21L25 11M68 21L75 11','none',5]],
+ // heart eyes
+ [[RX_FACE,'#ffd60a',5.5],
+  [rxHeart(32,43,1.25)+rxHeart(68,43,1.25),'#e3342b',4.5],
+  ['M28 59C40 66 60 66 72 59C70 74 60 82 50 82C40 82 30 74 28 59Z',RX_INK,5],
+  ['M39 77C43 71 57 71 61 77C57 81 43 81 39 77Z','#ff8cc0',3],
+  ['M90 8L90 18M85 13L95 13','none',4]]];
+const REACT_KEYS=['rx.fire','rx.laugh','rx.huh','rx.wow','rx.clap','rx.love'];
+const SVGNS='http://www.w3.org/2000/svg';
+function rxSVG(i){
+  const svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','rx');
+  for(const [raw,fill,w] of REACT_ICONS[i]){
+    let d=raw,tf='';if(d[0]==='@'){const m=d.match(/^@(.*?\))(?=M)/);tf=m[1];d=d.slice(m[0].length);}
+    const mk=(attrs)=>{const el=document.createElementNS(SVGNS,'path');el.setAttribute('d',d);for(const k in attrs)el.setAttribute(k,attrs[k]);return el;};
+    const g=document.createElementNS(SVGNS,'g');if(tf)g.setAttribute('transform',tf);
+    if(fill.endsWith(':line'))g.append(mk({fill:'none',stroke:fill.slice(0,-5),'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    else{
+      if(fill!=='none'){const f=mk({fill,stroke:'none'});f.setAttribute('transform','translate(-1.6 1.8)');g.append(f);}
+      g.append(mk({fill:'none',stroke:RX_INK,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    svg.append(g);
+  }
+  return svg;
+}
 let lastReact=0;
 function sendReact(i){const now=Date.now();if(now-lastReact<350)return;lastReact=now;send('react',{e:i});showReact(i);}
 function showReact(i){
-  const e=REACTS[i|0];if(!e||(i|0)!==i)return;
-  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,e,'emo');
+  if((i|0)!==i||!REACT_ICONS[i])return;
+  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,rxSVG(i),'emo');
 }
 function floatText(t){for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,t,'txt');}
 function floatUp(layer,text,cls){
   while(layer.childElementCount>30)layer.firstElementChild.remove();
-  const emo=cls==='emo',el=h('span',{class:'fl '+cls,text,style:'left:'+(emo?8+Math.random()*84:50)+'%'});layer.append(el);
-  if(RMOTION()||!el.animate){el.style.bottom='40%';setTimeout(()=>el.remove(),1500);return;}
-  const ht=layer.clientHeight||300,dx=emo?(Math.random()-.5)*90:0;
-  el.animate([{transform:'translate(-50%,0) scale(.4)',opacity:0},
-    {transform:'translate(calc(-50% + '+dx/3+'px),'+(-ht*.18)+'px) scale(1.15)',opacity:1,offset:.14},
-    {transform:'translate(calc(-50% + '+dx+'px),'+(-ht*(emo?.95:.6))+'px) scale(1)',opacity:0}],
-    {duration:emo?2400:2600,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>el.remove();
+  const emo=cls==='emo',el=h('span',{class:'fl '+cls,style:'left:'+(emo?10+Math.random()*80:50)+'%'});
+  if(typeof text==='string')el.textContent=text;else el.append(text);layer.append(el);
+  if(RMOTION()||!el.animate){el.style.bottom='35%';setTimeout(()=>el.remove(),1800);return;}
+  const ht=layer.clientHeight||300;
+  if(!emo){el.animate([{transform:'translate(-50%,0) scale(.4)',opacity:0},
+    {transform:'translate(-50%,'+(-ht*.18)+'px) scale(1.15)',opacity:1,offset:.14},
+    {transform:'translate(-50%,'+(-ht*.6)+'px) scale(1)',opacity:0}],
+    {duration:2600,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>el.remove();return;}
+  // reactions: pop in at full color, sway up while staying opaque, then fade near the top
+  const dx=(Math.random()-.5)*110,r0=(Math.random()-.5)*24,y=f=>'translate(calc(-50% + '+(dx*f).toFixed(1)+'px),'+(-ht*f*.8).toFixed(1)+'px)';
+  // easing per segment: a timing curve on the whole animation would also pull the fade earlier
+  el.animate([{transform:'translate(-50%,0) scale(.3) rotate('+r0+'deg)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},
+    {transform:y(.14)+' scale(1.25) rotate('+(-r0/2)+'deg)',offset:.1,easing:'ease-in-out'},
+    {transform:y(.2)+' scale(1) rotate(0deg)',offset:.18,easing:'ease-in-out'},
+    {transform:y(.55)+' scale(1) rotate('+(r0/2)+'deg)',opacity:1,offset:.7,easing:'ease-in'},
+    {transform:y(.85)+' scale(.94) rotate('+(-r0/3)+'deg)',opacity:0}],
+    {duration:3000}).onfinish=()=>el.remove();
 }
-$('#sc-react').replaceChildren(...REACTS.map((e,i)=>h('button',{type:'button','aria-label':e,onclick:()=>sendReact(i)},e)));
+function renderReactBar(){$('#sc-react').replaceChildren(...REACT_ICONS.map((_,i)=>{const b=h('button',{type:'button','aria-label':tr(REACT_KEYS[i]),title:tr(REACT_KEYS[i]),onclick:()=>sendReact(i)});b.append(rxSVG(i));return b;}));}
+renderReactBar();
 /* ---------- viewers ---------- */
 function viewerURL(){
   if(PEER&&net.code)return location.origin+location.pathname+'?code='+net.code+'#view';
@@ -3788,7 +3869,7 @@ function screenEvents(s){
 /* ---------- language ---------- */
 function setLang(c,keep){
   if(!STR[c])return;if(keep)lsSet('sd-lang',c);
-  LANG=c;applyI18n();
+  LANG=c;applyI18n();renderReactBar();
   if(currentView==='draw'){drawerNet();showPhase();if(net.R)pushState();}
   else if(currentView==='screen'){$('#sc-end').dataset.k='';screenNet();}
 }

@@ -89,8 +89,9 @@ page and type the code). Viewers see the live drawing, the clock, the letter bla
 the secret word before it is revealed. The pad shows how many are watching. On the website, the big screen
 page passes everything on, so it must stay open.
 
-**Reactions.** The big screen and viewers have 🔥 😂 ❓ 🤯 👏 😍 buttons. A tap floats the emoji up over the
-drawing on every screen, the pad included.
+**Reactions.** The big screen and viewers have six hand-drawn reaction buttons: fire, laughing, huh?, mind
+blown, applause and heart eyes. A tap pops a big doodle over the drawing on every screen, the pad included.
+They are drawn in the game itself (SVG, not emoji), so they look the same on every device.
 
 **Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the
 drawing. The drawing is cleared and the clock keeps running; the screens show "New word!".
