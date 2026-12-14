@@ -101,7 +101,8 @@ and the winner. **Save image** downloads one collage picture to share in a group
 tablets that can share files, **Share** opens the share sheet. The big screen and each viewer keep the
 rounds they saw. New game starts a fresh gallery and resets the scores.
 
-Everything moves a little: the sticky notes sway on their tape, the clock rocks, the letter blanks bob, and
+Everything moves: the sticky notes sway on their tape and now and then hop, wiggle, curl a corner or flap their
+tape; they jump when scores change, shiver at 10 seconds and cheer at the reveal. The clock rocks, the letter blanks bob, and
 new rounds, scores and reveals animate in. Devices set to reduce motion get a still version.
 
 Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский.

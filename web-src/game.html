@@ -378,7 +378,7 @@ html.drawing,html.drawing body{overscroll-behavior:none}
 
 /* ---------- motion: the stickers hang from their tape and sway; during play the whole board breathes ----------
    Sticky notes keep their tilt in `rotate` and sway with `transform`; entrances use `translate`/`scale`, so they all add up. */
-@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
+@keyframes sway{0%{transform:rotate(-1.3deg)}28%{transform:rotate(.4deg) translateY(-2px)}55%{transform:rotate(1.5deg)}78%{transform:rotate(-.3deg) translateY(-1px)}100%{transform:rotate(-1.3deg)}}
 @keyframes bob{50%{translate:0 -.16em}}
 @keyframes drift{50%{transform:translateY(-7px) rotate(4deg)}}
 @keyframes rock{from{rotate:-3.5deg}to{rotate:3.5deg}}
@@ -401,10 +401,12 @@ html.drawing,html.drawing body{overscroll-behavior:none}
 .entry a:hover{transform:none;translate:0 -5px}
 .entry a{transition:translate .2s var(--ease)}
 .shout{animation:sway 4.6s ease-in-out -1s infinite alternate}
-.entry a::before{animation:drift 3.4s ease-in-out infinite}
-.entry a:nth-of-type(even)::before{animation-duration:4.1s;animation-direction:reverse}
+.entry a:nth-of-type(1)::before{animation:beat 1.6s ease-in-out infinite}
+.entry a:nth-of-type(2)::before{animation:cloud 5s ease-in-out infinite}
+.entry a:nth-of-type(3)::before{transform-origin:20% 90%;animation:scribble 2.6s ease-in-out infinite}
+.entry a:nth-of-type(4)::before{animation:twinkle 2.4s ease-in-out infinite}
 .s-rail::after{animation:drift 6s ease-in-out infinite}
-.over::before{animation:drift 5.5s ease-in-out infinite}.over::after{animation:drift 6.5s ease-in-out -2s infinite reverse}
+.over::before{animation:twinkle 3s ease-in-out infinite}.over::after{animation:drift 6.5s ease-in-out -2s infinite reverse}
 .over>*{animation:rise .5s var(--ease) backwards}.over>:nth-child(2){animation-delay:.08s}.over>:nth-child(3){animation-delay:.16s}.over>:nth-child(4){animation-delay:.24s}
 .over.has-qr>.qr{animation:slapin .6s var(--ease) backwards}
 .banner:not([hidden]){animation:stamp .55s var(--ease) both}
@@ -441,6 +443,22 @@ html.drawing,html.drawing body{overscroll-behavior:none}
 #d-play .ptop .t[data-tense=warn]{animation:rock .5s ease-in-out infinite alternate}
 .nextp:not([hidden]) .btn{animation:popin .4s var(--ease) backwards}
 .peek{transition:scale .15s var(--ease),background-color .15s}.peek.peeking{scale:1.03}
+
+/* ---------- live stickers: fidgets, a curling corner, flapping tape, doodles with a character each ---------- */
+@keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.2)}24%{transform:scale(1.04)}32%{transform:scale(1.14)}}
+@keyframes cloud{50%{transform:translateX(7px) translateY(-3px)}}
+@keyframes scribble{0%,55%,100%{transform:none}60%{transform:rotate(-9deg) translate(-2px,1px)}66%{transform:rotate(5deg) translate(2px,-1px)}72%{transform:rotate(-7deg) translate(-1px,1px)}78%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0deg)}45%{transform:scale(1.18) rotate(18deg)}55%{transform:scale(.92) rotate(10deg)}}
+@keyframes tapeflap{0%,100%{transform:none}25%{transform:rotate(-9deg) scaleY(.85)}55%{transform:rotate(4deg)}78%{transform:rotate(-2deg)}}
+@keyframes jitter{0%,100%{translate:0 0}25%{translate:-2px 1px}50%{translate:2px -1px}75%{translate:-1px -1px}}
+.shout,.gcard{position:relative}
+.curl{position:absolute;right:-6px;bottom:-6px;width:2.9rem;height:2.9rem;pointer-events:none;z-index:4;transform-origin:100% 100%;scale:0;filter:drop-shadow(-2px -2px 2px rgba(31,34,41,.25))}
+.curl svg{display:block;width:100%;height:100%;overflow:visible}
+.flap::before,.entry a.flap::after{transform-origin:0 50%;animation:tapeflap .85s ease-in-out}
+.doodles i{animation:pop .6s var(--ease) both,twinkle 2.2s ease-in-out 1.4s infinite}
+.doodles i:nth-child(even){animation:pop .6s var(--ease) both,beat 1.8s ease-in-out 1.4s infinite}
+#v-screen[data-tense=final] :is(#sc-modep,#sc-scorep,.shout){animation:sway 1.2s ease-in-out infinite,jitter .25s linear infinite}
+.entry a:active{scale:.97}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -3134,9 +3152,51 @@ function flipScores(ol,build){
     if(!o){li.animate([{opacity:0,translate:'-14px 0'},{opacity:1,translate:'0 0'}],{duration:400,easing:'ease-out'});continue;}
     const dy=o.y-li.getBoundingClientRect().top;
     if(Math.abs(dy)>1)li.animate([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:550,easing:'cubic-bezier(.3,1.3,.5,1)'});
-    if(o.p!==li.dataset.p){const pts=li.querySelector('.pts');if(pts&&pts.animate)pts.animate([{scale:'1',color:'inherit'},{scale:'1.7',color:'#e3342b',offset:.35},{scale:'1',color:'inherit'}],{duration:700,easing:'ease-out'});}
+    if(o.p!==li.dataset.p){poke('#sc-scorep','hop');const pts=li.querySelector('.pts');if(pts&&pts.animate)pts.animate([{scale:'1',color:'inherit'},{scale:'1.7',color:'#e3342b',offset:.35},{scale:'1',color:'inherit'}],{duration:700,easing:'ease-out'});}
   }
 }
+/* --- live stickers: now and then one of them does something on its own, and they react to the game --- */
+const STICKERS='#sc-modep,#sc-scorep,#sc-colors,#sc-limits,#v-screen .shout,.entry a,.gcard';
+const rotOf=el=>{const m=/(-?[\d.]+)deg/.exec(getComputedStyle(el).rotate||'');return m?+m[1]:0;};
+const GESTURES={
+  hop:el=>el.animate([{translate:'0 0',scale:'1 1'},{translate:'0 0',scale:'1.07 .9',offset:.14},{translate:'0 -18px',scale:'.95 1.07',offset:.4},
+    {translate:'0 -18px',scale:'1 1',offset:.5},{translate:'0 0',scale:'1.06 .92',offset:.72},{translate:'0 0',scale:'1 1'}],{duration:640,easing:'ease-in-out'}),
+  wiggle:el=>{const b=rotOf(el),r=x=>(b+x)+'deg';return el.animate([{rotate:r(0)},{rotate:r(-6)},{rotate:r(5)},{rotate:r(-3.5)},{rotate:r(2)},{rotate:r(0)}],{duration:720,easing:'ease-in-out'});},
+  shiver:el=>{const b=rotOf(el),r=x=>(b+x)+'deg';return el.animate([{rotate:r(0)},{rotate:r(-2)},{rotate:r(2)},{rotate:r(-2)},{rotate:r(2)},{rotate:r(0)}],{duration:380});},
+  curl:el=>{
+    // the corner lifts off the page: the ground shows under it and the back of the paper folds over
+    const bg=getComputedStyle(el).backgroundColor,svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('viewBox','0 0 40 40');
+    const P=(d,st)=>{const e=document.createElementNS(SVGNS,'path');e.setAttribute('d',d);e.setAttribute('style',st);svg.append(e);};
+    P('M40 4L40 40L4 40Z','fill:var(--ground)');
+    const flap='M40 4Q19 5 11 11Q5 19 4 40Z';
+    P(flap,'fill:'+bg);P(flap,'fill:rgba(255,255,255,.4);stroke:#1f2229;stroke-width:2.6;stroke-linejoin:round');
+    const c=h('i',{class:'curl','aria-hidden':'true'});c.append(svg);el.append(c);
+    const a=c.animate([{scale:0},{scale:1,offset:.28},{scale:1.1,offset:.45},{scale:.95,offset:.62},{scale:1,offset:.72},{scale:0}],{duration:1700,easing:'ease-in-out'});
+    a.onfinish=a.oncancel=()=>c.remove();return a;},
+  flap:el=>{el.classList.remove('flap');void el.offsetWidth;el.classList.add('flap');return {set onfinish(f){setTimeout(()=>{el.classList.remove('flap');f();},900);}};},
+};
+function poke(target,g,delay){
+  if(RMOTION())return;
+  const els=typeof target==='string'?document.querySelectorAll(target):[target];
+  for(const el of els){
+    if(!el||!el.offsetParent||el._live||!el.animate)continue;
+    const go=()=>{if(el._live||!el.offsetParent)return;el._live=1;const a=GESTURES[g](el);if(a)a.onfinish=()=>{el._live=0;};else el._live=0;};
+    delay?setTimeout(go,delay):go();
+  }
+}
+// a breeze or a cheer goes across all the stickers in turn
+function wave(g,step){if(RMOTION())return;[...document.querySelectorAll(STICKERS)].filter(e=>e.offsetParent).forEach((e,i)=>poke(e,g,i*(step||110)));}
+let liveT=0,liveN=0;
+function liveTick(){
+  clearTimeout(liveT);liveT=setTimeout(liveTick,1500+Math.random()*2200);
+  if(document.hidden||RMOTION())return;
+  if(++liveN%9===0){wave('wiggle',120);return;}
+  const els=[...document.querySelectorAll(STICKERS)].filter(e=>e.offsetParent&&!e._live);if(!els.length)return;
+  const el=els[Math.random()*els.length|0],gs=['hop','hop','wiggle','curl','curl','flap'];
+  poke(el,el.matches('.gcard,.shout')&&!el.matches('.entry a')?gs[Math.random()*4|0]:gs[Math.random()*gs.length|0]);
+}
+liveT=setTimeout(liveTick,1500);
+document.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('.entry a');if(a&&!a.contains(e.relatedTarget))poke(a,'wiggle');});
 /* --- timer drama --- */
 const RMOTION=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // '' calm, 'warn' orange from 15 s (rounds over 20 s), 'low' red from 10 s, 'final' from 5 s.
@@ -3187,8 +3247,8 @@ function screenTick(){
       scSec=sec;}
     b.style.width=(left/s.total*100)+'%';scLeft=left;
   }else{t.textContent='';b.style.width=ph==='ready'?'100%':'0%';scSec=-1;}
-  if(t.dataset.tense!==tense){t.dataset.tense=tense;v.dataset.tense=tense;}
-  if(v.dataset.ph!==ph){const was=v.dataset.ph;v.dataset.ph=ph;if((ph==='ready'||ph==='play')&&was!=='ready'&&was!=='play'||ph==='play'&&was==='ready')slapBoard();}
+  if(t.dataset.tense!==tense){t.dataset.tense=tense;v.dataset.tense=tense;if(tense==='low')wave('shiver',60);}
+  if(v.dataset.ph!==ph){const was=v.dataset.ph;v.dataset.ph=ph;if(ph==='reveal'&&was==='play')setTimeout(()=>wave('hop',140),500);if((ph==='ready'||ph==='play')&&was!=='ready'&&was!=='play'||ph==='play'&&was==='ready')slapBoard();}
   if(ph!==scPh){
     if(ph==='play'&&scPh==='ready')sfx('go');
     else if(ph==='reveal'&&scPh==='play'&&scLeft<1500)sfx('buzz');
@@ -3811,7 +3871,7 @@ function rxSVG(i){
 }
 let lastReact=0;
 function sendReact(i){const now=Date.now();if(now-lastReact<350)return;lastReact=now;send('react',{e:i});showReact(i);}
-function showReact(i){
+function showReact(i){poke('#v-screen .shout','hop');
   if((i|0)!==i||!REACT_ICONS[i])return;
   for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,rxSVG(i),'emo');
 }
