@@ -375,6 +375,73 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 button,a,label,select,.btn{touch-action:manipulation}
 html.drawing,html.drawing body{overscroll-behavior:none}
 .sheet,.sheet canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---------- motion: the stickers hang from their tape and sway; during play the whole board breathes ----------
+   Sticky notes keep their tilt in `rotate` and sway with `transform`; entrances use `translate`/`scale`, so they all add up. */
+@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
+@keyframes bob{50%{translate:0 -.16em}}
+@keyframes drift{50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes rock{from{rotate:-3.5deg}to{rotate:3.5deg}}
+@keyframes nudge{0%,82%,100%{transform:none}86%{transform:rotate(-5deg) scale(1.07)}90%{transform:rotate(4deg) scale(1.07)}94%{transform:rotate(-2deg) scale(1.02)}}
+@keyframes slapin{from{opacity:0;translate:0 -24px;scale:1.08}60%{opacity:1;translate:0 3px;scale:.98}to{translate:0 0;scale:1}}
+@keyframes rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes fadein{from{opacity:0}}
+@keyframes slidein{from{opacity:0;translate:-26px 0}to{opacity:1;translate:0 0}}
+@keyframes stamp{from{opacity:0;scale:2.1;rotate:-8deg}55%{opacity:1;scale:.93;rotate:1.5deg}to{scale:1;rotate:0deg}}
+@keyframes tapein{from{opacity:0;scale:1.7}to{opacity:1;scale:1}}
+@keyframes settle{from{transform:translateY(-12px) rotate(-.8deg)}60%{transform:translateY(2px) rotate(.2deg)}to{transform:none}}
+@keyframes letterpop{from{scale:0;color:var(--red)}60%{scale:1.35;color:var(--red)}to{scale:1}}
+@keyframes popin{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+/* the stickers */
+#sc-modep,#sc-scorep,#sc-colors,#sc-limits,.gcard,.entry a{transform-origin:50% 0;animation:sway var(--sd,6s) ease-in-out var(--sdl,0s) infinite alternate}
+#sc-scorep{--sd:7.2s;--sdl:-2.4s}#sc-colors{--sd:5.3s;--sdl:-1.1s}#sc-limits{--sd:6.5s;--sdl:-3.2s}
+.gcard:nth-child(3n+2){--sd:7s;--sdl:-1.7s}.gcard:nth-child(3n){--sd:5.6s;--sdl:-3.4s}
+.entry a{animation:slapin .6s var(--ease) var(--in,0s) backwards,sway var(--sd,6s) ease-in-out var(--sdl,0s) infinite alternate}
+.entry a:nth-of-type(2){--in:.08s;--sd:7.1s;--sdl:-2s}.entry a:nth-of-type(3){--in:.16s;--sd:5.5s;--sdl:-3.6s}.entry a:nth-of-type(4){--in:.24s;--sd:6.7s;--sdl:-1.2s}
+.entry a:hover{transform:none;translate:0 -5px}
+.entry a{transition:translate .2s var(--ease)}
+.shout{animation:sway 4.6s ease-in-out -1s infinite alternate}
+.entry a::before{animation:drift 3.4s ease-in-out infinite}
+.entry a:nth-of-type(even)::before{animation-duration:4.1s;animation-direction:reverse}
+.s-rail::after{animation:drift 6s ease-in-out infinite}
+.over::before{animation:drift 5.5s ease-in-out infinite}.over::after{animation:drift 6.5s ease-in-out -2s infinite reverse}
+.over>*{animation:rise .5s var(--ease) backwards}.over>:nth-child(2){animation-delay:.08s}.over>:nth-child(3){animation-delay:.16s}.over>:nth-child(4){animation-delay:.24s}
+.over.has-qr>.qr{animation:slapin .6s var(--ease) backwards}
+.banner:not([hidden]){animation:stamp .55s var(--ease) both}
+.gal .gcard{animation:slapin .6s var(--ease) calc(var(--i,0)*.09s) backwards,sway var(--sd,6s) ease-in-out var(--sdl,0s) infinite alternate}
+.end-title{animation:stamp .6s var(--ease) both}
+/* the big screen during play */
+#v-screen[data-ph=play] .s-time[data-tense=""]{animation:rock 1s ease-in-out infinite alternate}
+#v-screen[data-ph=play] .s-time[data-tense=warn]{animation:rock .5s ease-in-out infinite alternate}
+#v-screen[data-ph=play] .s-time::before{animation:spin 30s linear infinite}
+#v-screen[data-ph=play] .s-time:is([data-tense=low],[data-tense=final])::before{animation-duration:8s}
+#v-screen[data-ph=play] .blanks i{animation:bob 2.4s ease-in-out calc(var(--n,0)*.13s) infinite}
+.blanks i.new{animation:letterpop .7s var(--ease) both!important}
+.blanks.won i{animation:letterpop .55s var(--ease) calc(var(--n,0)*.06s) both}
+#v-screen[data-ph=play]:not([data-tense=low]):not([data-tense=final]) .s-bar i{animation:march 1.6s linear infinite}
+#v-screen[data-ph=play] .shout{animation:nudge 6s ease-in-out 2s infinite}
+#v-screen[data-ph=play] .react-bar button{animation:bob 2.8s ease-in-out infinite}
+.react-bar button:is(:hover,:focus-visible,:active){animation-play-state:paused}
+.react-bar button:nth-child(2){animation-delay:-.45s!important}.react-bar button:nth-child(3){animation-delay:-.9s!important}
+.react-bar button:nth-child(4){animation-delay:-1.35s!important}.react-bar button:nth-child(5){animation-delay:-1.8s!important}.react-bar button:nth-child(6){animation-delay:-2.25s!important}
+.s-meta b.fresh{background-repeat:no-repeat;animation:swipe .75s cubic-bezier(.65,0,.35,1) both}
+.s-canvas.slap::before{animation:tapein .45s var(--ease) .15s backwards}.s-canvas.slap::after{animation:tapein .45s var(--ease) .3s backwards}
+.s-canvas.slap canvas{animation:settle .55s var(--ease)}
+.scores li.got .pts::before{display:inline-block;animation:popin .45s var(--ease)}
+/* the drawing pad */
+#d-ready:not([hidden])>*,#d-reveal:not([hidden])>*,#d-end:not([hidden])>:not(.gal){animation:rise .5s var(--ease) backwards}
+:is(#d-ready,#d-reveal,#d-end)>:nth-child(2){animation-delay:.07s!important}:is(#d-ready,#d-reveal,#d-end)>:nth-child(3){animation-delay:.14s!important}
+:is(#d-ready,#d-reveal,#d-end)>:nth-child(4){animation-delay:.21s!important}:is(#d-ready,#d-reveal,#d-end)>:nth-child(n+5){animation-delay:.28s!important}
+#d-reveal:not([hidden]) .bigword,#d-ready:not([hidden]) #rd-title{animation:stamp .6s var(--ease) both}
+#d-play:not([hidden]) .ptop{animation:rise .45s var(--ease) backwards}
+#d-play:not([hidden]) .rail{animation:slidein .5s var(--ease) .1s backwards}
+#d-play:not([hidden]) .sheet{animation:fadein .4s ease-out .05s backwards}
+#d-play:not([hidden]) .award:not([hidden]){animation:rise .45s var(--ease) .15s backwards}
+#d-play .ptop .t[data-tense=""]{animation:rock 1s ease-in-out infinite alternate}
+#d-play .ptop .t[data-tense=warn]{animation:rock .5s ease-in-out infinite alternate}
+.nextp:not([hidden]) .btn{animation:popin .4s var(--ease) backwards}
+.peek{transition:scale .15s var(--ease),background-color .15s}.peek.peeking{scale:1.03}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <main id="app">
@@ -3035,13 +3102,40 @@ function setOver(title,sub,code,cls,extra){
   const o=$('#sc-over');
   if(title==null){o.hidden=true;o.dataset.k='';return;}
   // Keep a form that is already showing, so typing in it is not interrupted.
-  const key=[title,sub,code,cls].join('|');if(!o.hidden&&o.dataset.k===key&&extra&&extra.tagName==='FORM'&&o.contains(extra))return;o.dataset.k=key;
+  // Nothing changed: keep what is showing. This also keeps a form that is being typed in, and does not replay the entrance animation.
+  const key=[title,sub,code,cls,extra?extra.tagName+(extra.className||''):''].join('|');if(!o.hidden&&o.dataset.k===key&&(!extra||extra.tagName!=='FORM'||o.contains(extra)))return;o.dataset.k=key;
   o.hidden=false;o.classList.toggle('has-qr',!!(extra&&extra.classList&&extra.classList.contains('qr')));
   o.replaceChildren(...[h('h2',{text:title}),sub?h('p',{text:sub}):null,code?h('div',{class:'code'+(cls?' '+cls:''),text:code}):null,extra||null].filter(Boolean));
 }
 function qrBlock(url){
   const svg=url&&/^https?:/.test(url)?qrSvg(url):null;
   return svg?h('figure',{class:'qr'},svg,h('figcaption',{text:tr('qr.cap')})):null;
+}
+/* --- motion helpers --- */
+function replayClass(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function boing(el){if(!el||RMOTION()||!el.animate)return;el.animate([{scale:'1'},{scale:'1.28'},{scale:'.92'},{scale:'1'}],{duration:380,easing:'ease-out'});}
+// A new round: the sticky notes on the rail slap back on, one after another, and the canvas is taped down again.
+function slapBoard(){
+  if(RMOTION())return;
+  const cv=$('#v-screen .s-canvas');if(cv){replayClass(cv,'slap');clearTimeout(cv._t);cv._t=setTimeout(()=>cv.classList.remove('slap'),900);}
+  let i=0;
+  for(const el of document.querySelectorAll('#sc-modep,#sc-colors,#sc-limits,#sc-scorep,#v-screen .shout,#sc-react')){
+    if(!el.offsetParent||!el.animate)continue;
+    el.animate([{opacity:0,translate:'0 -26px',scale:'1.07'},{opacity:1,translate:'0 3px',scale:'.98',offset:.6},{translate:'0 0',scale:'1'}],
+      {duration:540,delay:i++*90,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'});
+  }
+}
+// Scores are rebuilt on every state message: slide rows to their new place and bump the numbers that changed.
+function flipScores(ol,build){
+  const old=new Map();for(const li of ol.children)if(li.dataset.n)old.set(li.dataset.n,{y:li.getBoundingClientRect().top,p:li.dataset.p});
+  build();
+  if(RMOTION()||!old.size)return;
+  for(const li of ol.children){const o=old.get(li.dataset.n);if(!li.animate||!li.dataset.n)continue;
+    if(!o){li.animate([{opacity:0,translate:'-14px 0'},{opacity:1,translate:'0 0'}],{duration:400,easing:'ease-out'});continue;}
+    const dy=o.y-li.getBoundingClientRect().top;
+    if(Math.abs(dy)>1)li.animate([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:550,easing:'cubic-bezier(.3,1.3,.5,1)'});
+    if(o.p!==li.dataset.p){const pts=li.querySelector('.pts');if(pts&&pts.animate)pts.animate([{scale:'1',color:'inherit'},{scale:'1.7',color:'#e3342b',offset:.35},{scale:'1',color:'inherit'}],{duration:700,easing:'ease-out'});}
+  }
 }
 /* --- timer drama --- */
 const RMOTION=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3094,6 +3188,7 @@ function screenTick(){
     b.style.width=(left/s.total*100)+'%';scLeft=left;
   }else{t.textContent='';b.style.width=ph==='ready'?'100%':'0%';scSec=-1;}
   if(t.dataset.tense!==tense){t.dataset.tense=tense;v.dataset.tense=tense;}
+  if(v.dataset.ph!==ph){const was=v.dataset.ph;v.dataset.ph=ph;if((ph==='ready'||ph==='play')&&was!=='ready'&&was!=='play'||ph==='play'&&was==='ready')slapBoard();}
   if(ph!==scPh){
     if(ph==='play'&&scPh==='ready')sfx('go');
     else if(ph==='reveal'&&scPh==='play'&&scLeft<1500)sfx('buzz');
@@ -3103,13 +3198,13 @@ function screenTick(){
 function renderScreen(){
   const s=S.state;
   $('#sc-round').textContent=s&&s.rd?tr('round',{n:s.rd}):'';$('#sc-round').hidden=!(s&&s.rd);
-  $('#sc-cat').textContent=s&&s.cat?s.cat:' ';
+  {const cat=s&&s.cat?s.cat:' ',cb=$('#sc-cat');if(cb.textContent!==cat){cb.textContent=cat;if(cat.trim()&&!RMOTION())replayClass(cb,'fresh');}}
   const bl=$('#sc-blanks'),won=!!(s&&s.ph==='reveal'&&s.word);
   const bs=won?[...s.word].map(up).join(' '):s&&(s.ph==='play'||s.ph==='ready')?s.blanks:'';
   bl.classList.toggle('won',won);bl.lang=s&&s.wl||LANG;
   const te=won&&s.wid&&s.wl&&s.wl!==LANG?BY_ID.get(s.wid):null,tt=te?langName(LANG)+': '+wordIn(te,LANG):'';
-  if(bl.dataset.v!==bs+tt){bl.dataset.v=bs+tt;let n=0;bl.replaceChildren(...(bs?[h('span',{class:'sr',text:won?tr('wordWas',{w:s.word}):bs})]:[]),
-    ...[...bs].filter((_,i)=>i%2===0).map(ch=>h('i',{'aria-hidden':'true',style:'--n:'+(n++),class:ch==='_'?'e':ch===' '?'gap':isLetter(ch)?'':'p',text:ch==='_'?'':ch})),...(tt?[h('span',{class:'trans',lang:LANG,text:tt})]:[]));}
+  if(bl.dataset.v!==bs+tt){const pb=bl.dataset.b||'';bl.dataset.v=bs+tt;bl.dataset.b=bs;let n=0,k=-2;const fresh=j=>!won&&pb.length===bs.length&&pb[j]==='_'&&bs[j]!=='_';bl.replaceChildren(...(bs?[h('span',{class:'sr',text:won?tr('wordWas',{w:s.word}):bs})]:[]),
+    ...[...bs].filter((_,i)=>i%2===0).map(ch=>h('i',{'aria-hidden':'true',style:'--n:'+(n++),class:(ch==='_'?'e':ch===' '?'gap':isLetter(ch)?'':'p')+(fresh(k+=2)?' new':''),text:ch==='_'?'':ch})),...(tt?[h('span',{class:'trans',lang:LANG,text:tt})]:[]));}
   const code=net.code||'';
   const drawer=s&&s.drawer?s.drawer:tr('theDrawer');
   if(!s&&S.viewer){
@@ -3151,13 +3246,13 @@ function renderScreen(){
     else $('#sc-ink-m').hidden=true;
     $('#sc-ink-t').textContent=parts.join('. ');
   }
-  const ol=$('#sc-scores');ol.replaceChildren();
-  if(s){
+  const ol=$('#sc-scores');
+  flipScores(ol,()=>{ol.replaceChildren();if(!s)return;
     const sorted=s.scores.slice().sort((a,b)=>b[1]-a[1]);
     const got=new Set(s.ph==='play'||s.ph==='reveal'?s.guessed.map(x=>x[0]):[]);
-    for(const [n,p] of sorted)ol.append(h('li',{class:(n===s.drawer?'me':'')+(got.has(n)?' got':'')},h('span',{text:n,'data-draws':tr('draws')}),h('span',{class:'pts',text:p})));
+    for(const [n,p] of sorted)ol.append(h('li',{class:(n===s.drawer?'me':'')+(got.has(n)?' got':''),'data-n':n,'data-p':p},h('span',{text:n,'data-draws':tr('draws')}),h('span',{class:'pts',text:p})));
     if(!sorted.length)ol.append(h('li',null,h('span',{class:'hint',text:tr('noPlayers')})));
-  }
+  });
   const end=$('#sc-end'),showEnd=!!(s&&s.ph==='end');end.hidden=!showEnd;
   if(showEnd){const k=S.gid+'|'+S.gal.size+'|'+JSON.stringify(s.scores)+LANG;if(end.dataset.k!==k){end.dataset.k=k;fillEnd(end,screenGal(),s.scores);}}
   else end.dataset.k='';
@@ -3480,21 +3575,23 @@ function renderPlay(){
   $('#p-got').hidden=false;renderAward();renderSkip();
   renderRail();renderLimits();requestPaint();
 }
+let railHit='';
 function renderRail(){
   const rail=$('#rail');rail.replaceChildren();
   for(const c of COLORS){
     const ok=G.active.includes(c.id);
     if(!ok&&G.active.length<COLORS.length&&G.rules.pick>0)continue;
-    rail.append(h('button',{class:'dot',type:'button',style:'--c:'+c.hex,'aria-label':cname(c.id),title:cname(c.id),disabled:!ok,'aria-pressed':String(G.color===c.id&&ok),onclick:()=>{G.color=c.id;renderRail();}}));
+    rail.append(h('button',{class:'dot',type:'button',style:'--c:'+c.hex,'aria-label':cname(c.id),title:cname(c.id),disabled:!ok,'aria-pressed':String(G.color===c.id&&ok),'data-k':'c'+c.id,onclick:()=>{G.color=c.id;railHit='c'+c.id;renderRail();}}));
   }
   rail.append(h('div',{class:'sep'}));
-  for(const t of TOOLS){const b=h('button',{class:'tool',type:'button','aria-label':tname(t),title:tname(t),disabled:!G.tools.includes(t),'aria-pressed':String(G.tool===t),onclick:()=>{G.tool=t;renderRail();}});b.append(svgIcon(t));rail.append(b);}
+  for(const t of TOOLS){const b=h('button',{class:'tool',type:'button','aria-label':tname(t),title:tname(t),disabled:!G.tools.includes(t),'aria-pressed':String(G.tool===t),'data-k':'t'+t,onclick:()=>{G.tool=t;railHit='t'+t;renderRail();}});b.append(svgIcon(t));rail.append(b);}
   rail.append(h('div',{class:'sep'}));
-  for(const s of SIZES)rail.append(h('button',{class:'size',type:'button','aria-label':tr('pen.size',{n:s}),'aria-pressed':String(G.size===s),onclick:()=>{G.size=s;renderRail();}},h('i',{style:'width:'+(s*1.3+2)+'px;height:'+(s*1.3+2)+'px'})));
+  for(const s of SIZES)rail.append(h('button',{class:'size',type:'button','aria-label':tr('pen.size',{n:s}),'aria-pressed':String(G.size===s),'data-k':'s'+s,onclick:()=>{G.size=s;railHit='s'+s;renderRail();}},h('i',{style:'width:'+(s*1.3+2)+'px;height:'+(s*1.3+2)+'px'})));
   rail.append(h('div',{class:'sep'}));
   const u=h('button',{class:'tool',type:'button','aria-label':tr('undo'),title:tr('undo'),disabled:!G.rules.undo,onclick:undo});u.append(svgIcon('undo'));
   const c=h('button',{class:'tool',type:'button','aria-label':tr('clear'),title:tr('clear'),disabled:!G.rules.undo,onclick:clearAll});c.append(svgIcon('clear'));
   rail.append(u,c);
+  if(railHit){for(const b of rail.children)if(b.dataset.k===railHit)boing(b);railHit='';}
 }
 function renderLimits(){
   const r=G.rules,ink=$('#p-ink'),st=$('#p-strokes');
@@ -3613,9 +3710,12 @@ function toggleGuess(n){
   const g=guessers();
   if(i<0&&G.phase==='play'&&g.length&&g.every(x=>G.guessed.includes(x)))setTimeout(endRound,700);
 }
+let awHit=null;
 function awardButtons(box){
   box.replaceChildren(...guessers().map(n=>{const i=G.guessed.indexOf(n);
-    return h('button',{class:'btn aw'+(i>=0?' on':''),type:'button','aria-pressed':String(i>=0),onclick:()=>toggleGuess(n)},n,i>=0?h('b',{text:' +'+ptsFor(i)}):null);}));
+    const b=h('button',{class:'btn aw'+(i>=0?' on':''),type:'button','aria-pressed':String(i>=0),onclick:()=>{awHit=n;toggleGuess(n);}},n,i>=0?h('b',{text:' +'+ptsFor(i)}):null);
+    if(awHit===n)requestAnimationFrame(()=>boing(b));return b;}));
+  awHit=null;
 }
 function renderAward(){
   const multi=!!G.rules.multi,g=guessers();
@@ -3785,7 +3885,7 @@ const galCaption=e=>[e.d?tr('end.by',{name:e.d}):'',e.g&&e.g.length?tr('end.got'
 function canShareFiles(){try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}));}catch(e){return false;}}
 function fillEnd(box,entries,scores){
   box.querySelector('.end-win').textContent=winLine(scores);
-  box.querySelector('.gal').replaceChildren(...(entries.length?entries.map(e=>h('figure',{class:'gcard'},h('img',{src:e.img,alt:e.w}),
+  box.querySelector('.gal').replaceChildren(...(entries.length?entries.map(e=>h('figure',{class:'gcard',style:'--i:'+entries.indexOf(e)},h('img',{src:e.img,alt:e.w}),
     h('figcaption',null,h('b',{lang:e.wl,text:e.w}),h('small',{text:galCaption(e)})))):[h('p',{class:'hint',text:tr('end.empty')})]));
   box.querySelector('.end-share').hidden=!entries.length||!canShareFiles();
   box.querySelector('.end-save').hidden=!entries.length||IS_TV;

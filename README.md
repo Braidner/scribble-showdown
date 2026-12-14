@@ -101,6 +101,9 @@ and the winner. **Save image** downloads one collage picture to share in a group
 tablets that can share files, **Share** opens the share sheet. The big screen and each viewer keep the
 rounds they saw. New game starts a fresh gallery and resets the scores.
 
+Everything moves a little: the sticky notes sway on their tape, the clock rocks, the letter blanks bob, and
+new rounds, scores and reveals animate in. Devices set to reduce motion get a still version.
+
 Languages: English, Français, Deutsch, Italiano, Español, Português (BR) and Русский.
 
 Words: a bank of about 1,200 words, each translated into all seven languages and sorted into 18 categories (animals, food, home and things, clothes, nature and weather, places, transport, people and jobs, sports and games, music and hobbies, actions, body and feelings, fairy tales, holidays, space and science, movies and pop culture, school and office, tech and gadgets). Each word is tagged easy, medium or hard.
