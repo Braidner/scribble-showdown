@@ -90,7 +90,9 @@ the secret word before it is revealed. The pad shows how many are watching. On t
 page passes everything on, so it must stay open.
 
 **Reactions.** The big screen and viewers have six hand-drawn reaction buttons: fire, laughing, huh?, mind
-blown, applause and heart eyes. A tap pops a big doodle over the drawing on every screen, the pad included.
+blown, applause and heart eyes. A tap pops a big doodle with a burst of ink over the drawing on every screen, the pad included,
+and each one moves in its own way: the fire flickers, the face laughs and cries, the question mark rocks, the
+head keeps exploding, the hands clap and the hearts beat.
 They are drawn in the game itself (SVG, not emoji), so they look the same on every device.
 
 **Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the

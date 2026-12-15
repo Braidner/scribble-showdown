@@ -459,6 +459,39 @@ html.drawing,html.drawing body{overscroll-behavior:none}
 .doodles i:nth-child(even){animation:pop .6s var(--ease) both,beat 1.8s ease-in-out 1.4s infinite}
 #v-screen[data-tense=final] :is(#sc-modep,#sc-scorep,.shout){animation:sway 1.2s ease-in-out infinite,jitter .25s linear infinite}
 .entry a:active{scale:.97}
+
+/* ---------- reactions come alive: every icon has its own move while it floats, on hover and after a tap ---------- */
+.rx g[class]{transform-box:fill-box;transform-origin:50% 50%}
+.rx :is(.fo,.fi,.qq,.bm,.hl,.hr){transform-origin:50% 100%}
+.fl.emo svg.burst{position:absolute;inset:-28%;width:156%;height:156%;max-width:none;z-index:-1;overflow:visible}
+.fl.emo{isolation:isolate}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .fo{animation:rxFlick .46s ease-in-out infinite alternate}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .fi{animation:rxFlick .3s ease-in-out infinite alternate-reverse}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .sp{animation:rxSpark .7s ease-in-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .lf{animation:rxShake .3s ease-in-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .te{animation:rxTear .6s ease-in infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .qq{animation:rxTilt .9s ease-in-out infinite alternate}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .qd{animation:rxDot .45s cubic-bezier(.3,0,.6,1) infinite alternate}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .bm{animation:rxBoom .6s ease-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .br{animation:rxBrain .6s ease-in-out infinite alternate}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .ey{animation:rxEyes 1.2s ease-in-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .wo{animation:rxEyes .6s ease-in-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx :is(.hl,.hr){animation:rxClap .42s ease-in-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .im{animation:rxImpact .42s ease-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .h1{animation:rxBeat .9s ease-in-out infinite}
+:is(.fl,.react-bar button:hover,.react-bar button.go) .rx .h2{animation:rxBeat .9s ease-in-out -.12s infinite}
+@keyframes rxFlick{from{transform:scale(1,1) skewX(0deg)}50%{transform:scale(.93,1.1) skewX(-4deg)}to{transform:scale(1.04,.94) skewX(4deg)}}
+@keyframes rxSpark{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.5)}}
+@keyframes rxShake{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-4px)}}
+@keyframes rxTear{from{transform:translateY(-2px) scale(1);opacity:1}to{transform:translateY(14px) scale(.55);opacity:0}}
+@keyframes rxTilt{from{transform:rotate(-13deg)}to{transform:rotate(11deg)}}
+@keyframes rxDot{from{transform:translateY(0) scale(1.15,.8)}30%{transform:translateY(-4px) scale(1)}to{transform:translateY(-12px) scale(.92,1.08)}}
+@keyframes rxBoom{0%{transform:scale(.55) rotate(-8deg)}45%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1) rotate(0deg)}}
+@keyframes rxBrain{from{transform:translateY(2px) scale(.95)}to{transform:translateY(-7px) scale(1.08)}}
+@keyframes rxEyes{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes rxClap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-15deg)}}
+@keyframes rxImpact{0%{opacity:1;transform:scale(1.15)}40%,88%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1.1)}}
+@keyframes rxBeat{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.32)}26%{transform:scale(1.05)}36%{transform:scale(1.22)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -3816,56 +3849,59 @@ const RX_MITT='M-12 2L-14.5 -36C-15.5 -51 -11 -59 0 -59C12 -59 15.5 -50 14 -36L1
 const RX_CUFF='M-14 0L15 3.5L14 15L-15.5 11.5Z';
 const REACT_ICONS=[
  // fire
- [['M50 93C28 93 17 78 19 61C21 46 31 40 33 25C42 31 45 40 45 47C49 36 55 23 52 7C67 17 82 36 81 59C80 79 68 93 50 93Z','#ff8c2b',5.5],
-  ['M50 86C41 86 35 79 36 71C37 63 44 59 46 51C51 57 55 61 58 55C62 61 64 66 64 72C64 80 58 86 50 86Z','#ffd60a',4.5],
-  ['M24 22L21 15M82 20L86 13M14 44L8 42','none',4.5]],
+ [['M50 93C28 93 17 78 19 61C21 46 31 40 33 25C42 31 45 40 45 47C49 36 55 23 52 7C67 17 82 36 81 59C80 79 68 93 50 93Z','#ff8c2b',5.5,'fo'],
+  ['M50 86C41 86 35 79 36 71C37 63 44 59 46 51C51 57 55 61 58 55C62 61 64 66 64 72C64 80 58 86 50 86Z','#ffd60a',4.5,'fi'],
+  ['M24 22L21 15M82 20L86 13M14 44L8 42','none',4.5,'sp']],
  // laughing
- [[RX_FACE,'#ffd60a',5.5],
-  ['M27 39C30 33 37 33 42 38M58 38C63 33 70 33 73 39','none',5],
-  ['M26 52C40 56 60 56 74 52C73 70 63 81 50 81C37 81 27 70 26 52Z','#e3342b',5],
-  ['M29 54C42 58 58 58 71 54L70 60C57 63 43 63 30 60Z','#fffdf6',3.5],
-  ['M38 75C42 68 58 68 62 75C57 80 43 80 38 75Z','#ff8cc0',3.5],
-  ['M10 40C4 49 4 57 10 58C16 57 16 49 10 40ZM90 40C84 49 84 57 90 58C96 57 96 49 90 40Z','#3fa9f5',4]],
+ [[RX_FACE,'#ffd60a',5.5,'lf'],
+  ['M27 39C30 33 37 33 42 38M58 38C63 33 70 33 73 39','none',5,'lf'],
+  ['M26 52C40 56 60 56 74 52C73 70 63 81 50 81C37 81 27 70 26 52Z','#e3342b',5,'lf'],
+  ['M29 54C42 58 58 58 71 54L70 60C57 63 43 63 30 60Z','#fffdf6',3.5,'lf'],
+  ['M38 75C42 68 58 68 62 75C57 80 43 80 38 75Z','#ff8cc0',3.5,'lf'],
+  ['M10 40C4 49 4 57 10 58C16 57 16 49 10 40ZM90 40C84 49 84 57 90 58C96 57 96 49 90 40Z','#3fa9f5',4,'te']],
  // question mark: a thick ink line with a colored core
- [['M31 33C30 17 44 9 53 10C67 11 75 23 71 34C67 45 52 46 51 61','none',21],
-  ['M31 33C30 17 44 9 53 10C67 11 75 23 71 34C67 45 52 46 51 61','#3fa9f5:line',11],
-  ['M51 73C57 73 60 77 60 82C60 88 56 91 51 91C45 91 42 87 42 82C42 76 46 73 51 73Z','#3fa9f5',5],
-  ['M80 14L86 9M84 28L92 28M18 52L10 55','none',4.5]],
+ [['M31 33C30 17 44 9 53 10C67 11 75 23 71 34C67 45 52 46 51 61','none',21,'qq'],
+  ['M31 33C30 17 44 9 53 10C67 11 75 23 71 34C67 45 52 46 51 61','#3fa9f5:line',11,'qq'],
+  ['M51 73C57 73 60 77 60 82C60 88 56 91 51 91C45 91 42 87 42 82C42 76 46 73 51 73Z','#3fa9f5',5,'qd'],
+  ['M80 14L86 9M84 28L92 28M18 52L10 55','none',4.5,'sp']],
  // mind blown
- [['M50 3L58 17L73 9L70 25L88 24L75 36L25 36L12 24L30 25L27 9L42 17Z','#ff8c2b',5],
-  ['M30 34C24 30 26 21 34 22C36 15 46 15 48 21C52 14 63 16 63 23C71 21 76 30 70 35Z','#ff5fa2',4.5],
+ [['M50 3L58 17L73 9L70 25L88 24L75 36L25 36L12 24L30 25L27 9L42 17Z','#ff8c2b',5,'bm'],
+  ['M30 34C24 30 26 21 34 22C36 15 46 15 48 21C52 14 63 16 63 23C71 21 76 30 70 35Z','#ff5fa2',4.5,'br'],
   ['M15 49C15 74 30 91 50 91C70 91 85 74 85 49L77 43L70 50L62 43L54 50L46 43L38 50L30 43L23 50Z','#ffd60a',5.5],
-  ['M37 55C43 55 45 59 45 63C45 68 42 71 37 71C32 71 29 67 29 63C29 58 32 55 37 55ZM63 55C69 55 71 59 71 63C71 68 68 71 63 71C58 71 55 67 55 63C55 58 58 55 63 55Z','#fffdf6',4],
-  ['M37 61L37 65M63 61L63 65','none',5.5],
-  ['M50 76C54 76 56 79 56 82C56 86 53 87 50 87C46 87 44 85 44 82C44 78 46 76 50 76Z',RX_INK,3]],
+  ['M37 55C43 55 45 59 45 63C45 68 42 71 37 71C32 71 29 67 29 63C29 58 32 55 37 55ZM63 55C69 55 71 59 71 63C71 68 68 71 63 71C58 71 55 67 55 63C55 58 58 55 63 55Z','#fffdf6',4,'ey'],
+  ['M37 61L37 65M63 61L63 65','none',5.5,'ey'],
+  ['M50 76C54 76 56 79 56 82C56 86 53 87 50 87C46 87 44 85 44 82C44 78 46 76 50 76Z',RX_INK,3,'wo']],
  // clapping: two mittens meeting
- [['@translate(29 84) rotate(9)'+RX_CUFF,'#3fa9f5',4.5],
-  ['@translate(29 84) rotate(9)'+RX_MITT,'#ffe55c',5],
-  ['@translate(29 84) rotate(9)M-5 -58L-5 -40M4 -58L4 -40','none',4],
-  ['@translate(72 85) rotate(-10) scale(-1 1)'+RX_CUFF,'#ff5fa2',4.5],
-  ['@translate(72 85) rotate(-10) scale(-1 1)'+RX_MITT,'#ffd60a',5],
-  ['@translate(72 85) rotate(-10) scale(-1 1)M-5 -58L-5 -40M4 -58L4 -40','none',4],
-  ['M50 17L50 5M32 21L25 11M68 21L75 11','none',5]],
+ [['@translate(29 84) rotate(9)'+RX_CUFF,'#3fa9f5',4.5,'hl'],
+  ['@translate(29 84) rotate(9)'+RX_MITT,'#ffe55c',5,'hl'],
+  ['@translate(29 84) rotate(9)M-5 -58L-5 -40M4 -58L4 -40','none',4,'hl'],
+  ['@translate(72 85) rotate(-10) scale(-1 1)'+RX_CUFF,'#ff5fa2',4.5,'hr'],
+  ['@translate(72 85) rotate(-10) scale(-1 1)'+RX_MITT,'#ffd60a',5,'hr'],
+  ['@translate(72 85) rotate(-10) scale(-1 1)M-5 -58L-5 -40M4 -58L4 -40','none',4,'hr'],
+  ['M50 17L50 5M32 21L25 11M68 21L75 11','none',5,'im']],
  // heart eyes
  [[RX_FACE,'#ffd60a',5.5],
-  [rxHeart(32,43,1.25)+rxHeart(68,43,1.25),'#e3342b',4.5],
+  [rxHeart(32,43,1.25),'#e3342b',4.5,'h1'],[rxHeart(68,43,1.25),'#e3342b',4.5,'h2'],
   ['M28 59C40 66 60 66 72 59C70 74 60 82 50 82C40 82 30 74 28 59Z',RX_INK,5],
   ['M39 77C43 71 57 71 61 77C57 81 43 81 39 77Z','#ff8cc0',3],
-  ['M90 8L90 18M85 13L95 13','none',4]]];
+  ['M90 8L90 18M85 13L95 13','none',4,'sp']]];
 const REACT_KEYS=['rx.fire','rx.laugh','rx.huh','rx.wow','rx.clap','rx.love'];
 const SVGNS='http://www.w3.org/2000/svg';
 function rxSVG(i){
   const svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','rx');
-  for(const [raw,fill,w] of REACT_ICONS[i]){
+  let cur=null,curKey='';
+  for(const [raw,fill,w,part] of REACT_ICONS[i]){
     let d=raw,tf='';if(d[0]==='@'){const m=d.match(/^@(.*?\))(?=M)/);tf=m[1];d=d.slice(m[0].length);}
     const mk=(attrs)=>{const el=document.createElementNS(SVGNS,'path');el.setAttribute('d',d);for(const k in attrs)el.setAttribute(k,attrs[k]);return el;};
-    const g=document.createElementNS(SVGNS,'g');if(tf)g.setAttribute('transform',tf);
+    // The outer group places a part; the inner group is the one CSS animates, so an animation never replaces the placement.
+    const key=part?part+'|'+tf:'';let g;
+    if(key&&key===curKey)g=cur;
+    else{const outer=document.createElementNS(SVGNS,'g');if(tf)outer.setAttribute('transform',tf);g=document.createElementNS(SVGNS,'g');if(part)g.setAttribute('class',part);outer.append(g);svg.append(outer);cur=g;curKey=key;}
     if(fill.endsWith(':line'))g.append(mk({fill:'none',stroke:fill.slice(0,-5),'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
     else{
       if(fill!=='none'){const f=mk({fill,stroke:'none'});f.setAttribute('transform','translate(-1.6 1.8)');g.append(f);}
       g.append(mk({fill:'none',stroke:RX_INK,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
     }
-    svg.append(g);
   }
   return svg;
 }
@@ -3873,10 +3909,21 @@ let lastReact=0;
 function sendReact(i){const now=Date.now();if(now-lastReact<350)return;lastReact=now;send('react',{e:i});showReact(i);}
 function showReact(i){poke('#v-screen .shout','hop');
   if((i|0)!==i||!REACT_ICONS[i])return;
-  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,rxSVG(i),'emo');
+  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,rxSVG(i),'emo',i);
 }
 function floatText(t){for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,t,'txt');}
-function floatUp(layer,text,cls){
+// how each reaction flies: duration, how much it weaves, how big it pops, its burst color
+const REACT_FLY=[{d:2600,w:.5,pk:1.3,c:'#ff8c2b'},{d:3000,w:1,pk:1.35,c:'#ffd60a'},{d:3400,w:1.7,pk:1.2,c:'#3fa9f5'},
+  {d:2900,w:.7,pk:1.6,c:'#ff5fa2'},{d:2800,w:.6,pk:1.3,c:'#ffd60a'},{d:3300,w:1.4,pk:1.35,c:'#e3342b'}];
+function inkBurst(el,color){
+  const svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('viewBox','-50 -50 100 100');svg.setAttribute('class','burst');
+  for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.2,l=document.createElementNS(SVGNS,'path'),r1=30,r2=k%2?40:46;
+    l.setAttribute('d','M'+(Math.cos(a)*r1).toFixed(1)+' '+(Math.sin(a)*r1).toFixed(1)+'L'+(Math.cos(a)*r2).toFixed(1)+' '+(Math.sin(a)*r2).toFixed(1));
+    l.setAttribute('stroke',k%2?color:'#1f2229');l.setAttribute('stroke-width','5');l.setAttribute('stroke-linecap','round');svg.append(l);}
+  el.prepend(svg);
+  svg.animate([{scale:'.35',opacity:1},{scale:'1.15',opacity:1,offset:.55},{scale:'1.35',opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>svg.remove();
+}
+function floatUp(layer,text,cls,kind){
   while(layer.childElementCount>30)layer.firstElementChild.remove();
   const emo=cls==='emo',el=h('span',{class:'fl '+cls,style:'left:'+(emo?10+Math.random()*80:50)+'%'});
   if(typeof text==='string')el.textContent=text;else el.append(text);layer.append(el);
@@ -3886,17 +3933,22 @@ function floatUp(layer,text,cls){
     {transform:'translate(-50%,'+(-ht*.18)+'px) scale(1.15)',opacity:1,offset:.14},
     {transform:'translate(-50%,'+(-ht*.6)+'px) scale(1)',opacity:0}],
     {duration:2600,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>el.remove();return;}
-  // reactions: pop in at full color, sway up while staying opaque, then fade near the top
-  const dx=(Math.random()-.5)*110,r0=(Math.random()-.5)*24,y=f=>'translate(calc(-50% + '+(dx*f).toFixed(1)+'px),'+(-ht*f*.8).toFixed(1)+'px)';
+  // reactions: pop in at full color with a burst, weave up while staying opaque, then fade near the top
+  const F=REACT_FLY[kind]||REACT_FLY[0],dx=(Math.random()-.5)*110,r0=(Math.random()-.5)*24,A=16*F.w,ph=Math.random()*6;
+  const y=f=>'translate(calc(-50% + '+(dx*f+A*Math.sin(f*10+ph)*Math.min(1,f*5)).toFixed(1)+'px),'+(-ht*f*.8).toFixed(1)+'px)';
+  const tilt=f=>(A*.5*Math.cos(f*10+ph)).toFixed(1);
+  inkBurst(el,F.c);
   // easing per segment: a timing curve on the whole animation would also pull the fade earlier
   el.animate([{transform:'translate(-50%,0) scale(.3) rotate('+r0+'deg)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},
-    {transform:y(.14)+' scale(1.25) rotate('+(-r0/2)+'deg)',offset:.1,easing:'ease-in-out'},
+    {transform:y(.14)+' scale('+F.pk+') rotate('+(-r0/2)+'deg)',offset:.1,easing:'ease-in-out'},
     {transform:y(.2)+' scale(1) rotate(0deg)',offset:.18,easing:'ease-in-out'},
-    {transform:y(.55)+' scale(1) rotate('+(r0/2)+'deg)',opacity:1,offset:.7,easing:'ease-in'},
-    {transform:y(.85)+' scale(.94) rotate('+(-r0/3)+'deg)',opacity:0}],
-    {duration:3000}).onfinish=()=>el.remove();
+    {transform:y(.31)+' scale(1) rotate('+tilt(.31)+'deg)',offset:.33,easing:'ease-in-out'},
+    {transform:y(.43)+' scale(1.04) rotate('+tilt(.43)+'deg)',offset:.5,easing:'ease-in-out'},
+    {transform:y(.55)+' scale(1) rotate('+tilt(.55)+'deg)',opacity:1,offset:.7,easing:'ease-in'},
+    {transform:y(.85)+' scale(.94) rotate('+tilt(.85)+'deg)',opacity:0}],
+    {duration:F.d}).onfinish=()=>el.remove();
 }
-function renderReactBar(){$('#sc-react').replaceChildren(...REACT_ICONS.map((_,i)=>{const b=h('button',{type:'button','aria-label':tr(REACT_KEYS[i]),title:tr(REACT_KEYS[i]),onclick:()=>sendReact(i)});b.append(rxSVG(i));return b;}));}
+function renderReactBar(){$('#sc-react').replaceChildren(...REACT_ICONS.map((_,i)=>{const b=h('button',{type:'button','aria-label':tr(REACT_KEYS[i]),title:tr(REACT_KEYS[i]),onclick:()=>{sendReact(i);boing(b);b.classList.add('go');clearTimeout(b._go);b._go=setTimeout(()=>b.classList.remove('go'),1300);}});b.append(rxSVG(i));return b;}));}
 renderReactBar();
 /* ---------- viewers ---------- */
 function viewerURL(){
