@@ -95,6 +95,10 @@ and each one moves in its own way: the fire flickers, the face laughs and cries,
 head keeps exploding, the hands clap and the hearts beat.
 They are drawn in the game itself (SVG, not emoji), so they look the same on every device.
 
+**Scoreboard and reveal.** When someone scores, their row gets a marker swipe and a "+N" chip, the number counts up, and
+the leaders wear a bobbing crown. A guessed word drops in letter by letter under a burst of confetti; when nobody gets it,
+the screen shakes and the banner droops. The final gallery opens with confetti too.
+
 **Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the
 drawing. The drawing is cleared and the clock keeps running; the screens show "New word!".
 
