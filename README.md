@@ -99,6 +99,11 @@ They are drawn in the game itself (SVG, not emoji), so they look the same on eve
 the leaders wear a bobbing crown. A guessed word drops in letter by letter under a burst of confetti; when nobody gets it,
 the screen shakes and the banner droops. The final gallery opens with confetti too.
 
+**The drawing pad.** The pad moves too, without getting in the way of the drawing. New players pop in and removed
+ones shrink away. Picked modes and categories bounce. The secret word pops in letter by letter when you hold to peek.
+While you draw, each pen-down leaves a small ink ring, undo fades out just the last stroke, and clear tosses the
+whole sheet away. In the last seconds the sheet's edge pulses red. On the reveal the word drops in letter by letter.
+
 **Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the
 drawing. The drawing is cleared and the clock keeps running; the screens show "New word!".
 
