@@ -108,6 +108,10 @@ whole sheet away. In the last seconds the sheet's edge pulses red. On the reveal
 a wave rolls through the letters, and a letter bounces when you touch it. The pencil in the corner scribbles, the
 intro note slaps on and sways like the cards, and the language buttons and the steps pop in after them.
 
+**The viewer page.** While viewers wait, a pair of eyes looks around and blinks. A wrong code shakes. When the game
+appears, the notes slap onto the page. A tapped reaction flies from its button to the drawing and floats up from where
+it lands, and sending an invite launches a paper plane.
+
 **Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the
 drawing. The drawing is cleared and the clock keeps running; the screens show "New word!".
 

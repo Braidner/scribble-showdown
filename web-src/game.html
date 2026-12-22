@@ -554,6 +554,22 @@ html.drawing,html.drawing body{overscroll-behavior:none}
 #v-home:not([hidden]) .how li{animation:rise .5s var(--ease) .55s backwards}
 #v-home:not([hidden]) .how li:nth-child(2){animation-delay:.63s}#v-home:not([hidden]) .how li:nth-child(3){animation-delay:.71s}
 #v-home:not([hidden])>.hint{animation:fadein .6s ease-out .85s backwards}
+/* ---------- the remote viewer, alive: watching eyes, code entry, reactions that take off ---------- */
+@keyframes look{0%,16%{translate:0 0}22%,40%{translate:-32% 8%}46%,64%{translate:34% -6%}70%,84%{translate:6% 30%}90%,100%{translate:0 0}}
+@keyframes blink{0%,44%,50%,91%,97%,100%{scale:1 1}47%,94%{scale:1 .08}}
+.eyes{display:flex;gap:.35rem;font-size:clamp(1.9rem,7cqw,4.2rem);line-height:1}
+.eyes i{display:grid;place-items:center;width:1em;height:1.15em;background:var(--card);border:.075em solid var(--ink);border-radius:48% 52% 46% 54%/52% 48% 52% 48%;animation:blink 5.2s linear infinite}
+.eyes i+i{border-radius:53% 47% 52% 48%/47% 53% 48% 52%}
+.eyes b{width:.44em;height:.44em;border-radius:50%;background:var(--ink);animation:look 6.4s ease-in-out infinite}
+.over:has(.joinform input:focus) .eyes b{animation:none;translate:0 48%}
+.eyes b{transition:translate .2s var(--ease)}
+.joinform.full .btn{animation:nudge 2.2s ease-in-out -1.7s infinite}
+body.viewer #sc-status.warn::before{animation:beat 1.6s ease-in-out infinite}
+body.viewer #v-screen .react-bar button{animation:bob 2.8s ease-in-out infinite}
+body.viewer #v-screen .react-bar button:is(:hover,:focus-visible,:active){animation-play-state:paused}
+.flyer{position:fixed;left:0;top:0;z-index:60;pointer-events:none}
+.flyer svg{display:block;width:100%;height:100%;overflow:visible}
+@media (max-width:640px){.over .eyes{font-size:1.7rem}.over:has(.eyes){gap:.45rem;padding:.8rem}.over:has(.joinform) .eyes{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -3191,11 +3207,11 @@ function enterScreen(viewer){
   net.handlers.stroke=d=>applyStroke(d);
   net.handlers.order=d=>applyOrder(d);
   net.handlers.react=d=>{if(d&&typeof d.e==='number')showReact(d.e);};
-  net.handlers.state=d=>{const s=sanitizeState(d);if(s){S.state=s;S.recvAt=Date.now();screenEvents(s);
+  net.handlers.state=d=>{const s=sanitizeState(d);if(s){const first=!S.state;S.state=s;S.recvAt=Date.now();screenEvents(s);if(first&&S.viewer)setTimeout(()=>viewArrive(s),0);
     if(s.lang&&s.lang!==S.lastLang){S.lastLang=s.lang;if(s.lang!==LANG){setLang(s.lang,true);return;}}renderScreen();}};
   if(S.viewer&&PEER&&!/^[A-Z]{4}$/.test(code)){netDisconnect();net.code='';}
   else netConnect(S.viewer?'view':'screen',code);
-  renderScreen();
+  renderScreen();if(S.viewer)viewOpen();
   timers.push(setInterval(screenTick,100));audio();setTimeout(syncSnd,100);
   timers.push(setInterval(()=>{if(net.R)net.R.presence({sig:sigOf(screenList())}).catch(()=>{});},700));
   const loop=()=>{if(currentView!=='screen')return;if(S.dirty){S.dirty=false;paint($('#sc-cv'),screenList());
@@ -3203,13 +3219,14 @@ function enterScreen(viewer){
   requestAnimationFrame(loop);
 }
 function screenNet(){
-  const el=$('#sc-status');
+  const el=$('#sc-status'),wasOk=el.classList.contains('ok');
   if(net.unavailable){el.className='pill warn';el.textContent=unavailText();}
   else if(peersWith('draw').length){el.className='pill ok';el.textContent=tr(TABS?'st.drawerOn':'st.ipadOn');}
   else if(netIssue()){el.className='pill bad';el.textContent=netIssue().t;}
   else{el.className='pill warn';el.textContent=tr(PEER&&netPhase()==='server'?'st.server':!net.online?'st.connecting':TABS?'st.waitDrawer':'st.waitIpad');}
   showIssue($('#sc-net'),peersWith('draw').length?null:netIssue());
-  const nv=peersWith('view').length+(S.viewer?1:0);$('#sc-watch').textContent=nv?tr('st.watching',{n:nv}):'';
+  const nv=peersWith('view').length+(S.viewer?1:0);const wt=$('#sc-watch'),was=+wt.dataset.n||0;wt.textContent=nv?tr('st.watching',{n:nv}):'';wt.dataset.n=nv;
+  if(S.viewer&&nv>was&&was)boing(wt);if(S.viewer&&!wasOk&&el.classList.contains('ok'))boing(el);
   renderScreen();
 }
 function openTab(view){
@@ -3224,7 +3241,7 @@ function setOver(title,sub,code,cls,extra){
   // Nothing changed: keep what is showing. This also keeps a form that is being typed in, and does not replay the entrance animation.
   const key=[title,sub,code,cls,extra?extra.tagName+(extra.className||''):''].join('|');if(!o.hidden&&o.dataset.k===key&&(!extra||extra.tagName!=='FORM'||o.contains(extra)))return;o.dataset.k=key;
   o.hidden=false;o.classList.toggle('has-qr',!!(extra&&extra.classList&&extra.classList.contains('qr')));
-  o.replaceChildren(...[h('h2',{text:title}),sub?h('p',{text:sub}):null,code?h('div',{class:'code'+(cls?' '+cls:''),text:code}):null,extra||null].filter(Boolean));
+  o.replaceChildren(...[S.viewer&&!S.state?h('div',{class:'eyes','aria-hidden':'true'},h('i',null,h('b')),h('i',null,h('b'))):null,h('h2',{text:title}),sub?h('p',{text:sub}):null,code?h('div',{class:'code'+(cls?' '+cls:''),text:code}):null,extra||null].filter(Boolean));
 }
 function qrBlock(url){
   const svg=url&&/^https?:/.test(url)?qrSvg(url):null;
@@ -3427,7 +3444,7 @@ function renderScreen(){
   const drawer=s&&s.drawer?s.drawer:tr('theDrawer');
   if(!s&&S.viewer){
     const bad=net.R&&net.R.diag&&net.R.diag().err==='noscreen';
-    if(PEER&&(!net.code||bad))setOver(tr('view.join'),tr('view.joinSub'),null,null,joinForm());
+    if(PEER&&(!net.code||bad)){setOver(tr('view.join'),tr('view.joinSub'),null,null,joinForm());if(bad&&!S.badCode)shake(S.joinForm);S.badCode=!!bad;}
     else setOver(tr('view.wait'),tr('view.waitSub'),PEER?net.code:null);
   }
   else if(!s&&TABS)setOver(tr('st.waitDrawer'),tr('over.tabs'),null,null,
@@ -4068,10 +4085,10 @@ function rxSVG(i){
   return svg;
 }
 let lastReact=0;
-function sendReact(i){const now=Date.now();if(now-lastReact<350)return;lastReact=now;send('react',{e:i});showReact(i);}
-function showReact(i){poke('#v-screen .shout','hop');
+function sendReact(i,btn){const now=Date.now();if(now-lastReact<350)return;lastReact=now;send('react',{e:i});if(!(S.viewer&&launch(i,btn)))showReact(i);}
+function showReact(i,x){poke('#v-screen .shout','hop');
   if((i|0)!==i||!REACT_ICONS[i])return;
-  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,rxSVG(i),'emo',i);
+  for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,rxSVG(i),'emo',i,x);
 }
 function floatText(t){for(const layer of document.querySelectorAll('.floaters'))if(layer.offsetParent)floatUp(layer,t,'txt');}
 // how each reaction flies: duration, how much it weaves, how big it pops, its burst color
@@ -4085,9 +4102,9 @@ function inkBurst(el,color){
   el.prepend(svg);
   svg.animate([{scale:'.35',opacity:1},{scale:'1.15',opacity:1,offset:.55},{scale:'1.35',opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>svg.remove();
 }
-function floatUp(layer,text,cls,kind){
+function floatUp(layer,text,cls,kind,x){
   while(layer.childElementCount>30)layer.firstElementChild.remove();
-  const emo=cls==='emo',el=h('span',{class:'fl '+cls,style:'left:'+(emo?10+Math.random()*80:50)+'%'});
+  const emo=cls==='emo',el=h('span',{class:'fl '+cls,style:'left:'+(x!=null?x:emo?10+Math.random()*80:50)+'%'});
   if(typeof text==='string')el.textContent=text;else el.append(text);layer.append(el);
   if(RMOTION()||!el.animate){el.style.bottom='35%';setTimeout(()=>el.remove(),1800);return;}
   const ht=layer.clientHeight||300;
@@ -4110,9 +4127,41 @@ function floatUp(layer,text,cls,kind){
     {transform:y(.85)+' scale(.94) rotate('+tilt(.85)+'deg)',opacity:0}],
     {duration:F.d}).onfinish=()=>el.remove();
 }
-function renderReactBar(){$('#sc-react').replaceChildren(...REACT_ICONS.map((_,i)=>{const b=h('button',{type:'button','aria-label':tr(REACT_KEYS[i]),title:tr(REACT_KEYS[i]),onclick:()=>{sendReact(i);boing(b);b.classList.add('go');clearTimeout(b._go);b._go=setTimeout(()=>b.classList.remove('go'),1300);}});b.append(rxSVG(i));return b;}));}
+function renderReactBar(){$('#sc-react').replaceChildren(...REACT_ICONS.map((_,i)=>{const b=h('button',{type:'button','aria-label':tr(REACT_KEYS[i]),title:tr(REACT_KEYS[i]),onclick:()=>{sendReact(i,b);boing(b);b.classList.add('go');clearTimeout(b._go);b._go=setTimeout(()=>b.classList.remove('go'),1300);}});b.append(rxSVG(i));return b;}));}
 renderReactBar();
 /* ---------- viewers ---------- */
+function shake(el){if(!el||RMOTION()||!el.animate)return;el.animate([0,-9,8,-6,4,-2,0].map(x=>({translate:x+'px 0'})),{duration:420,easing:'ease-out'});}
+// opening the page: the reaction buttons pop in one by one
+function viewOpen(){if(RMOTION())return;let i=0;
+  for(const b of $('#sc-react').children)if(b.animate)b.animate([{opacity:0,scale:'.3'},{opacity:1,scale:'1.12',offset:.65},{scale:'1'}],{duration:420,delay:250+i++*60,easing:'ease-out',fill:'backwards'});}
+// the host's game shows up; in ready and play screenTick already slaps the board
+function viewArrive(s){if(currentView==='screen'&&s.ph!=='ready'&&s.ph!=='play')slapBoard();}
+// a tapped reaction flies from its button to the drawing and floats up from where it lands
+function launch(i,btn){
+  const lay=$('#v-screen .floaters');if(RMOTION()||!btn||!btn.animate||!lay.offsetParent)return false;
+  const a=btn.getBoundingClientRect(),c=lay.getBoundingClientRect(),x=15+Math.random()*70,sz=a.width*.8;
+  const x0=a.left+a.width/2-sz/2,y0=a.top+a.height/2-sz/2,x1=c.left+c.width*x/100-sz/2,y1=c.bottom-sz;
+  const el=h('span',{class:'flyer','aria-hidden':'true',style:'width:'+sz+'px;height:'+sz+'px'});el.append(rxSVG(i));document.body.append(el);
+  const spin=x1<x0?-1:1,K=[];
+  for(let k=0;k<=10;k++){const f=k/10,lift=Math.sin(f*Math.PI)*Math.min(110,60+Math.abs(x1-x0)*.12);
+    K.push({transform:'translate('+(x0+(x1-x0)*f).toFixed(1)+'px,'+(y0+(y1-y0)*f-lift).toFixed(1)+'px) rotate('+(spin*Math.sin(f*Math.PI)*28).toFixed(1)+'deg) scale('+(1+.35*Math.sin(f*Math.PI)).toFixed(2)+')'});}
+  el.animate(K,{duration:430,easing:'cubic-bezier(.45,.1,.6,1)'}).onfinish=()=>{el.remove();if(currentView==='screen')showReact(i,x);};
+  return true;
+}
+// the invite is on its way
+function paperPlane(){
+  const b=$('#sc-invite');if(RMOTION()||!S.viewer||!b.animate)return;boing(b);
+  const r=b.getBoundingClientRect(),el=h('span',{class:'flyer','aria-hidden':'true',style:'width:54px;height:54px'}),svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('viewBox','0 0 60 60');
+  for(const [d,f] of [['M4 30L56 6L40 52L26 38Z','#fffdf6'],['M56 6L26 38L22 54L31 43','#8fd0ff']]){const e=document.createElementNS(SVGNS,'path');e.setAttribute('d',d);e.setAttribute('style','fill:'+f+';stroke:#1f2229;stroke-width:3.4;stroke-linejoin:round');svg.append(e);}
+  el.append(svg);document.body.append(el);
+  const x0=r.left+r.width/2-27,y0=r.top-20,dx=-Math.min(innerWidth*.45,x0+80),dy=-(y0+90),K=[];
+  // a swoop: dips to the right, loops back over itself and leaves at the top left
+  const P=f=>[x0+70*Math.sin(f*Math.PI*1.6)+dx*f*f,y0+18*Math.sin(f*Math.PI*2)+dy*f*f];
+  for(let k=0;k<=24;k++){const f=k/24,[x,y]=P(f),[x2,y2]=P(f+.01),an=Math.atan2(y2-y,x2-x)*180/Math.PI+25;
+    K.push({transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+an.toFixed(1)+'deg) scale('+Math.min(1,.4+f*4).toFixed(2)+')'});}
+  for(let k=1;k<K.length;k++){let a=+/rotate\((-?[\d.]+)/.exec(K[k].transform)[1];const q=+/rotate\((-?[\d.]+)/.exec(K[k-1].transform)[1];while(a-q>180)a-=360;while(a-q<-180)a+=360;K[k].transform=K[k].transform.replace(/rotate\([^)]*\)/,'rotate('+a.toFixed(1)+'deg)');}
+  el.animate(K,{duration:1700,easing:'ease-in-out'}).onfinish=()=>el.remove();
+}
 function viewerURL(){
   if(PEER&&net.code)return location.origin+location.pathname+'?code='+net.code+'#view';
   if(LOCAL&&!TABS&&S.url)return S.url+'/#view';
@@ -4121,19 +4170,20 @@ function viewerURL(){
 $('#sc-invite').addEventListener('click',async()=>{
   if(TABS){openTab('view');return;}
   const url=viewerURL();
-  if(navigator.share){try{await navigator.share({title:'Scribble Showdown',url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url);toast(tr('view.copied'));}catch(e){toast(tr('view.copyFail',{url}));}
+  if(navigator.share){try{await navigator.share({title:'Scribble Showdown',url});paperPlane();return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);paperPlane();toast(tr('view.copied'));}catch(e){toast(tr('view.copyFail',{url}));}
 });
 function joinForm(){
   if(!S.joinForm){
     const inp=h('input',{maxlength:4,autocapitalize:'characters',autocomplete:'off',spellcheck:'false',placeholder:'ABCD','aria-label':tr('view.joinSub')});
-    inp.addEventListener('input',()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);});
+    inp.addEventListener('input',()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);f.classList.toggle('full',inp.value.length===4);
+      if(!RMOTION()&&inp.animate)inp.animate([{scale:'1'},{scale:'1.07',rotate:'-1.5deg'},{scale:'1',rotate:'0deg'}],{duration:180,easing:'ease-out'});});
     const f=h('form',{class:'row joinform'},inp,h('button',{class:'btn primary',type:'submit'},tr('view.joinBtn')));
-    f.addEventListener('submit',e=>{e.preventDefault();const v=inp.value;if(!/^[A-Z]{4}$/.test(v))return;lsSet('sd-view-code',v);netConnect('view',v);renderScreen();});
+    f.addEventListener('submit',e=>{e.preventDefault();const v=inp.value;if(!/^[A-Z]{4}$/.test(v)){shake(f);inp.focus();return;}S.badCode=false;lsSet('sd-view-code',v);netConnect('view',v);renderScreen();});
     S.joinForm=f;
   }
   S.joinForm.lastChild.textContent=tr('view.joinBtn');
-  const i=S.joinForm.firstChild;if(!i.value&&net.code)i.value=net.code;
+  const i=S.joinForm.firstChild;if(!i.value&&net.code)i.value=net.code;S.joinForm.classList.toggle('full',i.value.length===4);
   return S.joinForm;
 }
 /* ---------- masterpiece gallery ---------- */
