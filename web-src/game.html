@@ -197,13 +197,20 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .s-meta span{font:700 1.7rem var(--display);color:var(--ink-2)}
 .s-meta b{font:700 2.7rem/1 var(--display);background:linear-gradient(transparent 50%,var(--pink-hi) 50% 90%,transparent 90%);padding-inline:.12em;rotate:-2deg}
 #sc-round[hidden]+b{visibility:hidden}
-.blanks{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;overflow:hidden;gap:.3em;font:700 clamp(2.4rem,4vw,4.2rem)/1 var(--display);padding-inline:.2em}
+.blanks{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;overflow:hidden;gap:.3em;font:700 calc(clamp(2.4rem,4vw,4.2rem)*var(--fit,1))/1 var(--display);padding-inline:.2em}
+.blanks .bw{display:inline-flex;flex:none;gap:.3em}
+/* a long answer gets a full-width row under the category and the clock or banner */
+.screen.longword .s-top{grid-template-columns:1fr auto}.screen.longword .blanks{grid-column:1/-1;order:3}
+.blanks.tight,.blanks.tight .bw{gap:.14em}
 .blanks i{font-style:normal;display:grid;place-items:center;width:.9em;height:1.1em;border-bottom:.13em solid var(--ink);border-radius:0 0 40% 20%/0 0 20% 30%}
 .blanks i:nth-child(odd){rotate:-3deg}.blanks i:nth-child(3n){rotate:2deg}
 .blanks i.e{color:transparent}
 .blanks i.gap{width:.5em;border-bottom:0}.blanks i.p{border-bottom:0}
 .blanks.won{background:linear-gradient(transparent 46%,var(--yellow) 46% 94%,transparent 94%) no-repeat 0 0/100% 100%;animation:swipe .9s .1s cubic-bezier(.65,0,.35,1) both}
 .blanks.won i:not(.gap):not(.p){color:var(--red);border-bottom-color:transparent}
+/* on two lines each word gets its own marker stroke */
+.blanks.won.wraps{background:none;animation:none}
+.blanks.won.wraps .bw{background:linear-gradient(transparent 46%,var(--yellow) 46% 94%,transparent 94%) no-repeat 0 0/100% 100%;animation:swipe .9s .1s cubic-bezier(.65,0,.35,1) both}
 @keyframes swipe{from{background-size:0% 100%}to{background-size:100% 100%}}
 /* the clock: a doodled alarm sun */
 .s-time{position:relative;width:clamp(5.4rem,7vw,7.6rem);aspect-ratio:1;display:grid;place-items:center;border:4px solid var(--ink);border-radius:var(--wob);background:var(--note-y);font:700 clamp(3rem,4.2vw,4.6rem)/1 var(--display);isolation:isolate}
@@ -269,7 +276,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .s-tools .langpick select{min-height:40px}
 /* reveal: doodles pop around the word */
 .doodles{position:absolute;inset:0;pointer-events:none;z-index:3;display:none}
-.screen.revealing .doodles{display:block}
+.screen.revealing .doodles{display:block}.screen.revealing.longword .doodles{display:none}
 .doodles i{position:absolute;width:clamp(2.4rem,4vw,4.4rem);aspect-ratio:1;background:var(--dz) center/contain no-repeat;animation:pop .6s var(--ease) both}
 .doodles .d1{--dz:var(--dz-star);left:25%;top:-.6rem;animation-delay:.5s}
 .doodles .d2{--dz:var(--dz-heart);left:76.5%;top:.2rem;animation-delay:.65s}
@@ -305,6 +312,8 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 #p-peek small{font-size:.75em}
 .rv-trans{font:700 1.6rem/1.2 var(--body);color:var(--ink-2)}
 .over .code.cat{letter-spacing:0;font-size:clamp(2.6rem,8cqw,6rem)}
+@media (min-width:901px){.screen.longword .s-canvas{width:min(100% - 40px,calc((var(--vh) - 17.8rem) * 16 / 9))}}
+@media (min-width:901px) and (max-height:640px){.screen.longword .s-canvas{width:min(100% - 40px,calc((var(--vh) - 12.5rem) * 16 / 9))}}
 @supports (height:100dvh){:root{--vh:100dvh}}
 /* connection status and problems */
 .pill{min-width:0;overflow-wrap:anywhere}
@@ -3430,6 +3439,22 @@ function screenTick(){
   revealFx(s);
   if(ph==='end'&&v.dataset.endfx!==String(s.gid)){v.dataset.endfx=String(s.gid);setTimeout(()=>confetti($('#sc-end .end-title'),60),300);}
 }
+// Letters of one word stay together, so a line can only break between words.
+function blankWords(els){const out=[];let w=null;for(const e of els){if(e.classList.contains('gap')){out.push(e);w=null;}else{if(!w)out.push(w=h('span',{class:'bw'}));w.append(e);}}return out;}
+// Shrink the word to fit one line. If that makes it small, give it its own row; if it is still too small there, wrap between words and only make sure the longest word fits.
+function fitBlanks(){
+  const bl=$('#sc-blanks'),kids=[...bl.children].filter(e=>e.matches('.bw,.gap'));
+  const top=$('#v-screen');top.classList.remove('longword');
+  bl.style.setProperty('--fit','1');bl.classList.remove('wraps','tight');if(!kids.length||!bl.offsetParent)return;
+  const cs=getComputedStyle(bl);let room=0,one=0,w=[];
+  const size=()=>{w=kids.map(e=>e.offsetWidth+1);const all=w.reduce((a,b)=>a+b,0)+parseFloat(cs.columnGap)*(kids.length-1);room=bl.clientWidth-parseFloat(cs.paddingLeft)*2-2;one=room/all;};
+  size();if(one<.8){top.classList.add('longword');size();}
+  if(one<.62&&room/Math.max(...w)<.75){bl.classList.add('tight');size();}// one very long word: squeeze the letters together first
+  if(one>=1)return;
+  const many=kids.length>1&&one<.62;
+  bl.classList.toggle('wraps',many);bl.style.setProperty('--fit',(many?Math.min(.8,room/Math.max(...w)):one).toFixed(3));
+}
+{let bw=0;new ResizeObserver(()=>{const w=$('#sc-blanks').clientWidth;if(w!==bw){bw=w;fitBlanks();}}).observe($('#sc-blanks'));if(document.fonts)document.fonts.ready.then(fitBlanks);}
 function renderScreen(){
   const s=S.state;
   $('#sc-round').textContent=s&&s.rd?tr('round',{n:s.rd}):'';$('#sc-round').hidden=!(s&&s.rd);
@@ -3439,7 +3464,7 @@ function renderScreen(){
   bl.classList.toggle('won',won);bl.lang=s&&s.wl||LANG;
   const te=won&&s.wid&&s.wl&&s.wl!==LANG?BY_ID.get(s.wid):null,tt=te?langName(LANG)+': '+wordIn(te,LANG):'';
   if(bl.dataset.v!==bs+tt){const pb=bl.dataset.b||'';bl.dataset.v=bs+tt;bl.dataset.b=bs;let n=0,k=-2;const fresh=j=>!won&&pb.length===bs.length&&pb[j]==='_'&&bs[j]!=='_';bl.replaceChildren(...(bs?[h('span',{class:'sr',text:won?tr('wordWas',{w:s.word}):bs})]:[]),
-    ...[...bs].filter((_,i)=>i%2===0).map(ch=>h('i',{'aria-hidden':'true',style:'--n:'+(n++),class:(ch==='_'?'e':ch===' '?'gap':isLetter(ch)?'':'p')+(fresh(k+=2)?' new':''),text:ch==='_'?'':ch})),...(tt?[h('span',{class:'trans',lang:LANG,text:tt})]:[]));}
+    ...blankWords([...bs].filter((_,i)=>i%2===0).map(ch=>h('i',{'aria-hidden':'true',style:'--n:'+(n++),class:(ch==='_'?'e':ch===' '?'gap':isLetter(ch)?'':'p')+(fresh(k+=2)?' new':''),text:ch==='_'?'':ch}))),...(tt?[h('span',{class:'trans',lang:LANG,text:tt})]:[]));fitBlanks();}
   const code=net.code||'';
   const drawer=s&&s.drawer?s.drawer:tr('theDrawer');
   if(!s&&S.viewer){
