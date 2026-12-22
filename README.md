@@ -104,6 +104,10 @@ ones shrink away. Picked modes and categories bounce. The secret word pops in le
 While you draw, each pen-down leaves a small ink ring, undo fades out just the last stroke, and clear tosses the
 whole sheet away. In the last seconds the sheet's edge pulses red. On the reveal the word drops in letter by letter.
 
+**The home page.** The title inks in letter by letter and the highlighter swipes under "Showdown"; every few seconds
+a wave rolls through the letters, and a letter bounces when you touch it. The pencil in the corner scribbles, the
+intro note slaps on and sways like the cards, and the language buttons and the steps pop in after them.
+
 **Skip word.** Once per round, the drawer can swap the secret word for a new one, before or during the
 drawing. The drawing is cleared and the clock keeps running; the screens show "New word!".
 

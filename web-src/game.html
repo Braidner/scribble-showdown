@@ -79,9 +79,9 @@ button,input,select{font:inherit;color:inherit}
 /* HOME */
 .home{max-width:68rem;margin:0 auto;display:grid;gap:2.2rem;padding-block:2rem 3rem}
 .marquee{position:relative;display:grid;gap:1.2rem;justify-items:start}
-.marquee::after{content:"";position:absolute;right:2%;top:-.5rem;width:min(15rem,30vw);aspect-ratio:1;background:var(--dz-pencil) center/contain no-repeat,var(--dz-star) 0 70%/32% no-repeat,var(--dz-spiral) 100% 100%/30% no-repeat;pointer-events:none}
+.marquee::after,.marquee::before{content:"";position:absolute;right:2%;top:-.5rem;width:min(15rem,30vw);aspect-ratio:1;background:var(--dz-pencil) center/contain no-repeat,var(--dz-star) 0 70%/32% no-repeat,var(--dz-spiral) 100% 100%/30% no-repeat;pointer-events:none}
 .home h1{font-size:clamp(3.8rem,12vw,9.5rem);line-height:.8;max-width:8ch;rotate:-2deg}
-.home h1 span{display:block;color:var(--red);background:linear-gradient(transparent 58%,var(--pink-hi) 58% 92%,transparent 92%);width:fit-content}
+.home h1>span:not(.tl){display:block;color:var(--red);background:linear-gradient(transparent 58%,var(--pink-hi) 58% 92%,transparent 92%);width:fit-content}
 .home .lead{background:var(--card);border:var(--marker);border-radius:var(--wob2);padding:1.2rem 1.3rem;max-width:44ch;font-weight:400;font-size:1.1rem;rotate:1deg}
 .entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));grid-auto-rows:minmax(5.5rem,1fr) auto auto;gap:0 1.4rem}
 .entry a{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.5rem;margin-bottom:1.4rem;text-decoration:none;color:inherit;
@@ -286,7 +286,7 @@ canvas{display:block;width:100%;aspect-ratio:16/9;background:var(--paper);touch-
 .split-grid iframe{width:100%;height:100%;border:var(--marker);border-radius:8px;background:var(--ground)}
 @media (max-width:900px){.split-grid{grid-template-columns:minmax(0,1fr);height:auto}.split-grid iframe{height:44rem}
   .s-main{grid-template-columns:minmax(0,1fr)}.s-canvas{width:calc(100% - 40px)}.s-top{grid-template-columns:1fr auto}.blanks{grid-column:1/-1;order:3}.s-rail::after{display:none}.doodles{display:none!important}}
-@media (max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}.entry{grid-auto-rows:minmax(2rem,auto) auto auto}.marquee::after{width:5.2rem;top:-.4rem;right:0}}
+@media (max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}.entry{grid-auto-rows:minmax(2rem,auto) auto auto}.marquee::after,.marquee::before{width:5.2rem;top:-.4rem;right:0}}
 @media (max-height:640px) and (min-width:901px){
   body{padding-block:10px}.screen{gap:.55rem}.s-main{grid-template-columns:minmax(0,1fr) minmax(13rem,17rem);gap:1rem}
   .s-canvas{width:min(100% - 40px,calc((var(--vh) - 9.5rem) * 16 / 9))}
@@ -535,6 +535,25 @@ html.drawing,html.drawing body{overscroll-behavior:none}
 #rv-word .ld{display:inline-block;animation:letterdrop .7s cubic-bezier(.3,1.4,.5,1) calc(.25s + var(--n,0)*.07s) backwards}
 #rv-pick:not([hidden]) .btn:not(.aw){animation:popin .4s var(--ease) backwards}
 #rv-pick .btn:nth-child(2){animation-delay:.06s}#rv-pick .btn:nth-child(3){animation-delay:.12s}#rv-pick .btn:nth-child(4){animation-delay:.18s}#rv-pick .btn:nth-child(n+5){animation-delay:.24s}
+/* ---------- the home page, alive: inked title, scribbling pencil, slapped-on note ---------- */
+@keyframes inkin{from{opacity:0;scale:.5;rotate:-14deg;translate:0 .25em}60%{opacity:1;scale:1.12;rotate:4deg;translate:0 -.04em}to{opacity:1;scale:1;rotate:0deg;translate:0 0}}
+@keyframes lhop{0%,100%{translate:0 0;rotate:0deg}35%{translate:0 -.13em;rotate:-7deg}65%{translate:0 .02em;rotate:3deg}}
+@keyframes glint{0%,100%{transform:none}50%{transform:scale(1.05) rotate(3deg)}}
+.home h1 .tl{display:inline-block;cursor:default}
+#v-home:not([hidden]) h1 .tl{animation:inkin .55s var(--ease) calc(.1s + var(--n,0)*.05s) backwards}
+#v-home:not([hidden]) h1.inked .tl{animation:none}
+#v-home:not([hidden]) h1.inked.wave .tl{animation:lhop .6s ease-in-out calc(var(--n,0)*.045s)}
+#v-home:not([hidden]) h1>span:not(.tl){background-repeat:no-repeat;animation:swipe .7s cubic-bezier(.65,0,.35,1) .85s both}
+.marquee::after{background:var(--dz-pencil) center/contain no-repeat;transform-origin:20% 88%}
+.marquee::before{background:var(--dz-star) 0 70%/32% no-repeat,var(--dz-spiral) 100% 100%/30% no-repeat}
+#v-home:not([hidden]) .marquee::after{animation:pop .6s var(--ease) .3s both,scribble 3s ease-in-out 1.4s infinite}
+#v-home:not([hidden]) .marquee::before{animation:pop .6s var(--ease) .45s both,glint 3.4s ease-in-out 1.4s infinite}
+.home .lead{transform-origin:50% 0;animation:sway 6.4s ease-in-out -1.5s infinite alternate}
+#v-home:not([hidden]) .lead{animation:slapin .6s var(--ease) .35s backwards,sway 6.4s ease-in-out -1.5s infinite alternate}
+#v-home:not([hidden]) .langs button{animation:popin .4s var(--ease) calc(.5s + var(--n,0)*.045s) backwards}
+#v-home:not([hidden]) .how li{animation:rise .5s var(--ease) .55s backwards}
+#v-home:not([hidden]) .how li:nth-child(2){animation-delay:.63s}#v-home:not([hidden]) .how li:nth-child(3){animation-delay:.71s}
+#v-home:not([hidden])>.hint{animation:fadein .6s ease-out .85s backwards}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -1396,7 +1415,9 @@ function applyI18n(){
   for(const e of document.querySelectorAll('[data-i18n-ph]'))e.placeholder=tr(e.dataset.i18nPh);
   for(const e of document.querySelectorAll('[data-i18n-aria]'))e.setAttribute('aria-label',tr(e.dataset.i18nAria));
   for(const e of document.querySelectorAll('[data-i18n-title]'))e.title=tr(e.dataset.i18nTitle);
-  $('#lang-home').replaceChildren(...LANGS.map(([c,n])=>h('button',{type:'button',lang:c,'aria-pressed':String(c===LANG),onclick:()=>setLang(c,true)},n)));
+  const again=$('#lang-home').childElementCount>0;// pop in on the first showing only, not on every language switch
+  $('#lang-home').replaceChildren(...LANGS.map(([c,n],i)=>h('button',{type:'button',lang:c,style:'--n:'+i+(again?';animation:none':''),'aria-pressed':String(c===LANG),onclick:()=>{setLang(c,true);
+    const nb=[...$('#lang-home').children].find(x=>x.lang===c);if(nb)boing(nb);}},n)));
   for(const id of['#lang-draw','#lang-screen'])$(id).replaceChildren(...LANGS.map(([c,n])=>h('option',{value:c,lang:c,selected:c===LANG},n)));
 }
 const COLORS=[
@@ -3089,6 +3110,7 @@ const sigOf=list=>list.length*10000000+list.reduce((n,s)=>n+s.p.filter(Boolean).
 
 /* ---------- routing ---------- */
 let currentView='',routeName='';
+let inkTitle=()=>{};// set up with the home title at boot
 function route(){
   const v=location.hash.slice(1);
   let name=v==='screen'||v==='draw'||v==='view'||(TABS&&v==='split'&&!EMBEDDED)?v:'home';
@@ -3105,7 +3127,7 @@ function route(){
   document.documentElement.classList.toggle('drawing',name==='draw');
   if(name==='screen'||name==='view')enterScreen(name==='view');
   else if(name==='draw')enterDraw();
-  else{netDisconnect();stopTimers();}
+  else{netDisconnect();stopTimers();inkTitle();}
 }
 let timers=[];
 function stopTimers(){timers.forEach(clearInterval);timers=[];}
@@ -3290,7 +3312,7 @@ function scoreFx(panel,li,diff){
   chip.animate([{translate:'-50% -50%',scale:'.3',rotate:'-20deg',opacity:0},{translate:'-50% -110%',scale:'1.3',rotate:'8deg',opacity:1,offset:.25},{translate:'-50% -160%',scale:'1',rotate:'-4deg',opacity:1,offset:.7},{translate:'-50% -230%',scale:'.9',rotate:'0deg',opacity:0}],{duration:1500,easing:'ease-out'}).onfinish=()=>chip.remove();
 }
 /* --- live stickers: now and then one of them does something on its own, and they react to the game --- */
-const STICKERS='#sc-modep,#sc-scorep,#sc-colors,#sc-limits,#v-screen .shout,.entry a,.gcard';
+const STICKERS='#sc-modep,#sc-scorep,#sc-colors,#sc-limits,#v-screen .shout,.entry a,.home .lead,.gcard';
 const rotOf=el=>{const m=/(-?[\d.]+)deg/.exec(getComputedStyle(el).rotate||'');return m?+m[1]:0;};
 const GESTURES={
   hop:el=>el.animate([{translate:'0 0',scale:'1 1'},{translate:'0 0',scale:'1.07 .9',offset:.14},{translate:'0 -18px',scale:'.95 1.07',offset:.4},
@@ -4230,6 +4252,18 @@ for(const id of['#lang-draw','#lang-screen'])$(id).addEventListener('change',e=>
 addEventListener('storage',e=>{if(e.key==='sd-lang'){const v=lsGet('sd-lang');if(typeof v==='string'&&v!==LANG&&STR[v])setLang(v,false);}});
 /* ---------- boot ---------- */
 applyI18n();
+// the home title: one span per letter, so it can ink in, wave now and then, and bounce when touched
+(()=>{const t=$('.home h1');if(!t)return;let n=0;
+  const wrap=node=>{for(const c of[...node.childNodes]){
+    if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent)f.append(/\s/.test(ch)?ch:h('span',{class:'tl',style:'--n:'+(n++),'aria-hidden':'true',text:ch}));c.replaceWith(f);}
+    else wrap(c);}};
+  t.setAttribute('aria-label',t.textContent.replace(/\s+/g,' ').trim());wrap(t);
+  const hit=e=>{const l=e.target.closest&&e.target.closest('.tl');if(l&&!t.classList.contains('wave'))boing(l);};
+  t.addEventListener('pointerdown',hit);t.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hit(e);});
+  // once inked in, the entrance is switched off, so the wave never falls back to it (that would blank the letters)
+  let inkT=0;inkTitle=()=>{t.classList.remove('inked','wave');clearTimeout(inkT);inkT=setTimeout(()=>t.classList.add('inked'),300+n*50+700);};inkTitle();
+  setInterval(()=>{if($('#v-home').hidden||RMOTION()||document.hidden||!t.classList.contains('inked'))return;replayClass(t,'wave');setTimeout(()=>t.classList.remove('wave'),600+n*45+100);},8000);
+})();
 addEventListener('hashchange',route);
 route();
 })();
